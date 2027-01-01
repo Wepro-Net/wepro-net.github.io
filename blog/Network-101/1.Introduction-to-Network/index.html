@@ -8,9 +8,7 @@
 <meta property="og:title" content="Chapter 1 – Introduction to Networks">
 <meta property="og:description" content="ကွန်ပျူတာနှစ်လုံးကို ကြိုးတစ်ချောင်းနဲ့ ဆက်လိုက်တဲ့နေ့ကစပြီး data center တွေအထိ — network တစ်ခု ဘယ်လိုကြီးထွားလာသလဲဆိုတဲ့ ဇာတ်လမ်း။">
 <meta property="og:type" content="article">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
 @media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
@@ -70,16 +68,38 @@ nav.toc ul{display:none}
 article{border-radius:16px;padding:28px 18px}
 body{font-size:17px}}
 @media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
-.crumb{margin:0 0 18px;font-size:15px}.crumb a{color:#fff}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <header class="hero"><div class="hero-in">
-<p class="crumb"><a href="/blog/">Blog</a> / <a href="/blog/Network-101/">Network 101</a></p>
+<a class="home" href="/blog/Network-101/">← Chapter အားလုံး</a>
 <span class="pill">Network+ · Chapter 1</span>
 <h1>Chapter 1 – Introduction to Networks</h1>
-<p class="lede"><em>ကွန်ပျူတာနှစ်လုံးကို ကြိုးတစ်ချောင်းနဲ့ ဆက်လိုက်တဲ့နေ့ကစပြီး data center တွေအထိ — network တစ်ခု ဘယ်လိုကြီးထွားလာသလဲဆိုတဲ့ ဇာတ်လမ်း။</em></p>
+<p class="lede">ကွန်ပျူတာနှစ်လုံးကို ကြိုးတစ်ချောင်းနဲ့ ဆက်လိုက်တဲ့နေ့ကစပြီး data center တွေအထိ — network တစ်ခု ဘယ်လိုကြီးထွားလာသလဲဆိုတဲ့ ဇာတ်လမ်း။</p>
 <p class="by">Dec 10, 2026 · Kyaw</p>
 </div></header>
 <div class="layout">
@@ -210,9 +230,10 @@ body{font-size:17px}}
 <li><p>Server တွေအချင်းချင်း ပြောဆိုတဲ့ traffic က ဘာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>East-west</p></details></li>
 </ol>
 <p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 1 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><span></span><a class="next" href="/blog/Network-101/2.The-OSI-Reference-Model/"><span>Chapter 2 →</span>The OSI Reference Model</a></nav>
 </article>
 </div>
-<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 1</footer>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 1 · <a href="/blog/Network-101/">Chapter အားလုံး</a></footer>
 <button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
 <div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
 <script>
