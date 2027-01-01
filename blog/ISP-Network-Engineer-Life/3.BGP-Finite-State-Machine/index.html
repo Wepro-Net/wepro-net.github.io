@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>BGP Finite State Machine — Session တစ်ခု Established ဖြစ်ဖို့ အဆင့် ၆ ဆင့် — Episode-3</title>
+<meta property="og:title" content="🌐 BGP Finite State Machine — Session တစ်ခု Established ဖြစ်ဖို့ ဖြတ်သန်းရတဲ့ အဆင့် ၆ ဆင့် 🌐">
+<meta name="description" content="ကျွန်တော်တို့ BGP ကို လေ့လာတဲ့အခါမှာ မဖြစ်မနေ သိသင့်တာတွေ ရှိပါတယ်။ အဲ့ဒီအကြောင်းအရာတွေက ပုံမှန်ဆို ဘာမှမဟုတ်သလို ထင်ရပေမဲ့ တကယ့် real world မှာ ပြဿနာကြုံတွေ့ရတဲ့အခါ root cause တစ်ခုကို ရှာဖွေဖို့အတွက် အများကြီး အထောက်အကူပြုပါတယ်။ BGP မှာတင်မဟုတ်ဘူး IGP ဖြစ်တဲ့ OSPF၊ IS-IS တွေမှာလည်း ရှိပါတယ်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7;--hero:#1F3A5F;--l1:#F3F6FA;--l2:#E3EBF4;--l3:#D0DDEB;--l4:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--hero);color:#fff;padding:72px 24px 64px}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.45;margin:18px 0 14px;font-weight:800;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,2vw,20px);line-height:1.9;max-width:860px;opacity:.94;margin:0}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.7;padding-right:6px}
+nav.toc .lbl{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on,nav.toc>ol>li>a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0;overflow-wrap:break-word}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.55;color:var(--navy);margin:2em 0 .7em;padding-top:.8em;border-top:1px solid var(--line);font-weight:800}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.6;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+article ul{margin:0 0 1.2em;padding:0;list-style:none}
+article ul li{margin:.55em 0;padding-left:18px;border-left:3px solid var(--line)}
+article ul.five{display:grid;gap:10px;margin:0}
+article ul.five li{margin:0;padding:0;border:0}
+.five a{display:block;padding:10px 18px;border-radius:12px;background:var(--soft);color:var(--navy);font-weight:700;text-decoration:none}
+.five a:hover{color:var(--accent)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+figure{margin:28px 0 32px;padding:20px 14px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;max-width:600px;margin:0 auto;height:auto}
+svg text{font-size:16px;fill:var(--ink)}svg .b{font-weight:700;fill:var(--navy)}svg .s{font-size:14px}svg .ac{fill:var(--accent)}svg .inv{fill:var(--paper);font-weight:700}
+svg .l1{fill:var(--l1)}svg .l2{fill:var(--l2)}svg .l3{fill:var(--l3)}svg .l4{fill:var(--l4)}svg .dv{fill:var(--soft);stroke:var(--navy)}
+svg .rt{fill:var(--navy)}svg .rr,svg .ah{fill:var(--accent)}
+svg .ib{stroke:var(--navy);stroke-width:2.5}svg .eb{stroke:var(--accent);stroke-width:3.5}svg .dvd{stroke:var(--line);stroke-width:2}
+ol.quiz{padding:0;margin:20px 0;list-style:none}
+ol.quiz li{padding:14px 20px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+ol.quiz p{margin:0}ol.quiz li>p{font-weight:700;color:var(--navy)}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none;padding:6px 0}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:12px 16px;background:var(--soft);border-radius:10px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 12px 60px}
+.hero{padding:44px 20px 40px}
+nav.toc{display:none}
+article{border-radius:16px;padding:28px 18px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+.hero .home{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:15px;margin-bottom:18px}.hero .home:hover{opacity:1}.hero .pill{display:table}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}footer a{color:inherit}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.7}
+nav.pn a span{display:block;font-size:14px;color:var(--accent)}
+nav.pn a.next{text-align:right;grid-column:2}
+nav.pn a:hover{background:var(--soft)}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left;grid-column:1}}
+.pic{padding:0;background:#fff;overflow:hidden}
+.pic button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto}
+#lb{position:fixed;inset:0;z-index:30;background:#fff;overflow:auto;display:none;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{margin:auto;width:max(100%,1100px);max-width:1700px;height:auto;flex:none}
+#lb button{position:fixed;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:#1F3A5F;color:#fff;font-size:20px;cursor:pointer}
+
+.pic.sm{background:#fff}.pic.sm img{max-width:576px;margin:0 auto}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.75}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700;white-space:nowrap}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+.tbl td code{white-space:normal;overflow-wrap:anywhere}
+pre{background:#F1F1F1;color:#111;border:1px solid #D6D6D6;border-radius:8px;padding:14px 18px;overflow-x:auto;margin:0 0 1.4em;font-size:14px;line-height:1.55}
+pre code{background:none;color:inherit;padding:0;font-size:inherit;line-height:inherit;white-space:pre}
+p.cap{margin:1.4em 0 .5em;font-size:15px;font-weight:700;color:var(--muted)}
+article ol.sum{margin:0 0 1.2em;padding-left:1.5em}
+article ol.sum li{margin:.5em 0}
+article ol.sum li::marker{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/ISP-Network-Engineer-Life/">← ဆောင်းပါးအားလုံး</a>
+<span class="pill">Episode-3</span>
+<h1>🌐 BGP Finite State Machine — Session တစ်ခု Established ဖြစ်ဖို့ ဖြတ်သန်းရတဲ့ အဆင့် ၆ ဆင့် 🌐</h1>
+<p class="lede">ကျွန်တော်တို့ BGP ကို လေ့လာတဲ့အခါမှာ မဖြစ်မနေ သိသင့်တာတွေ ရှိပါတယ်။ အဲ့ဒီအကြောင်းအရာတွေက ပုံမှန်ဆို ဘာမှမဟုတ်သလို ထင်ရပေမဲ့ တကယ့် real world မှာ ပြဿနာကြုံတွေ့ရတဲ့အခါ root cause တစ်ခုကို ရှာဖွေဖို့အတွက် အများကြီး အထောက်အကူပြုပါတယ်။ BGP မှာတင်မဟုတ်ဘူး IGP ဖြစ်တဲ့ OSPF၊ IS-IS တွေမှာလည်း ရှိပါတယ်။</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">BGP Finite State Machine</a></li><li><a href="#s2">Lab Topology</a></li><li><a href="#s3">State → Message → Wireshark filter</a></li><li><a href="#s4">State 1: Idle</a></li><li><a href="#s5">State 2: Connect</a></li><li><a href="#s6">State 3: Active</a></li><li><a href="#s7">State 4: OpenSent — OPEN</a></li><li><a href="#s8">State 5: OpenConfirm — KEEPALIVE</a></li><li><a href="#s9">State 6: Established — UPDATE</a></li><li><a href="#s10">Any state → Idle: NOTIFICATION</a></li><li><a href="#s11">State ၆ ခု Summary</a></li><li><a href="#s12">Troubleshooting မှာ မှတ်ထားသင့်တာတွေ ⚠️</a></li></ol></nav>
+<article>
+<h2 id="s1" style="margin-top:0;border-top:0;padding-top:0">BGP Finite State Machine</h2>
+<p>ဒီနေ့ ပြောမယ့် အကြောင်းအရာကတော့ BGP session တစ်ခု <strong>Established</strong> ဖြစ်ဖို့ ဖြတ်သန်းရတဲ့ အဆင့် ၆ ဆင့်အကြောင်း ပြောသွားမှာပါ။ ပုံမှန်အားဖြင့် <code>neighbor &lt;neighbor-ip&gt;</code> ရိုက်လိုက်ရင် BGP session တစ်ခု established ဖြစ်သွားတာပဲ ဆိုပေမဲ့ နောက်ကွယ်မှာ လုပ်ဆောင်သွားတဲ့ အဆင့်တွေကို သေချာသိမှ ဘယ်အဆင့်မှာ stuck ဖြစ်နေရင် ဘာကြောင့်ဖြစ်နေတယ်ဆိုတာ သိပြီး လျင်လျင်မြန်မြန် ပြင်ဆင်နိုင်မှာ ဖြစ်ပါတယ်။</p>
+<p>BGP မှာ established ဖြစ်ဖို့ ဖြတ်သန်းရတဲ့ အဆင့် ၆ ဆင့်ကို တစ်နည်းအားဖြင့် <strong>BGP Finite State Machine (FSM)</strong> လို့လည်း ခေါ်ပါတယ်။ ကဲ အောက်မှာ ပုံလေးနဲ့ ကြည့်လိုက်ရအောင် 👇</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-1.png" width="2016" height="921" alt="BGP finite state machine: Idle, Connect, Active, OpenSent, OpenConfirm, Established; any error returns to Idle" loading="lazy"></button></figure>
+<h2 id="s2">Lab Topology</h2>
+<p>ဒီ အဆင့် ၆ ဆင့် တစ်ဆင့်ချင်းစီ ဘယ်လို အလုပ်လုပ်သွားလဲ ရှင်းရှင်းလင်းလင်း ရှင်းပြလို့ရအောင် အောက်မှာ Lab topology လေးတစ်ခု ထည့်ပေးထားပါတယ်။ အဲ့ဒီ topology အပေါ်မှာ အခြေခံပြီး ရှင်းပြသွားမှာ ဖြစ်ပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>Router</th><th>AS</th><th>Interface IP</th><th>Router ID</th><th>Role</th></tr></thead><tbody><tr><td>R1</td><td>65001</td><td>192.0.2.1/30 (ge-0/0/0)</td><td>198.51.100.1</td><td>TCP ကို စဖွင့်တဲ့ဘက်</td></tr><tr><td>R2</td><td>65002</td><td>192.0.2.2/30 (ge-0/0/0)</td><td>198.51.100.2</td><td>TCP 179 ကို listen လုပ်တဲ့ဘက်</td></tr></tbody></table></div>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-2.png" width="2016" height="1005" alt="Lab: one eBGP session between R1 (AS 65001) and R2 (AS 65002) on 192.0.2.0/30, with a Wireshark capture point on the link" loading="lazy"></button></figure>
+<h2 id="s3">State → Message → Wireshark filter</h2>
+<p>ဒီ chart မှာတော့ state တစ်ခုချင်းစီ၊ state တစ်ခုချင်းစီမှာ ပို့တဲ့ message တွေရယ်၊ Wireshark <code>bgp.pcap</code> ဖိုင်တစ်ခုကို state တစ်ခုချင်းစီအလိုက် filter လုပ်ကြည့်လို့ရမယ့် keyword တွေပါ တွဲထည့်ပေးထားပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>State</th><th>Real-world ဥပမာ</th><th>ပို့တဲ့ message</th><th>Wireshark display filter</th></tr></thead><tbody><tr><td>Idle</td><td>ဖုန်းကို စားပွဲပေါ် တင်ထားတယ်</td><td>မရှိ</td><td>—</td></tr><tr><td>Connect</td><td>နံပါတ်နှိပ်ပြီး ဖုန်းမြည်နေတယ်</td><td>TCP SYN / SYN-ACK / ACK</td><td><code>tcp.port == 179 &amp;&amp; tcp.flags.syn == 1</code></td></tr><tr><td>Active</td><td>ဖုန်းမကိုင်လို့ ခဏနေ ပြန်ခေါ်မယ်</td><td>TCP SYN retry, RST</td><td><code>tcp.port == 179 &amp;&amp; tcp.flags.reset == 1</code></td></tr><tr><td>OpenSent</td><td>မိတ်ဆက်ကတ် ပေးတယ်</td><td>OPEN (Type 1)</td><td><code>bgp.type == 1</code></td></tr><tr><td>OpenConfirm</td><td>"သဘောတူပါတယ်" ကို စောင့်တယ်</td><td>KEEPALIVE (Type 4)</td><td><code>bgp.type == 4</code></td></tr><tr><td>Established</td><td>တကယ့် စကားဝိုင်း</td><td>UPDATE (2), KEEPALIVE (4), ROUTE-REFRESH (5)</td><td><code>bgp.type == 2, bgp.type == 5</code></td></tr><tr><td>Any → Idle</td><td>"ဒီအကြောင်းကြောင့် ဖုန်းချပါတော့မယ်"</td><td>NOTIFICATION (Type 3)</td><td><code>bgp.type == 3</code></td></tr></tbody></table></div>
+<p>ဒီမှာလည်း Wireshark filter တစ်ခုချင်းစီကနေ ဘာကို သိရမလဲဆိုတဲ့ chart လေး လုပ်ပေးထားပါတယ်။ State တွေ message တွေကို လေ့လာတဲ့အချိန်နဲ့ troubleshoot လုပ်တဲ့အခါ အသုံးဝင်ပါလိမ့်မယ်။</p>
+<p class="cap">Display filters</p>
+<div class="tbl"><table><thead><tr><th>Filter</th><th>ဘာကို ပြလဲ</th></tr></thead><tbody><tr><td><code>tcp.port == 179</code></td><td>BGP TCP traffic အားလုံး (handshake, ACK, FIN, RST အပါအဝင်)</td></tr><tr><td><code>bgp</code></td><td>BGP message ပါတဲ့ packet တွေပဲ</td></tr><tr><td><code>bgp.type == 1 / 2 / 3 / 4 / 5</code></td><td>OPEN / UPDATE / NOTIFICATION / KEEPALIVE / ROUTE-REFRESH</td></tr><tr><td><code>tcp.flags.reset == 1 &amp;&amp; tcp.port == 179</code></td><td>Active state မှာ ပိတ်မိနေတဲ့ အကြောင်းရင်း ရှာဖို့</td></tr><tr><td><code>tcp.analysis.retransmission &amp;&amp; tcp.port == 179</code></td><td>Hold Timer Expired မဖြစ်ခင် retransmission တွေ ရှိမရှိ စစ်ဖို့</td></tr></tbody></table></div>
+<p>ကဲ state တစ်ခုချင်းစီနဲ့ ဘယ် state မှာ ဘယ် message type တွေ အလုပ်လုပ်လဲဆိုတာ လေ့လာကြည့်လိုက်ရအောင် 🚀</p>
+<h2 id="s4">State 1: Idle</h2>
+<p><strong>Idle</strong> က BGP session တိုင်းရဲ့ စမှတ် ဖြစ်သလို error ဖြစ်တိုင်း session ပြန်ကျရာ state လည်း ဖြစ်ပါတယ်။ ဒီ state မှာ BGP resource တွေကို မယူထားသေးပါဘူး။ Router က TCP port 179 ကို connection မဖွင့်သေးသလို peer ဘက်က ဆက်လာတဲ့ connection ကိုလည်း ငြင်းပါတယ်။ ဒါပေမယ့် BGP configuration active ဖြစ်ပြီဆိုတာနဲ့ Idle state က စပြီး start event နဲ့ Connect state ကို ပြောင်းသွားပါတယ်။ Idle state ကနေ Connect state ကို ပြောင်းဖို့ start event ၃ မျိုး ရှိပါတယ်။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-3.png" width="1536" height="650" alt="Start event types: ManualStart, AutomaticStart, Passive start, with Junos examples" loading="lazy"></button></figure>
+<h3>Manual Start</h3>
+<p>Router မှာ BGP configuration လုပ်ပြီး <code>commit</code> လုပ်လိုက်တာ manual start ဖြစ်ပါတယ်။ Commit ပြီးတာနဲ့ Idle ကနေ TCP SYN ပို့ပြီး Connect state ကို ပြောင်းသွားပါတယ်။</p>
+<p class="cap">BGP configuration in Junos — R1</p><pre><code>set routing-options router-id 198.51.100.1
+set routing-options autonomous-system 65001
+set protocols bgp group EBGP type external
+set protocols bgp group EBGP peer-as 65002
+set protocols bgp group EBGP neighbor 192.0.2.2
+commit</code></pre>
+<pre><code>user@R1&gt; show bgp summary
+Threading mode: BGP I/O
+Groups: 1 Peers: 1 Down peers: 1
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0
+                       0          0          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+192.0.2.2             65002         12         11       0       1        1:42 Idle</code></pre>
+<p>နောက်ထပ် manual start တစ်ခုကတော့ <code>clear bgp neighbor</code> command ရိုက်တဲ့အချိန် ဖြစ်ပါတယ်။</p>
+<h3>Automatic Start</h3>
+<p>Automatic start ကတော့ state တစ်ခုကနေ Idle state ကို ပြန်ရောက်လာပြီး retry ပြန်လုပ်တဲ့ အခြေအနေကို ပြောတာပါ။ ဘယ် state ကနေမဆို ဒီ event တွေ ဖြစ်ရင် Idle ကို ပြန်ကျပါတယ် —</p>
+<ul><li>Peer ဆီက NOTIFICATION ရောက်လာတာ၊ ဒါမှမဟုတ် ကိုယ့်ဘက်က ပို့တာ (Bad Peer AS၊ prefix-limit ကျော်တာ စသည်)</li><li>Hold Timer ကုန်သွားတာ (Junos default 90 s အတွင်း KEEPALIVE သို့မဟုတ် UPDATE မရောက်တာ)</li><li>TCP connection ပြတ်သွားတာ (link down ဖြစ်တာ၊ RST ရောက်လာတာ)</li><li>Connect မှာ TCP fail ဖြစ်ပြီး DelayOpen timer မ run တာ</li><li>Operator က ManualStop လုပ်တာ (deactivate လုပ်တာ)</li></ul>
+<aside class="try">💡 Idle ကို ပြန်ကျတိုင်း router က TCP ကို ပိတ်၊ resource တွေ release လုပ်၊ အဲ့ဒီ peer ဆီက ရထားတဲ့ route အားလုံးကို ဖျက်ပြီး automatic start နဲ့ retry ပြန်လုပ်ပါတယ်။</aside>
+<h3>Passive Start</h3>
+<p>Passive start ကတော့ <code>passive</code> ထည့်ထားတဲ့ router က peer ဆီကို TCP connection (port 179 ကို SYN) ကိုယ်တိုင် မဖွင့်တော့ပါဘူး။ Peer ဘက်က ဆက်လာမှာကိုပဲ port 179 မှာ listen လုပ်ပြီး စောင့်ပါတယ်။ TCP တက်ပြီးရင်တော့ OPEN၊ KEEPALIVE၊ UPDATE တွေကို ပုံမှန်အတိုင်း ပို့ပါတယ်။</p>
+<p>အောက်ပါ အခြေအနေတွေမှာ passive start ကို သုံးပါတယ် —</p>
+<ul><li><strong>Peer များတဲ့ router (route server, hub)</strong> — Router က peer ရာနဲ့ချီဆီ TCP retry မလုပ်ရဘဲ ဝင်လာတာကိုပဲ လက်ခံလို့ CPU သက်သာပါတယ်။</li><li><strong>Dynamic neighbor (allow)</strong> — <code>set protocols bgp group X allow 192.0.2.0/24</code> လို range နဲ့ peer လက်ခံတဲ့အခါ peer IP ကို ကြိုမသိလို့ connection ကို ကိုယ်တိုင် ဖွင့်လို့ မရပါဘူး။ ဒါကြောင့် အလိုအလျောက် passive လိုမျိုး အလုပ်လုပ်ပါတယ်။</li><li><strong>Connection collision ရှောင်ချင်တဲ့အခါ</strong> — နှစ်ဖက်လုံး တစ်ပြိုင်နက် TCP ဖွင့်လို့ TCP session နှစ်ခုဖြစ်ပြီး တစ်ခုကို Cease 6/7 (Connection Collision Resolution) နဲ့ ပိတ်ရတာမျိုးကို ရှောင်ပါတယ်။</li><li><strong>Security / control</strong> — ဘယ်ဘက်က connection စဖွင့်မလဲကို ထိန်းချင်တဲ့အခါ (ဥပမာ customer ဘက်ကပဲ ISP ဆီ ဆက်ရမယ်ဆိုတဲ့ design)။</li></ul>
+<h2 id="s5">State 2: Connect</h2>
+<p>Connect state မှာ BGP က TCP port 179 connection တက်လာဖို့ စောင့်နေပါတယ်။ ဒီ state မှာ BGP message တစ်ခုမှ မပို့ရသေးပါဘူး။ TCP 3-way handshake ပြီးတာနဲ့ OPEN ပို့ပြီး OpenSent ကို ကူးပါတယ်။ အောက်က Wireshark packet မှာ R1 ကနေ TCP SYN ပို့တယ်၊ R2 ကနေ SYN-ACK ပြန်ပို့တယ်၊ ပြီးတော့ R1 ကနေ ACK ပြန်ပို့ပြီးတာနဲ့ OpenSent ကို ကူးပါတယ်။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-4.png" width="1344" height="1176" alt="Wireshark: TCP SYN from 192.0.2.1 to port 179 with TTL 1, the eBGP single-hop default, followed by SYN-ACK and ACK" loading="lazy"></button></figure>
+<h3>ဒီ packet ထဲက အရေးကြီးတဲ့ field တွေ</h3>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-5.png" width="1752" height="1142" alt="Important fields in the SYN: destination port 179, TTL 1, SYN flag, MSS option, TCP MD5 option" loading="lazy"></button></figure>
+<h2 id="s6">State 3: Active</h2>
+<p>Active ဆိုတာ session မတက်သေးဘူးလို့ အဓိပ္ပာယ်ရပါတယ်။ Router က peer ဘက်က ဝင်လာမယ့် TCP ကို listen လုပ်ရင်း ConnectRetry timer ကုန်ရင် Connect ကို ပြန်ကူးပြီး ထပ်ကြိုးစားပါတယ်။</p>
+<aside class="try">💡 နာမည်က "Active" ဆိုပေမဲ့ session ကောင်းနေတာ မဟုတ်ပါဘူး။ <code>show bgp summary</code> မှာ peer က Active နဲ့ ကြာကြာ ရပ်နေရင် TCP 179 မရောက်လို့ ဖြစ်တာများပါတယ်။</aside>
+<h2 id="s7">State 4: OpenSent — OPEN message</h2>
+<p>TCP တက်ပြီးတာနဲ့ router နှစ်လုံးလုံးက OPEN ကို ပို့ပြီး peer ဆီက OPEN message ကို စောင့်ပါတယ်။ ရောက်လာတဲ့ OPEN message ထဲက field တွေက ကိုယ့်ဆီမှာ configure လုပ်ထားတဲ့အတိုင်း မှန်ရင် KEEPALIVE ပြန်ပို့ပြီး OpenConfirm ကို ကူးပါတယ်။ မှားရင် NOTIFICATION (error code 2) ပို့ပြီး Idle ကို ကျပါတယ်။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-6.png" width="1344" height="1296" alt="Wireshark: OPEN message from R1 — Version 4, My AS 65001 (bytes fd e9), Hold Time 90, BGP Identifier 198.51.100.1, capabilities" loading="lazy"></button></figure>
+<h3>Field တစ်ခုချင်း နဲ့ မှားရင် ဘာဖြစ်မလဲ</h3>
+<div class="tbl"><table><thead><tr><th>Field</th><th>Size</th><th>ပါဝင်တာ</th><th>မှားရင် NOTIFICATION</th></tr></thead><tbody><tr><td>Version</td><td>1</td><td>4</td><td>2/1 Unsupported Version Number</td></tr><tr><td>My AS</td><td>2</td><td>ပို့သူရဲ့ AS။ 4-byte AS ဖြစ်ရင် AS_TRANS 23456 ကို ထည့်ပြီး တကယ့် AS ကို capability 65 ထဲမှာ ထည့်ပါတယ်</td><td>config ထဲက peer-as နဲ့ မကိုက်ရင် 2/2 Bad Peer AS</td></tr><tr><td>Hold Time</td><td>2</td><td>စက္ကန့်။ Junos default 90။ နှစ်ဖက်ကြားမှာ ငယ်တဲ့တန်ဖိုးကို သုံးပါတယ်</td><td>1 သို့မဟုတ် 2 ဆိုရင် 2/6 Unacceptable Hold Time (0 သို့မဟုတ် ≥ 3 ပဲ ခွင့်ပြု)</td></tr><tr><td>BGP Identifier</td><td>4</td><td>Router ID</td><td>0 ဖြစ်ရင်၊ ဒါမှမဟုတ် iBGP peer ရဲ့ ID က ကိုယ့် ID နဲ့ တူရင် 2/3 Bad BGP Identifier (eBGP မှာ တူတာကို RFC 6286 က ခွင့်ပြုပါတယ်)</td></tr><tr><td>Opt Parm Len</td><td>1</td><td>Optional Parameters ရဲ့ bytes</td><td>—</td></tr><tr><td>Optional Parameters</td><td>var</td><td>Capabilities (param type 2)</td><td>မဖြစ်မနေလိုတဲ့ capability ကို peer မထောက်ပံ့ရင် 2/7 Unsupported Capability</td></tr></tbody></table></div>
+<p class="cap">အသုံးများတဲ့ Capability codes</p>
+<div class="tbl"><table><thead><tr><th>Code</th><th>Capability</th><th>Junos config</th></tr></thead><tbody><tr><td>1</td><td>Multiprotocol Extensions (AFI/SAFI)</td><td><code>family inet unicast</code>, <code>family inet6 unicast</code>, <code>family inet-vpn unicast</code>, <code>family evpn signaling</code></td></tr><tr><td>2</td><td>Route Refresh</td><td>default</td></tr><tr><td>6</td><td>Extended Message</td><td>—</td></tr><tr><td>64</td><td>Graceful Restart</td><td><code>set routing-options graceful-restart</code></td></tr><tr><td>65</td><td>4-octet AS Number</td><td>default</td></tr><tr><td>69</td><td>ADD-PATH</td><td><code>family inet unicast add-path receive / send</code></td></tr></tbody></table></div>
+<h2 id="s8">State 5: OpenConfirm — KEEPALIVE message</h2>
+<p>Peer ရဲ့ OPEN ကို လက်ခံပြီးတာနဲ့ KEEPALIVE ပို့ပြီး peer ဆီက KEEPALIVE ကို စောင့်ပါတယ်။ ရောက်လာရင် Established ဖြစ်ပြီး NOTIFICATION ရောက်လာရင် သို့မဟုတ် Hold timer ကုန်ရင် Idle ကို ကျပါတယ်။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-7.png" width="2016" height="1113" alt="Wireshark: KEEPALIVE message — a 19-byte header, Type 4, no body" loading="lazy"></button></figure>
+<h2 id="s9">State 6: Established — UPDATE message</h2>
+<p>Established ဖြစ်တာနဲ့ router တွေက policy ဖြတ်ပြီးသား route တွေကို UPDATE နဲ့ ပို့ပြီး initial table ပို့ပြီးရင် End-of-RIB နဲ့ အချက်ပြပါတယ်။ အဲ့ဒီနောက် အပြောင်းအလဲ ရှိမှသာ incremental UPDATE ပို့ပါတယ် (periodic refresh မလုပ်ပါ)။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-8.png" width="2016" height="2103" alt="Wireshark: UPDATE message — one attribute set (ORIGIN, AS_PATH 65002, NEXT_HOP 192.0.2.2, MED 50) shared by two /25 prefixes" loading="lazy"></button></figure>
+<p>Established မှာ UPDATE အပြင် ROUTE-REFRESH (session မချဘဲ route တွေ ပြန်တောင်းတာ) နဲ့ periodic KEEPALIVE (session ရှင်သေးကြောင်း ပြတာ) ကို မြင်ရပါတယ်။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-9.png" width="2016" height="1248" alt="Wireshark: ROUTE-REFRESH message asking R2 to resend IPv4 unicast (AFI 1, SAFI 1)" loading="lazy"></button></figure>
+<h2 id="s10">Any state → Idle: NOTIFICATION message</h2>
+<p>Error တစ်ခုခု တွေ့ရင် router က NOTIFICATION ပို့ပြီး TCP ကို ချက်ချင်းပိတ်ကာ Idle ကို ပြန်ကျပါတယ်။ အဲ့ဒီ peer ဆီက ရထားတဲ့ route အားလုံးကိုလည်း ဖျက်ပါတယ်။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-3-10.png" width="2016" height="1248" alt="Wireshark: NOTIFICATION 2/2 — R2 rejects My AS 65001 as Bad Peer AS, then closes TCP with FIN" loading="lazy"></button></figure>
+<p>TCP တက်တာနဲ့ R2 က သူ့ OPEN ကို အရင်ပို့ပါတယ် (packet 12)။ R1 ရဲ့ OPEN ထဲက My AS က R2 မှာ configure လုပ်ထားတဲ့ peer-as 65003 နဲ့ မကိုက်လို့ NOTIFICATION ပို့ပါတယ် (packet 13)။ Minor error code 02 (Bad Peer AS) ကို အနီရောင်နဲ့ highlight လုပ်ထားပါတယ်။ ပြီးတာနဲ့ R2 က TCP FIN ပို့ပြီး session ကို ပိတ်ပါတယ် (packet 14)။</p>
+<aside class="try">💡 Data field ထဲက <code>fde9</code> (= 65001) က R2 လက်ခံရရှိခဲ့တဲ့ "မှားနေတဲ့" AS ပါ။ Wireshark မှာ ဒီတန်ဖိုးကို ကြည့်လိုက်ရုံနဲ့ ဘယ်ဘက် config ကို ပြင်ရမလဲ သိနိုင်ပါတယ်။</aside>
+<h2 id="s11">State ၆ ခု Summary</h2>
+<p>ခုဆို state ၆ ခုကို summary ကြည့်လိုက်ကြရအောင် 📝</p>
+<ol class="sum"><li><strong>Idle</strong> — BGP packet မပို့သေးပါ။ Incoming TCP ကိုလည်း ငြင်းပါတယ်။</li><li><strong>Connect</strong> — TCP port 179 ပေါ်မှာ 3-way handshake ပြီးဖို့ စောင့်နေပါတယ်။</li><li><strong>Active</strong> — TCP ကို retry လုပ်ရင်း peer ဘက်က ဝင်လာမှာကိုလည်း listen လုပ်နေပါတယ်။</li><li><strong>OpenSent</strong> — OPEN message ထဲမှာ Version၊ My AS၊ Hold Time၊ BGP Identifier (router-id) နဲ့ Capabilities (MP-BGP၊ 4-byte AS၊ Route Refresh) ပါပါတယ်။</li><li><strong>OpenConfirm</strong> — KEEPALIVE ကို အပြန်အလှန် ပို့ပါတယ်။ Header 19 bytes ပဲ ပါပြီး data မပါပါဘူး။</li><li><strong>Established</strong> — UPDATE နဲ့ prefix တွေကို advertise/withdraw လုပ်ပြီး KEEPALIVE နဲ့ session ကို ထိန်းထားပါတယ်။</li></ol>
+<p>ပြဿနာ ရှိရင်တော့ NOTIFICATION ပို့ပြီး Idle ကို ပြန်ကျပါတယ်။</p>
+<h2 id="s12">Troubleshooting မှာ မှတ်ထားသင့်တာတွေ ⚠️</h2>
+<ul><li><strong>Idle / Connect / Active ကြား လှည့်နေရင်</strong> → TCP 179 မရောက်တာပါ။ Junos မှာ lo0 firewall filter ကို အရင်စစ်ပါ။</li><li><strong>OpenSent ကနေ Idle ကျရင်</strong> → OPEN parameter မကိုက်တာပါ။ အများဆုံးက peer-as မှားတာ (NOTIFICATION 2/2 Bad Peer AS)။</li><li><strong>Router-id တူလို့ reject ဖြစ်တာ</strong> က iBGP မှာပဲပါ။ eBGP မှာတော့ RFC 6286 အရ ခွင့်ပြုပါတယ်။</li><li><strong>Hold time (Junos default 90 s) ကုန်ရင်</strong> → NOTIFICATION code 4 (Hold Timer Expired)။</li></ul>
+<nav class="pn" aria-label="Episode"><a class="prev" href="/blog/ISP-Network-Engineer-Life/2.iBGP-vs-eBGP/"><span>← Episode 2</span>🌐Design Perspective: iBGP vs eBGP — ဘယ်အချိန်မှာ ဘာကို သုံးမလဲ 🌐</a></nav>
+</article>
+</div>
+<footer>© 2027 Wepro Network Solution and Training · <a href="/blog/ISP-Network-Engineer-Life/">ဆောင်းပါးအားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""><button type="button" aria-label="ပိတ်ရန်">✕</button></div>
+<script>{
+const bar=document.getElementById('progress'),up=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';up.classList.toggle('show',h.scrollTop>600)},{passive:true});
+up.onclick=()=>scrollTo({top:0});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));map.get(e.target.id)?.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+}</script>
+<script>{
+const lb=document.getElementById('lb'),im=lb.querySelector('img'),x=lb.querySelector('button');let from;
+const shut=()=>{lb.classList.remove('open');from?.focus()};
+document.querySelectorAll('.pic button').forEach(b=>b.onclick=()=>{from=b;const i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');x.focus()});
+lb.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))shut()});
+}</script>
+</body>
+</html>
