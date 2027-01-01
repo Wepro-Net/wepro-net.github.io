@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Network | Network 101</title>
+<meta name="description" content="Network ဆိုတာ ဘာလဲ၊ ဘယ်လိုပစ္စည်းတွေ ပါလဲ၊ data ဘယ်လိုသွားလဲ">
+<meta property="og:title" content="Introduction to Network">
+<meta property="og:description" content="Network ဆိုတာ ဘာလဲ၊ ဘယ်လိုပစ္စည်းတွေ ပါလဲ၊ data ဘယ်လိုသွားလဲ">
+<link rel="stylesheet" href="/blog/style.css">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="/blog/">Blog</a> / <a href="/blog/Network-101/">Network 101</a> / 1</nav>
+<main>
+  <h1>Introduction to Network</h1>
+  <p class="lead">Network ဆိုတာ ဘာလဲ၊ ဘယ်လိုပစ္စည်းတွေ ပါလဲ၊ data ဘယ်လိုသွားလဲ။</p>
+
+  <h2>Network ဆိုတာ ဘာလဲ</h2>
+  <p>Device နှစ်ခု သို့မဟုတ် နှစ်ခုထက်ပိုပြီး ချိတ်ဆက်ကာ data ဖလှယ်နိုင်ရင် network လို့ ခေါ်ပါတယ်။ အိမ်မှာ ဖုန်းနဲ့ laptop ကို Wi-Fi တစ်ခုတည်း ချိတ်ထားတာလည်း network တစ်ခုပါပဲ။</p>
+
+  <h2>Network အမျိုးအစား</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Network အမျိုးအစား ဇယား">
+  <table>
+    <thead><tr><th scope="col">အမျိုးအစား</th><th scope="col">အကျယ်အဝန်း</th><th scope="col">ဥပမာ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">LAN</th><td>အိမ်၊ ရုံး၊ အဆောက်အအုံ</td><td>ရုံးတွင်း network</td></tr>
+      <tr><th scope="row">WLAN</th><td>ကြိုးမဲ့ LAN</td><td>အိမ်က Wi-Fi</td></tr>
+      <tr><th scope="row">WAN</th><td>မြို့၊ နိုင်ငံ အချင်းချင်း</td><td>ရုံးခွဲတွေ ချိတ်တာ၊ Internet</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>အဓိက device များ</h2>
+  <ul>
+    <li><strong>Switch:</strong> LAN တစ်ခုတည်းက device တွေကို ချိတ်ပေးပြီး MAC address ကို ကြည့်ကာ data ပို့ပေးပါတယ်။</li>
+    <li><strong>Router:</strong> မတူတဲ့ network တွေကို ချိတ်ပေးပြီး IP address ကို ကြည့်ကာ လမ်းကြောင်း ရွေးပေးပါတယ်။</li>
+    <li><strong>Access Point:</strong> Wi-Fi device တွေကို ကြိုးနဲ့ချိတ်ထားတဲ့ network ထဲ ဝင်ခွင့်ပေးပါတယ်။</li>
+    <li><strong>Firewall:</strong> သတ်မှတ်ထားတဲ့ rule တွေနဲ့ traffic ကို ခွင့်ပြု သို့မဟုတ် ပိတ်ပါတယ်။</li>
+  </ul>
+  <p>အိမ်သုံး router အများစုမှာ ဒီလုပ်ဆောင်ချက် လေးခုလုံး တစ်လုံးတည်း ပါတတ်ပါတယ်။</p>
+
+  <h2>Website ဖွင့်ရင် ဘာဖြစ်လဲ</h2>
+  <ol>
+    <li>Browser က website နာမည်ရဲ့ IP address ကို DNS ဆီမှာ မေးပါတယ်။</li>
+    <li>ကွန်ပျူတာက request ကို packet တွေအဖြစ် ခွဲပြီး router (default gateway) ဆီ ပို့ပါတယ်။</li>
+    <li>Router တွေက packet တွေကို web server ဆီ အဆင့်ဆင့် ပို့ပေးပါတယ်။</li>
+    <li>Server က ပြန်ပို့တဲ့ data ကို browser က page အဖြစ် ပြပါတယ်။</li>
+  </ol>
+
+  <h2>လက်တွေ့ စမ်းကြည့်ရန်</h2>
+  <p>Windows မှာ Command Prompt ဖွင့်ပြီး ရိုက်ကြည့်ပါ။</p>
+<pre tabindex="0"><code>ipconfig
+ping 8.8.8.8
+nslookup github.com
+tracert github.com</code></pre>
+  <ul>
+    <li><code>ipconfig</code> က ကိုယ့် IP address နဲ့ default gateway ကို ပြပါတယ်။</li>
+    <li><code>ping</code> က တစ်ဖက် device ဆီ ရောက်လား စစ်ပါတယ်။</li>
+    <li><code>nslookup</code> က နာမည်ကနေ IP address ရှာပါတယ်။</li>
+    <li><code>tracert</code> က ဖြတ်သွားတဲ့ router တွေကို ပြပါတယ်။</li>
+  </ul>
+
+  <h2>ကိုယ့်ကိုယ်ကို စစ်ကြည့်ပါ</h2>
+  <details><summary>Switch နဲ့ router ဘာကွာလဲ</summary><p>Switch က network တစ်ခုတည်းအတွင်း ချိတ်ပေးပြီး router က မတူတဲ့ network တွေကို ချိတ်ပေးပါတယ်။</p></details>
+  <details><summary>DNS က ဘာလုပ်ပေးလဲ</summary><p>Website နာမည်ကို IP address အဖြစ် ပြောင်းပေးပါတယ်။</p></details>
+
+  <p><a href="/blog/Network-101/">← Network 101 သင်ခန်းစာများ</a></p>
+</main>
+</body>
+</html>
