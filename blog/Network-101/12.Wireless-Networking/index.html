@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12 – Wireless Networking — Network+ (မြန်မာ)</title>
+<meta name="description" content="ကြိုးမဲ့ network က အဆင်ပြေပေမဲ့ ပြဿနာတွေလည်း အများကြီးပါ — လေထဲမှာ လူတိုင်းကြားလို့ရတယ်၊ အိမ်နီးချင်း AP တွေ ချင်းချင်း နှောင့်ယှက်တယ်။ 802.11 ရဲ့ ခရီးစဉ်ကို ပြန်ကြည့်ရအောင်။">
+<meta property="og:title" content="Chapter 12 – Wireless Networking">
+<meta property="og:description" content="ကြိုးမဲ့ network က အဆင်ပြေပေမဲ့ ပြဿနာတွေလည်း အများကြီးပါ — လေထဲမှာ လူတိုင်းကြားလို့ရတယ်၊ အိမ်နီးချင်း AP တွေ ချင်းချင်း နှောင့်ယှက်တယ်။ 802.11 ရဲ့ ခရီးစဉ်ကို ပြန်ကြည့်ရအောင်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 12</span>
+<h1>Chapter 12 – Wireless Networking</h1>
+<p class="lede">ကြိုးမဲ့ network က အဆင်ပြေပေမဲ့ ပြဿနာတွေလည်း အများကြီးပါ — လေထဲမှာ လူတိုင်းကြားလို့ရတယ်၊ အိမ်နီးချင်း AP တွေ ချင်းချင်း နှောင့်ယှက်တယ်။ 802.11 ရဲ့ ခရီးစဉ်ကို ပြန်ကြည့်ရအောင်။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">ကြိုးမဲ့ LAN ဟာ hub လိုပဲ</a></li><li><a href="#s2">မြန်ချင်လွန်းလို့ မျိုးဆက်သစ်တွေ — 802.11 Standards</a></li><li><a href="#s3">လမ်းကျပ်လို့ လမ်းသွယ်ခွဲရတယ် — Bands နဲ့ Channels</a><ul><li><a href="#s3-1">2.4 GHz — ဝေးဝေးရောက်ပေမဲ့ ကျပ်</a></li><li><a href="#s3-2">5 GHz နဲ့ 6 GHz — ကျယ်ပေမဲ့ တို</a></li><li><a href="#s3-3">Regulatory နဲ့ 802.11h</a></li><li><a href="#s3-4">Band steering</a></li></ul></li><li><a href="#s4">ကြိုးမဲ့ network ရဲ့ နာမည်နဲ့ ပုံသဏ္ဌာန်</a><ul><li><a href="#s4-1">SSID၊ BSSID၊ ESSID</a></li><li><a href="#s4-2">Network အမျိုးအစားများ</a></li><li><a href="#s4-3">AP အမျိုးအစား နဲ့ antenna</a></li></ul></li><li><a href="#s5">လေထဲက data ကို ဘယ်လိုကာကွယ်မလဲ — Wireless Security</a><ul><li><a href="#s5-1">Personal (PSK) နဲ့ Enterprise</a></li><li><a href="#s5-2">ဧည့်သည်တွေအတွက် — Guest network နဲ့ captive portal</a></li></ul></li><li><a href="#s6">Wi-Fi မရောက်တဲ့နေရာ — Cellular နဲ့ Satellite</a></li><li><a href="#s7">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s7-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>ကြိုးမဲ့ LAN ဟာ hub လိုပဲ</h2>
+<p>WLAN ကို နားလည်ဖို့ အလွယ်ဆုံးနည်းက &quot;hub ပေါ်က 10BaseT Ethernet&quot; လို့ မြင်ကြည့်တာပါ။ AP တစ်လုံးနဲ့ ချိတ်ထားတဲ့ client အားလုံးက channel တစ်ခုတည်းကို မျှသုံးရပြီး <strong>half-duplex</strong> — တစ်ချိန်မှာ တစ်လုံးပဲ ပြောလို့ရပါတယ်။ ရေဒီယိုလှိုင်းမှာ collision ကို ပြောနေစဉ်မှာ သိဖို့ ခက်လို့ Ethernet ရဲ့ CSMA/CD ကို မသုံးနိုင်ဘဲ <strong>CSMA/CA (Collision Avoidance)</strong> ကို သုံးပါတယ် — channel လွတ်မလွတ် နားထောင်မယ်၊ random စောင့်မယ်၊ ပို့ပြီးရင် ACK ပြန်ရမှ အောင်မြင်တယ်လို့ ယူဆတယ်။</p>
+<p>ဒီလို overhead တွေကြောင့် box ပေါ်မှာရေးထားတဲ့ &quot;1.2 Gbps&quot; ကို user တစ်ယောက်ချင်း ဘယ်တော့မှ မရပါဘူး — လက်တွေ့ throughput က တဝက်လောက်ပဲ ရတတ်ပါတယ်။ User များလာလေ တစ်ယောက်ချင်း ရတာ နည်းလာလေပါပဲ။ ပြီးတော့ အကွာအဝေး ဝေးလေ signal အားနည်းလေ၊ နံရံ၊ ရေ၊ သတ္တုတွေက ရေဒီယိုလှိုင်းကို ပိတ်တားလို့ အမြန်နှုန်းကလည်း ကျသွားပါတယ် (dynamic rate shifting)။</p>
+<p>WLAN ရဲ့ အစိတ်အပိုင်းတွေက — client မှာရှိတဲ့ <strong>wireless NIC</strong>၊ client တွေကို wired network နဲ့ ချိတ်ပေးတဲ့ <strong>AP (access point)</strong>၊ AP အများကို ဗဟိုကနေ စီမံတဲ့ <strong>WLAN controller</strong>၊ နဲ့ ရေဒီယိုလှိုင်းကို ဖြန့်ပေးတဲ့ <strong>antenna</strong>။ ကြိုးမဲ့ standard တွေကို IEEE က 802.11 အဖြစ် သတ်မှတ်ပြီး device အချင်းချင်း အဆင်ပြေမှုကို <strong>Wi-Fi Alliance</strong> က စစ်ဆေးပေးပါတယ်။ Frequency ပေါ်မှာ ဘယ်လောက် power သုံးရမလဲဆိုတာကိုတော့ နိုင်ငံတိုင်းရဲ့ regulator (US မှာ FCC) က ထိန်းချုပ်ပါတယ်။</p>
+<figure><img src="images/slide-132.jpg" width="1280" height="720" alt="Slide 132 — WLAN basics and CSMA/CA" loading="lazy"><figcaption>Slide 132 — WLAN basics and CSMA/CA</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>မြန်ချင်လွန်းလို့ မျိုးဆက်သစ်တွေ — 802.11 Standards</h2>
+<p>802.11 မူရင်း (2 Mbps) ကနေ စပြီး မျိုးဆက်တိုင်း &quot;မလုံလောက်ဘူး&quot; ဆိုတဲ့ ပြဿနာကနေ နောက်တစ်မျိုး ပေါ်လာပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>Standard</th><th>Wi-Fi name</th><th>Band</th><th>Max rate</th><th>ထူးခြားချက်</th></tr></thead><tbody><tr><td>802.11b</td><td>—</td><td>2.4 GHz</td><td>11 Mbps</td><td>DSSS၊ အရင်ဆုံး အောင်မြင်</td></tr><tr><td>802.11a</td><td>—</td><td>5 GHz</td><td>54 Mbps</td><td>OFDM၊ နံရံဖောက်ရတာ အားနည်း</td></tr><tr><td>802.11g</td><td>—</td><td>2.4 GHz</td><td>54 Mbps</td><td>b နဲ့ backward compatible</td></tr><tr><td>802.11n</td><td>Wi-Fi 4</td><td>2.4 / 5 GHz</td><td>600 Mbps</td><td><strong>MIMO</strong>၊ <strong>channel bonding</strong> (40 MHz)</td></tr><tr><td>802.11ac</td><td>Wi-Fi 5</td><td>5 GHz</td><td>~6.9 Gbps</td><td>80/160 MHz၊ <strong>MU-MIMO</strong> (downlink)</td></tr><tr><td>802.11ax</td><td>Wi-Fi 6 / 6E</td><td>2.4 / 5 / 6 GHz</td><td>~9.6 Gbps</td><td><strong>OFDMA</strong>၊ uplink+downlink MU-MIMO၊ 6E က 6 GHz</td></tr><tr><td>802.11be</td><td>Wi-Fi 7</td><td>2.4 / 5 / 6 GHz</td><td>~46 Gbps</td><td>320 MHz၊ multi-link operation</td></tr></tbody></table></div>
+<p>b နဲ့ g က 2.4 GHz မှာမို့ microwave oven၊ Bluetooth၊ cordless phone တွေနဲ့ နှောင့်ယှက်ပါတယ်။ b/g mixed mode မှာ b client တစ်လုံးပါရင် အားလုံး နှေးသွားတတ်ပါတယ်။ 802.11n က antenna အများနဲ့ stream အများကို တပြိုင်နက်ပို့တဲ့ MIMO ကို စတင်ခဲ့ပြီး၊ Wi-Fi 6 ရဲ့ OFDMA ကတော့ channel တစ်ခုကို အပိုင်းလေးတွေခွဲပြီး client အများကို တပြိုင်နက် ဆက်သွယ်ပေးတာမို့ လူစုံတဲ့နေရာ (stadium၊ ရုံးကြီး) တွေမှာ အကျိုးအများဆုံးပါ။</p>
+<figure><img src="images/slide-133.jpg" width="1280" height="720" alt="Slide 133 — From 802.11b to Wi-Fi 7" loading="lazy"><figcaption>Slide 133 — From 802.11b to Wi-Fi 7</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>လမ်းကျပ်လို့ လမ်းသွယ်ခွဲရတယ် — Bands နဲ့ Channels</h2>
+<h3 id="s3-1">2.4 GHz — ဝေးဝေးရောက်ပေမဲ့ ကျပ်</h3>
+<p>2.4 GHz မှာ channel 11 ခု (US) ရှိပေမဲ့ channel တစ်ခုက 22 MHz ကျယ်ပြီး channel နံပါတ်တွေက 5 MHz ပဲခွာလို့ အပြန်အလှန် ထပ်နေပါတယ်။ ထပ်မနေတဲ့ <strong>non-overlapping channel</strong> က <strong>1၊ 6၊ 11</strong> သုံးခုပဲ ရှိပါတယ်။ ဘေးချင်းကပ် AP တွေကို 1–6–11 အလှည့်ကျ ထားရမယ်။ ရေဒီယိုလှိုင်း ဝေးဝေးရောက်လို့ နံရံဖောက်လည်း ကောင်းပေမဲ့ အိမ်နီးချင်း အားလုံး မျှသုံးနေလို့ ကျပ်ပါတယ်။</p>
+<h3 id="s3-2">5 GHz နဲ့ 6 GHz — ကျယ်ပေမဲ့ တို</h3>
+<p>5 GHz မှာ non-overlapping 20 MHz channel များစွာ (အနည်းဆုံး 23 ခုလောက်) ရှိပြီး 6 GHz (Wi-Fi 6E/7) က ထပ်ပြီး 1,200 MHz လောက် အသစ်ဖွင့်ပေးပါတယ်။ Frequency မြင့်လေ နံရံဖောက်ရတာ အားနည်းလေ၊ coverage ကျဉ်းလေ၊ ဒါပေမဲ့ interference နည်းလေပါ။</p>
+<p><strong>Channel width / bonding</strong> — 20 MHz channel တွေကို 40၊ 80၊ 160၊ (Wi-Fi 7 မှာ) 320 MHz အထိ ပေါင်းသုံးခြင်းက speed တိုးပေးပေမဲ့ non-overlapping channel အရေအတွက်ကို လျှော့ပါတယ်။ AP များတဲ့ ရုံးမျိုးမှာ 20/40 MHz က ပိုမိုကောင်းတတ်ပါတယ်။ 2.4 GHz မှာ bonding မလုပ်သင့်ပါဘူး။</p>
+<h3 id="s3-3">Regulatory နဲ့ 802.11h</h3>
+<p>5 GHz တချို့ channel တွေကို မိုးဇာတင် radar၊ လေယာဉ် radar တွေက သုံးနေလို့ <strong>802.11h</strong> က နည်းပညာနှစ်ခုထည့်ပေးပါတယ် — <strong>DFS (Dynamic Frequency Selection)</strong> — radar တွေ့ရင် channel ကို ချက်ချင်းပြောင်းပေး၊ <strong>TPC (Transmit Power Control)</strong> — လိုအပ်သလောက် power ပဲသုံး။ နိုင်ငံတိုင်း ခွင့်ပြုတဲ့ channel နဲ့ power မတူလို့ AP မှာ country code မှန်အောင် သတ်မှတ်ရပါတယ်။</p>
+<h3 id="s3-4">Band steering</h3>
+<p>Dual-band client တွေက များသောအားဖြင့် signal ပိုကောင်းသလို့ ထင်ရတဲ့ 2.4 GHz ဆီပဲ ချိတ်တတ်ပါတယ်။ <strong>Band steering</strong> က AP ဘက်ကနေ client ကို 5/6 GHz ဆီ တွန်းပို့ပေးလို့ 2.4 GHz ရဲ့ ကျပ်တည်းမှု လျှော့ပါတယ်။</p>
+<figure><img src="images/slide-134.jpg" width="1280" height="720" alt="Slide 134 — Bands, non-overlapping channels and width" loading="lazy"><figcaption>Slide 134 — Bands, non-overlapping channels and width</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>ကြိုးမဲ့ network ရဲ့ နာမည်နဲ့ ပုံသဏ္ဌာန်</h2>
+<h3 id="s4-1">SSID၊ BSSID၊ ESSID</h3>
+<ul>
+<li><strong>SSID</strong> — user မြင်ရတဲ့ network နာမည် (ဥပမာ <code>Office-WiFi</code>)။ AP က beacon နဲ့ ကြေညာပါတယ်။ Beacon ပိတ်လိုက်ရင် client တွေ list ထဲမှာ မမြင်ရတော့ပေမဲ့ sniffing tool နဲ့ ရှာပါသေးတယ် — security မဟုတ်ပါဘူး။</li>
+<li><strong>BSSID</strong> — AP radio ရဲ့ MAC address။ BSS (AP တစ်လုံး + သူ့ client တွေ) တစ်ခုကို ခွဲခြားတယ်။</li>
+<li><strong>ESSID</strong> — AP အများက SSID တူတူ သုံးပြီး <strong>ESS</strong> တစ်ခုဖြစ်တဲ့အခါ။ User က ရုံးထဲလမ်းလျှောက်ရင်း AP တစ်လုံးကနေ တစ်လုံး <strong>roam</strong> လုပ်လို့ရတယ်၊ cell တွေ 10–15% လောက် overlap ဖြစ်သင့်ပါတယ်။</li>
+</ul>
+<figure><img src="images/slide-135.jpg" width="1280" height="720" alt="Slide 135 — SSID, BSSID and ESSID" loading="lazy"><figcaption>Slide 135 — SSID, BSSID and ESSID</figcaption></figure>
+<h3 id="s4-2">Network အမျိုးအစားများ</h3>
+<ul>
+<li><strong>Infrastructure</strong> — client တွေက AP ဖြတ်ပြီး ဆက်သွယ်၊ ရုံးနဲ့အိမ်အများစု။</li>
+<li><strong>Ad hoc (IBSS)</strong> — AP မရှိဘဲ device အချင်းချင်း တိုက်ရိုက်။ Scale မဖြစ်၊ security အားနည်း။</li>
+<li><strong>Point-to-point</strong> — အဆောက်နှစ်ခုကြား directional antenna နဲ့ wireless bridge။</li>
+<li><strong>Mesh</strong> — AP တွေက အချင်းချင်း ကြိုးမဲ့နဲ့ backhaul လုပ်၊ တစ်လုံးပျက်ရင် လမ်းအသစ်ရှာ။ ကြိုးဆွဲရခက်တဲ့ အိမ်ကြီး၊ အပြင်ဘက်နေရာတွေအတွက်။</li>
+</ul>
+<h3 id="s4-3">AP အမျိုးအစား နဲ့ antenna</h3>
+<p>AP နည်းနည်းဆို တစ်လုံးချင်း configure လုပ်တဲ့ <strong>autonomous AP</strong> နဲ့ ရပေမဲ့ ရာချီဆိုရင် မဖြစ်တော့ပါဘူး။ <strong>Lightweight AP</strong> တွေက config မရှိဘဲ <strong>WLAN controller</strong> ဆီက ဆွဲယူပြီး (Cisco မှာ CAPWAP) ဗဟိုကနေ channel၊ power၊ roaming တွေကို အလိုအလျောက်စီမံပါတယ်။</p>
+<p>Antenna အမျိုးအစားက — <strong>omnidirectional</strong> (ဘက်ပေါင်းစုံ ဖြန့်၊ AP အများစု) နဲ့ <strong>directional / Yagi / parabolic</strong> (လမ်းကြောင်းတစ်ခုတည်း စုပြီး ဝေးဝေးရောက်၊ point-to-point အတွက်)။ Gain ကို dBi နဲ့ တိုင်းပါတယ်။ ဘယ်နေရာမှာ ဘယ် antenna ထားရမလဲဆိုတာ မတပ်ခင် <strong>site survey</strong> လုပ်ရပါမယ်။</p>
+<figure><img src="images/slide-136.jpg" width="1280" height="720" alt="Slide 136 — Network types, AP types and antennas" loading="lazy"><figcaption>Slide 136 — Network types, AP types and antennas</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>လေထဲက data ကို ဘယ်လိုကာကွယ်မလဲ — Wireless Security</h2>
+<p>ကြိုးမဲ့ signal က နံရံကိုဖောက်ပြီး လမ်းပေါ်အထိ ရောက်တာမို့ antenna ရှိတဲ့သူတိုင်း နားထောင်လို့ရပါတယ်။ SSID ဖျောက်တာ၊ MAC filtering တို့ဟာ အတားလေးတွေပဲ — MAC ကို spoof လုပ်လို့ရပါတယ်။ တကယ့်ကာကွယ်ရေးက encryption နဲ့ authentication ပါ။ ဒီခရီးက ချိုးဖောက်ခံရတိုင်း ပြင်ဆင်လာတဲ့ ပုံပဲ။</p>
+<ol>
+<li><strong>WEP</strong> — RC4 နဲ့ static key။ IV သေးလွန်းလို့ မိနစ်ပိုင်းအတွင်း crack လုပ်လို့ရတယ်။</li>
+<li><strong>WPA</strong> — WEP ပေါက်ပြီးချက်ချင်း Wi-Fi Alliance က အလောတကာ ထုတ်ခဲ့တဲ့ ကြားဖြေ။ RC4 ကိုပဲသုံးပေမဲ့ <strong>TKIP</strong> နဲ့ packet တိုင်း key ပြောင်း။ Hardware အဟောင်းမှာ firmware update နဲ့ run လို့ရအောင် ဒီဇိုင်းလုပ်ထားတာ။</li>
+<li><strong>WPA2 (802.11i)</strong> — <strong>AES-CCMP</strong> နဲ့ အခိုင်အမာ။ WPA ဖက် fallback မဖြစ်အောင် TKIP ကို ပိတ်ထားသင့်ပါတယ်။</li>
+<li><strong>WPA3</strong> — PSK အစား <strong>SAE</strong> handshake သုံးလို့ password ကို offline dictionary attack နဲ့ ခန့်မှန်းလို့မရတော့ပါဘူး၊ forward secrecy ရှိ၊ Enterprise မှာ 192-bit mode ပါ။</li>
+</ol>
+<h3 id="s5-1">Personal (PSK) နဲ့ Enterprise</h3>
+<p><strong>Personal / PSK</strong> မှာ user အားလုံး passphrase တစ်ခုတည်း (symmetric key) မျှသုံးပါတယ် — infrastructure မလိုလို့ အိမ်နဲ့ SOHO အတွက် ကောင်းပေမဲ့ ဝန်ထမ်းတစ်ယောက်ထွက်ရင် key ပြောင်းရတာ အလုပ်ပိုပါတယ်။ <strong>Enterprise</strong> မှာ <strong>802.1X + RADIUS</strong> နဲ့ user တစ်ယောက်ချင်း credential/certificate နဲ့ ဝင်ပါတယ်။ 802.1X ရဲ့ ပါဝင်သူ သုံးယောက် —</p>
+<ul>
+<li><strong>Supplicant</strong> — ဝင်ခွင့်တောင်းတဲ့ client (OS ထဲက software)</li>
+<li><strong>Authenticator</strong> — AP / controller (switch ဆိုရင် switch)</li>
+<li><strong>Authentication server</strong> — RADIUS (AAA) server</li>
+</ul>
+<p>EAP method တွေ (EAP-TLS၊ PEAP စသဖြင့်) က credential ဘယ်လိုပို့မလဲဆိုတာကို သတ်မှတ်ပါတယ်။</p>
+<figure><img src="images/slide-137.jpg" width="1280" height="720" alt="Slide 137 — WEP to WPA3, PSK vs Enterprise" loading="lazy"><figcaption>Slide 137 — WEP to WPA3, PSK vs Enterprise</figcaption></figure>
+<h3 id="s5-2">ဧည့်သည်တွေအတွက် — Guest network နဲ့ captive portal</h3>
+<p>ဧည့်သည်တွေကို ရုံး network ထဲ မထည့်ချင်ဘူး၊ ဒါပေမဲ့ Internet တော့ ပေးချင်တယ်။ <strong>Guest network</strong> က သီးခြား SSID + VLAN နဲ့ internal resource တွေကို ပိတ်ပြီး Internet ပဲ ခွင့်ပေးပါတယ် (client isolation လည်း ဖွင့်ထားသင့်)။ <strong>Captive portal</strong> က ဟိုတယ်၊ လေဆိပ် Wi-Fi တွေမှာ တွေ့ရတဲ့ ဝဘ်စာမျက်နှာပါ — browser ဖွင့်တာနဲ့ terms လက်ခံဖို့၊ voucher code ရိုက်ဖို့၊ ငွေပေးဖို့ ချိတ်လွှဲပေးပါတယ်။ Captive portal ပဲရှိပြီး encryption မရှိရင် traffic က လေထဲမှာ ဖော်လျှက်ပဲ ဆိုတာကို သတိထားပါ (WPA3 ရဲ့ OWE/Enhanced Open က ဒီပြဿနာကို ဖြေပေးတယ်)။</p>
+<figure><img src="images/slide-138.jpg" width="1280" height="720" alt="Slide 138 — Guest networks and captive portals" loading="lazy"><figcaption>Slide 138 — Guest networks and captive portals</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>Wi-Fi မရောက်တဲ့နေရာ — Cellular နဲ့ Satellite</h2>
+<p><strong>Cellular</strong> — 3G (WCDMA/CDMA2000) ကနေ <strong>4G LTE</strong> (OFDM၊ MIMO၊ all-IP) နဲ့ <strong>5G</strong> အထိ ရောက်လာပါတယ်။ 5G က sub-6 GHz နဲ့ မြင့်မားတဲ့ millimeter wave band တွေကိုသုံးလို့ Gbps အဆင့်နဲ့ latency အလွန်နည်းပေးနိုင်ပေမဲ့ mmWave က အကွာအဝေးတိုပြီး နံရံဖောက်ရတာ အားနည်းလို့ cell site ပိုများလိုပါတယ်။ ရုံးတွေမှာ backup WAN သို့ branch ယာယီ connection အဖြစ် အသုံးများလာပါပြီ။</p>
+<p><strong>Satellite</strong> — ကြိုးရော cellular ပါ မရောက်တဲ့ ဒေသတွေ၊ ပင်လယ်ပြင်တွေအတွက်။ အဟောင်း <strong>GEO</strong> satellite တွေက ကမ္ဘာပေါ်က ကီလိုမီတာ 35,786 မှာရှိလို့ round-trip latency က 600 ms လောက်အထိ မြင့်ပြီး VoIP/gaming အတွက် ခက်ပါတယ်။ ယနေ့ <strong>LEO</strong> constellation တွေက ကီလိုမီတာ ရာပိုင်းလောက်ပဲ မြင့်လို့ latency ကို တစ်ဆယ်ဂဏန်း ms အထိ လျှော့ပေးပါတယ်။ မိုးသည်းရင် signal ကျသွားတာ (rain fade) ကလည်း အားနည်းချက်တစ်ခုပါ။</p>
+<figure><img src="images/slide-139.jpg" width="1280" height="720" alt="Slide 139 — Cellular generations and satellite" loading="lazy"><figcaption>Slide 139 — Cellular generations and satellite</figcaption></figure>
+<h2 id="s7"><span class="num">07</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>WLAN က hub လို half-duplex shared medium ဖြစ်လို့ CSMA/CA နဲ့ စတယ်။ မြန်ချင်လို့ 802.11b ကနေ MIMO၊ channel bonding၊ OFDMA တွေနဲ့ Wi-Fi 7 အထိ၊ 2.4 GHz ကျပ်လို့ 5၊ 6 GHz၊ band steering တို့ ပေါ်လာတယ်။ AP များလာတော့ ESS + controller၊ ကြိုးဆွဲခက်ရင် mesh။ WEP ပေါက်လို့ WPA၊ WPA2၊ WPA3 ဆင့်ကဲ၊ key မျှသုံးရတာ မလုံခြုံလို့ 802.1X Enterprise။ Wi-Fi မရောက်တဲ့နေရာတွေမှာ cellular နဲ့ satellite က ဆက်ပြီးဖြည့်ပေးတယ်။</p>
+<figure><img src="images/slide-140.jpg" width="1280" height="720" alt="Slide 140 — Chapter 12 exam essentials" loading="lazy"><figcaption>Slide 140 — Chapter 12 exam essentials</figcaption></figure>
+<h3 id="s7-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Channel bonding ကို စတင်ခဲ့တဲ့ standard?</p><details><summary>အဖြေကြည့်ရန်</summary><p>802.11n</p></details></li>
+<li><p>2.4 GHz ရဲ့ non-overlapping channel သုံးခု?</p><details><summary>အဖြေကြည့်ရန်</summary><p>1၊ 6၊ 11</p></details></li>
+<li><p>Wireless မှာ collision ကို ဘယ်လိုကိုင်တွယ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>CSMA/CA</p></details></li>
+<li><p>Infrastructure မလိုဘဲ အကောင်းဆုံး SOHO security?</p><details><summary>အဖြေကြည့်ရန်</summary><p>WPA2/WPA3-Personal (PSK)</p></details></li>
+<li><p>WPA2 ရဲ့ encryption?</p><details><summary>အဖြေကြည့်ရန်</summary><p>AES-CCMP</p></details></li>
+<li><p>WPA ရဲ့ encryption နဲ့ key mechanism?</p><details><summary>အဖြေကြည့်ရန်</summary><p>RC4 + TKIP</p></details></li>
+<li><p>802.1X မှာ credential ပေးတဲ့ device နဲ့ AP ရဲ့ role?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Supplicant၊ authenticator</p></details></li>
+<li><p>802.11h ရဲ့ feature နှစ်ခု?</p><details><summary>အဖြေကြည့်ရန်</summary><p>DFS နဲ့ TPC</p></details></li>
+<li><p>Client တွေကို 5 GHz ဆီ တွန်းပို့တဲ့ feature?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Band steering</p></details></li>
+<li><p>AP radio ရဲ့ MAC address ကို ဘာခေါ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>BSSID</p></details></li>
+<li><p>Controller ကနေ config ယူတဲ့ AP?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Lightweight AP</p></details></li>
+<li><p>Point-to-point link အတွက် antenna?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Directional (Yagi/parabolic)</p></details></li>
+<li><p>Install မလုပ်ခင် coverage သေချာဖို့ ဘာလုပ်ရမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Site survey</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 12 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/blog/Network-101/11.Switching-and-Virtual-LANs/"><span>← Chapter 11</span>Switching and Virtual LANs</a><a class="next" href="/blog/Network-101/13.Remote-Network-Access/"><span>Chapter 13 →</span>Remote Network Access</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 12 · <a href="/blog/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>

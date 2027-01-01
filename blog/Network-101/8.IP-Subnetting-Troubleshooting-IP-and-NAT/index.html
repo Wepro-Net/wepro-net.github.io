@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8 – IP Subnetting, Troubleshooting IP နဲ့ NAT — Network+ (မြန်မာ)</title>
+<meta name="description" content="Network တစ်ခုကြီးကို အခန်းလေးတွေ ခွဲတဲ့ အတတ်ပညာ — subnetting၊ IP ပြဿနာ ရှာနည်း၊ NAT ဘာကြောင့် Internet ကို ကယ်ခဲ့သလဲ ဆိုတာကို ပုံပြင်လို ဖတ်ကြည့်ရအောင်။">
+<meta property="og:title" content="Chapter 8 – IP Subnetting, Troubleshooting IP နဲ့ NAT">
+<meta property="og:description" content="Network တစ်ခုကြီးကို အခန်းလေးတွေ ခွဲတဲ့ အတတ်ပညာ — subnetting၊ IP ပြဿနာ ရှာနည်း၊ NAT ဘာကြောင့် Internet ကို ကယ်ခဲ့သလဲ ဆိုတာကို ပုံပြင်လို ဖတ်ကြည့်ရအောင်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 8</span>
+<h1>Chapter 8 – IP Subnetting, Troubleshooting IP နဲ့ NAT</h1>
+<p class="lede">Network တစ်ခုကြီးကို အခန်းလေးတွေ ခွဲတဲ့ အတတ်ပညာ — subnetting၊ IP ပြဿနာ ရှာနည်း၊ NAT ဘာကြောင့် Internet ကို ကယ်ခဲ့သလဲ ဆိုတာကို ပုံပြင်လို ဖတ်ကြည့်ရအောင်။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">အိမ်ကြီးတစ်လုံးမှာ အခန်းမခွဲထားရင်</a><ul><li><a href="#s1-1">Class ရဲ့ ချုပ်နှောင်မှုကနေ လွတ်မြောက်ခြင်း — CIDR</a></li></ul></li><li><a href="#s2">ခေါင်းထဲမှာ တွက်လို့ရအောင် — မေးခွန်း ငါးခု နည်းလမ်း</a><ul><li><a href="#s2-1">Class C ဥပမာ — 192.168.10.0/26</a></li><li><a href="#s2-2">Class B ဥပမာ — 172.16.0.0/20</a></li></ul></li><li><a href="#s3">အခန်းအရွယ်အစား မတူရင် — VLSM</a></li><li><a href="#s4">&quot;Server ကို မရောက်ဘူး&quot; — IP ပြဿနာကို အဆင့်လိုက်ရှာခြင်း</a><ul><li><a href="#s4-1">Ping ရပေမဲ့ configuration မှားနေရင်</a></li></ul></li><li><a href="#s5">Internet ကို ကယ်ခဲ့တဲ့ ဘာသာပြန် — NAT</a><ul><li><a href="#s5-1">NAT အမျိုးအစား သုံးမျိုး</a></li><li><a href="#s5-2">NAT ဝေါဟာရလေးခု</a></li></ul></li><li><a href="#s6">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>အိမ်ကြီးတစ်လုံးမှာ အခန်းမခွဲထားရင်</h2>
+<p>ကုမ္ပဏီတစ်ခုကို Class B network 172.16.0.0 တစ်ခုလုံး ပေးလိုက်တယ်ဆိုပါစို့။ Host 65,534 လုံး ထည့်လို့ရတယ် — ကြားရတာ ကောင်းပေမဲ့ တကယ်တမ်း network တစ်ခုတည်း (broadcast domain တစ်ခုတည်း) မှာ စက်တွေ ထောင်ချီထည့်လိုက်ရင် ဘာဖြစ်မလဲ? ARP request၊ DHCP discover လိုမျိုး broadcast တွေက စက်တိုင်းဆီ ရောက်ပြီး bandwidth နဲ့ CPU ကို စားပါတယ်။ ဌာနတစ်ခုက virus တစ်ကောင်က ကုမ္ပဏီတစ်ခုလုံး လျှောက်ပြန့်တယ်။ စာရင်းကိုင်ဌာနကို ကျန်ဌာနတွေကနေ ခွဲထုတ်ချင်ရင်လည်း ခွဲစရာ နယ်နိမိတ်မရှိဘူး။</p>
+<p>အဖြေက <strong>subnetting</strong> ပါ — network ကြီးတစ်ခုကို subnet လေးတွေ ခွဲလိုက်ပြီး router တွေနဲ့ ချိတ်လိုက်တာ။ ရလာတဲ့ အကျိုးတွေက —</p>
+<ul>
+<li><strong>Network traffic လျော့</strong> — broadcast က subnet အတွင်းမှာပဲ ကျန်ပြီး router က မဖြတ်ပေးဘူး။</li>
+<li><strong>Performance ကောင်း</strong> — collision/broadcast domain သေးလာလို့။</li>
+<li><strong>စီမံရ လွယ်</strong> — ပြဿနာ ဘယ်အခန်းမှာလဲ ဆိုတာ ရှာရ လွယ်တယ်။</li>
+<li><strong>Security</strong> — subnet ကြားမှာ ACL/firewall ထားလို့ရတယ်။</li>
+<li><strong>IP address ဖြုန်းတီးမှု လျော့</strong> — လိုသလောက်ပဲ ခွဲယူလို့ရတယ်။</li>
+</ul>
+<figure><img src="images/slide-97.jpg" width="1280" height="720" alt="Slide 97 — Why we subnet" loading="lazy"><figcaption>Slide 97 — Why we subnet</figcaption></figure>
+<h3 id="s1-1">Class ရဲ့ ချုပ်နှောင်မှုကနေ လွတ်မြောက်ခြင်း — CIDR</h3>
+<p>Class ဆိုတာ default mask သုံးမျိုးပဲ ပေးထားတယ် — /8၊ /16၊ /24။ Host 500 လိုတဲ့ ကုမ္ပဏီကို Class C (254) မလောက်လို့ Class B (65,534) ပေးရရင် 65,000 ကျော် အလကားဖြစ်ပါတယ်။ ၁၉၉၀ ခုနှစ်တွေမှာ ဒီလို ဖြုန်းတီးမှုကြောင့် Internet routing table တွေရော address တွေရော ပြဿနာဖြစ်လာလို့ <strong>CIDR (Classless Inter-Domain Routing)</strong> ပေါ်လာတာပါ။</p>
+<p>CIDR မှာ class ကို မကြည့်တော့ဘဲ mask ကို slash notation နဲ့ ရေးတယ် — <code>/</code> နောက်က ဂဏန်းက network bit (mask ထဲက 1 bit) ဘယ်နှလုံးလဲ ဆိုတာပါ။ 192.168.10.0/26 ဆိုရင် ရှေ့ 26 bit က network ပါ။ ISP တွေက customer ကို /30၊ /29 စသဖြင့် လိုသလောက်ပဲ ခွဲပေးပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>CIDR</th><th>Mask (နောက်ဆုံး octet)</th><th>Block size</th><th>Valid host</th></tr></thead><tbody><tr><td>/25</td><td>128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td>192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td>224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td>240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td>248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td>252</td><td>4</td><td>2</td></tr></tbody></table></div>
+<p>ဒီ table လေးကို နှုတ်တိုက်ရရင် subnetting ပြဿနာ တစ်ဝက်ကျော် ပြေလည်ပါပြီ။ /30 က router နှစ်လုံးကြား point-to-point link အတွက် အသုံးများပါတယ် (/31 ကိုလည်း RFC 3021 အရ point-to-point မှာ သုံးလို့ရပါတယ်)။</p>
+<figure><img src="images/slide-98.jpg" width="1280" height="720" alt="Slide 98 — CIDR slash notation" loading="lazy"><figcaption>Slide 98 — CIDR slash notation</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>ခေါင်းထဲမှာ တွက်လို့ရအောင် — မေးခွန်း ငါးခု နည်းလမ်း</h2>
+<p>Subnetting ကို binary ချရေးပြီး တွက်ရင် ကြာလွန်းပါတယ်။ Exam မှာရော လုပ်ငန်းခွင်မှာရော အမြန်တွက်နိုင်ဖို့ subnet mask တစ်ခုကို မြင်တာနဲ့ ဒီမေးခွန်း ငါးခုကို ဖြေလိုက်ပါ —</p>
+<ol>
+<li><strong>Subnet ဘယ်နှခုရလဲ?</strong> — 2^x (x = ချေးယူလိုက်တဲ့ subnet bit)</li>
+<li><strong>Subnet တစ်ခုမှာ host ဘယ်နှလုံးလဲ?</strong> — 2^y − 2 (y = ကျန်တဲ့ host bit၊ network ID နဲ့ broadcast ကို နုတ်)</li>
+<li><strong>Valid subnet တွေက ဘာတွေလဲ?</strong> — block size = 256 − mask octet၊ 0 ကစပြီး block size အလိုက် ပေါင်းသွား</li>
+<li><strong>Subnet တစ်ခုစီရဲ့ broadcast က ဘာလဲ?</strong> — နောက် subnet ရဲ့ ရှေ့က နံပါတ်</li>
+<li><strong>Valid host range က ဘာလဲ?</strong> — subnet နဲ့ broadcast ကြားက နံပါတ်တွေ</li>
+</ol>
+<h3 id="s2-1">Class C ဥပမာ — 192.168.10.0/26</h3>
+<p>Mask 255.255.255.192 — subnet bit 2 ခု (2² = 4 subnets)၊ host bit 6 ခု (2⁶ − 2 = 62 hosts)၊ block size 256 − 192 = 64။</p>
+<div class="tbl"><table><thead><tr><th>Subnet</th><th>First host</th><th>Last host</th><th>Broadcast</th></tr></thead><tbody><tr><td>.0</td><td>.1</td><td>.62</td><td>.63</td></tr><tr><td>.64</td><td>.65</td><td>.126</td><td>.127</td></tr><tr><td>.128</td><td>.129</td><td>.190</td><td>.191</td></tr><tr><td>.192</td><td>.193</td><td>.254</td><td>.255</td></tr></tbody></table></div>
+<p>ဒါဆို &quot;192.168.10.100/26 က ဘယ် subnet ထဲမှာလဲ&quot; ဆိုရင် 64 နဲ့ 128 ကြားမို့ .64 subnet၊ broadcast .127 လို့ ချက်ချင်းဖြေနိုင်ပါပြီ။</p>
+<h3 id="s2-2">Class B ဥပမာ — 172.16.0.0/20</h3>
+<p>Mask 255.255.240.0 — subnet bit 4 ခု (16 subnets)၊ host bit 12 ခု (2¹² − 2 = 4,094 hosts)။ ဒီတစ်ခါ စိတ်ဝင်စားရမယ့် octet က တတိယ octet ဖြစ်ပြီး block size 256 − 240 = 16။ ဒါကြောင့် subnet တွေက 172.16.0.0၊ 172.16.16.0၊ 172.16.32.0… ပထမ subnet ရဲ့ host range က 172.16.0.1 – 172.16.15.254၊ broadcast က 172.16.15.255။ Class B မှာ host ဟာ octet နှစ်ခုကို ကျော်သွားတာကိုပဲ သတိထားရပါတယ်။</p>
+<p>နောက်တစ်ချက် — requirement ကနေ mask ပြန်ရှာတာ။ &quot;Host 30 လုံးစီ ထည့်ရမယ်&quot; ဆိုရင် 2^y − 2 ≥ 30 ဖြစ်ဖို့ y = 5 → /27 (255.255.255.224)။ &quot;Class B ကို subnet 15 ခု ခွဲချင်တယ်&quot; ဆိုရင် 2^x ≥ 15 → x = 4 → /20 (255.255.240.0)။</p>
+<figure><img src="images/slide-99.jpg" width="1280" height="720" alt="Slide 99 — The five-question subnetting method" loading="lazy"><figcaption>Slide 99 — The five-question subnetting method</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>အခန်းအရွယ်အစား မတူရင် — VLSM</h2>
+<p>Subnet အားလုံးကို mask တစ်မျိုးတည်းနဲ့ ခွဲရင် ပြဿနာရှိပါတယ်။ Sales ဌာနမှာ စက် 60 လုံး၊ router နှစ်လုံးကြား WAN link မှာ IP 2 ခုပဲ လိုတာကို /26 တစ်ခုစီ ပေးလိုက်ရင် WAN link တစ်ခုတည်းမှာ IP 60 ဖြုန်းတီးသွားပါတယ်။</p>
+<p><strong>VLSM (Variable Length Subnet Mask)</strong> က subnet တစ်ခုချင်းစီကို လိုအပ်ချက်နဲ့ကိုက်တဲ့ mask အမျိုးမျိုး ပေးခွင့်ပြုပါတယ်။ စည်းမျဉ်းက ရိုးရိုးလေးပါ — <strong>အကြီးဆုံး subnet ကို အရင်ခွဲ</strong>၊ ပြီးမှ ကျန်တဲ့နေရာထဲက အသေးတွေကို ဆက်ယူ။ 192.168.10.0/24 ကို ဥပမာယူကြည့်ရအောင် —</p>
+<div class="tbl"><table><thead><tr><th>လိုအပ်ချက်</th><th>Mask</th><th>Subnet</th><th>Host range</th></tr></thead><tbody><tr><td>Sales — 60 hosts</td><td>/26</td><td>192.168.10.0</td><td>.1 – .62</td></tr><tr><td>HR — 25 hosts</td><td>/27</td><td>192.168.10.64</td><td>.65 – .94</td></tr><tr><td>Lab — 10 hosts</td><td>/28</td><td>192.168.10.96</td><td>.97 – .110</td></tr><tr><td>WAN link 1</td><td>/30</td><td>192.168.10.112</td><td>.113 – .114</td></tr><tr><td>WAN link 2</td><td>/30</td><td>192.168.10.116</td><td>.117 – .118</td></tr></tbody></table></div>
+<p>.120 ကနေ .255 အထိ နောက်ကြီးထွားဖို့ ကျန်နေသေးပါတယ်။ VLSM သုံးဖို့ OSPF၊ EIGRP၊ RIPv2 လို <strong>classless routing protocol</strong> လိုပါတယ် — ဒီ protocol တွေက update ထဲမှာ mask ကိုပါ ထည့်ပို့လို့ပါ (RIPv1 လို classful protocol က mask မပို့လို့ VLSM မရ)။</p>
+<figure><img src="images/slide-100.jpg" width="1280" height="720" alt="Slide 100 — VLSM: right-sizing each subnet" loading="lazy"><figcaption>Slide 100 — VLSM: right-sizing each subnet</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>&quot;Server ကို မရောက်ဘူး&quot; — IP ပြဿနာကို အဆင့်လိုက်ရှာခြင်း</h2>
+<p>Sally က 172.16.10.2 ကနေ တခြား network က server 172.16.20.2 ကို login မဝင်နိုင်ဘူးလို့ ညည်းပါတယ်။ Server team ကို ချက်ချင်းအပြစ်တင်ချင်စိတ် ပေါက်ပေမဲ့ ကိုယ့် network ကို အရင်စစ်တာ ပိုကောင်းပါတယ်။ အဆင့်လေးဆင့် ping နည်းက အနီးဆုံးကနေ အဝေးဆုံးဆီ တစ်ဆင့်ချင်း ချဲ့စစ်တာပါ —</p>
+<ol>
+<li><code>ping 127.0.0.1</code> — loopback။ ရရင် IP stack ကောင်းတယ်၊ မရရင် TCP/IP ကို ပြန် install လုပ်ရမယ်။</li>
+<li><code>ping 172.16.10.2</code> (ကိုယ့် IP) — ရရင် stack က NIC နဲ့ စကားပြောနိုင်တယ်။ ကြိုးတပ်ထားလား ဆိုတာကိုတော့ မပြောနိုင်သေးဘူး။</li>
+<li><code>ping 172.16.10.1</code> (default gateway) — ရရင် NIC က ကြိုးနဲ့ ချိတ်ပြီး local network ကောင်းတယ်။ မရရင် NIC ကနေ router အထိ local physical ပြဿနာ။</li>
+<li><code>ping 172.16.20.2</code> (remote server) — ရရင် အဝေးက network ပါ ကောင်းတယ်။</li>
+</ol>
+<p>အဆင့်လေးခုလုံး ရပြီး user က server ကို name နဲ့ မရောက်သေးရင် <strong>DNS</strong> (name resolution) ပြဿနာ ဖြစ်ဖို့များပါတယ်။ အဆင့် 4 မရရင်တော့ server ဘက်ကိုသွားပြီး အဆင့် 1–3 ကို ထပ်လုပ်ရမယ်။</p>
+<p>အသုံးဝင်တဲ့ tool တွေ — <strong>ping</strong> (ICMP echo)၊ <strong>traceroute</strong> (Linux/macOS/router) နဲ့ <strong>tracert</strong> (Windows) — TTL သုံးပြီး လမ်းကြောင်းပေါ်က router တွေကို ပြ၊ <strong>arp -a</strong> — IP-to-MAC mapping၊ <strong>ipconfig /all</strong> — PC ရဲ့ IP/mask/gateway/DNS အကုန်။</p>
+<h3 id="s4-1">Ping ရပေမဲ့ configuration မှားနေရင်</h3>
+<p>အဖြစ်များဆုံးက IP၊ mask၊ gateway တစ်ခုခု မှားတာပါ။ Network ပုံကို ဆွဲပြီး subnet တွက်ကြည့်ရင် အများစု ပေါ်လာပါတယ်။ ဥပမာ — Computer A က 192.168.1.33/27 (subnet .32)၊ gateway က 192.168.1.1 (subnet .0) ဆိုရင် gateway က တခြား subnet ထဲမှာ ဖြစ်နေလို့ remote မရောက်ပါဘူး။ နောက်ဥပမာ — router interface ကို 192.168.1.63/26 ပေးထားရင် အဲဒါ .0/26 ရဲ့ broadcast address ဖြစ်နေလို့ gateway အဖြစ် သုံးလို့မရပါဘူး။ ပြင်တဲ့အခါ <strong>အလုပ်အနည်းဆုံး</strong> နည်းကို ရွေးပါ — host တစ်လုံး ပြင်တာက client အားလုံးသုံးနေတဲ့ gateway ကို ပြောင်းတာထက် လွယ်ပါတယ်။</p>
+<figure><img src="images/slide-101.jpg" width="1280" height="720" alt="Slide 101 — Four-step IP troubleshooting" loading="lazy"><figcaption>Slide 101 — Four-step IP troubleshooting</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>Internet ကို ကယ်ခဲ့တဲ့ ဘာသာပြန် — NAT</h2>
+<p>Subnetting နဲ့ CIDR က address ဖြုန်းတီးမှုကို လျှော့ပေးပေမဲ့ IPv4 ကုန်ခန်းမှုကို ရပ်မပေးနိုင်ခဲ့ပါဘူး။ IPv6 ကလည်း အချိန်ယူရမှာ။ ကြားကာလကို ထိန်းပေးခဲ့တာက <strong>NAT (Network Address Translation)</strong> ပါ — RFC 1918 private address တွေကို router/firewall ပေါ်မှာ public address အဖြစ် ဘာသာပြန်ပေးတာ။ အတွင်းက address တွေကို ဖုံးထားလို့ security အနည်းငယ်လည်း ရပါတယ်။ ဒါပေမဲ့ အခကြေးငွေလည်း ရှိပါတယ် — end-to-end connectivity ပျက်၊ translation delay တိုး၊ IPsec လို protocol တချို့နဲ့ troubleshooting ခက်လာတယ်။</p>
+<h3 id="s5-1">NAT အမျိုးအစား သုံးမျိုး</h3>
+<ul>
+<li><strong>Static NAT</strong> — private တစ်ခုကို public တစ်ခုနဲ့ one-to-one ချိတ်ထားတာ။ Internet ကနေ ဝင်ရောက်ရမယ့် web server လိုမျိုးအတွက်။ Host တိုင်းအတွက် public IP တစ်ခုစီ လိုလို့ address မချွေတာပါဘူး။ (စာအုပ်က SNAT လို့ အတိုကောက်ပေးထားပေမဲ့ လုပ်ငန်းခွင်မှာ SNAT/DNAT ကို source/destination NAT လို့ သုံးတာ များတာ သတိထားပါ။)</li>
+<li><strong>Dynamic NAT</strong> — public address pool တစ်ခုထဲက လွတ်နေတာကို ယာယီချပေးတာ။ Pool ထဲမှာ address ကုန်ရင် နောက်ထပ် user ထွက်မရတော့ပါဘူး။</li>
+<li><strong>Overloading / PAT (Port Address Translation)</strong> — အသုံးအများဆုံး။ Inside host အားလုံးကို public IP <strong>တစ်ခုတည်း</strong> သို့ ဘာသာပြန်ပြီး source <strong>port number</strong> နဲ့ ခွဲခြားတာ။ အိမ်သုံး router တိုင်း လုပ်နေတာ ဒါပါပဲ။ IPv4 မကုန်သေးတာ PAT ကြောင့်လို့ ပြောရင် မမှားပါဘူး။</li>
+</ul>
+<h3 id="s5-2">NAT ဝေါဟာရလေးခု</h3>
+<p>Exam မှာ ရှုပ်တတ်တာက ဒီ ဝေါဟာရတွေပါ။ &quot;Inside/outside&quot; က host ဘယ်ဘက်မှာ ရှိလဲ၊ &quot;local/global&quot; က translation မတိုင်ခင်/ပြီးနောက် လို့ မှတ်ပါ။</p>
+<div class="tbl"><table><thead><tr><th>Term</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody><tr><td>Inside local</td><td>အတွင်း host ရဲ့ translation မတိုင်ခင် address (ဥပမာ 10.1.1.10)</td></tr><tr><td>Inside global</td><td>အတွင်း host ရဲ့ translation ပြီးနောက် Internet မြင်တဲ့ registered address</td></tr><tr><td>Outside local</td><td>အပြင် host ကို အတွင်းကနေ မြင်ရတဲ့ address</td></tr><tr><td>Outside global</td><td>အပြင် host ရဲ့ တကယ့် public address</td></tr></tbody></table></div>
+<p>PAT ဇယားထဲမှာဆိုရင် 10.1.1.10:1028 → 170.168.2.1:1028၊ 10.1.1.11:1029 → 170.168.2.1:1029 လိုမျိုး inside global IP တူပြီး port ကွဲနေတာ တွေ့ရမှာပါ။ ပြန်လာတဲ့ packet ကို router က port ကြည့်ပြီး ဘယ် inside local ဆီ ပို့ရမလဲ သိတာပါ။</p>
+<figure><img src="images/slide-102.jpg" width="1280" height="720" alt="Slide 102 — Static NAT, dynamic NAT and PAT" loading="lazy"><figcaption>Slide 102 — Static NAT, dynamic NAT and PAT</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Network ကြီးတစ်ခုတည်းမှာ broadcast တွေ ရှုပ်ထွေးလာလို့ subnetting နဲ့ အခန်းလေးတွေ ခွဲခဲ့တယ်။ Class ရဲ့ ချုပ်နှောင်မှုကို CIDR နဲ့ ဖြေခဲ့တယ်၊ subnet အရွယ်အစား မတူလို့ VLSM ပေါ်လာတယ်။ ပြဿနာ ပေါ်ရင် ping လေးဆင့်နဲ့ ဘယ်နေရာမှာ ပြတ်လဲ ရှာတယ်။ ဒါတွေ အားလုံးနဲ့တောင် IPv4 မလောက်တော့လို့ NAT/PAT က IPv6 မရောက်ခင် ကြားကာလကို ထိန်းပေးနေပါတယ်။</p>
+<figure><img src="images/slide-103.jpg" width="1280" height="720" alt="Slide 103 — Chapter 8 exam essentials" loading="lazy"><figcaption>Slide 103 — Chapter 8 exam essentials</figcaption></figure>
+<h3 id="s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>135.20.255.255 က ဘာ address လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Class B broadcast address</p></details></li>
+<li><p>Host 2 လုံးစီသာ လိုတဲ့ point-to-point link အတွက် mask?</p><details><summary>အဖြေကြည့်ရန်</summary><p>255.255.255.252 (/30)</p></details></li>
+<li><p>255.255.255.240 မှာ subnet တစ်ခုလျှင် host ဘယ်နှလုံး?</p><details><summary>အဖြေကြည့်ရန်</summary><p>14</p></details></li>
+<li><p>255.255.240.0 ရဲ့ CIDR notation?</p><details><summary>အဖြေကြည့်ရန်</summary><p>/20</p></details></li>
+<li><p>Subnet တစ်ခုလျှင် host 30 လုံး လိုရင် mask?</p><details><summary>အဖြေကြည့်ရန်</summary><p>255.255.255.224 (/27)</p></details></li>
+<li><p>192.168.32.0/26 မှာ 192.168.32.63 က ဘာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Broadcast address — host အဖြစ် သုံးမရ</p></details></li>
+<li><p>145.50.23.1/22 ရဲ့ network ID?</p><details><summary>အဖြေကြည့်ရန်</summary><p>145.50.20.0 (broadcast 145.50.23.255)</p></details></li>
+<li><p>Class B ကို subnet 15 ခု ခွဲချင်ရင် mask?</p><details><summary>အဖြေကြည့်ရန်</summary><p>255.255.240.0</p></details></li>
+<li><p>VLSM မှာ ဘယ် subnet ကို အရင်ခွဲရမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>အကြီးဆုံးကို အရင်</p></details></li>
+<li><p>Troubleshooting လေးဆင့်ကို အစဉ်လိုက်?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Loopback → ကိုယ့် IP → default gateway → remote host</p></details></li>
+<li><p>Ping လေးဆင့်လုံး ရပြီး name နဲ့ မရောက်ရင်?</p><details><summary>အဖြေကြည့်ရန်</summary><p>DNS ပြဿနာ</p></details></li>
+<li><p>Inside host အားလုံးကို public IP တစ်ခုတည်းနဲ့ port သုံးပြီး ဘာသာပြန်တာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>PAT (overloading)</p></details></li>
+<li><p>Translation မတိုင်ခင် အတွင်း host ရဲ့ address ကို ဘာခေါ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Inside local</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 8 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/blog/Network-101/7.IP-Addressing/"><span>← Chapter 7</span>IP Addressing</a><a class="next" href="/blog/Network-101/9.Introduction-to-IP-Routing/"><span>Chapter 9 →</span>Introduction to IP Routing</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 8 · <a href="/blog/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>

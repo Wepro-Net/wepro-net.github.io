@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 – Introduction to IP Routing — Network+ (မြန်မာ)</title>
+<meta name="description" content="Subnet တွေ ခွဲပြီးသွားပြီ — ဒါဆို တစ်ခန်းနဲ့ တစ်ခန်း ဘယ်လိုစကားပြောကြမလဲ? Router တစ်လုံးက packet တစ်ခုကို ဘယ်လမ်းကြောင်းပို့ရမလဲ ဘယ်လိုဆုံးဖြတ်သလဲ ဆိုတာကို ခြေရာခံကြည့်ရအောင်။">
+<meta property="og:title" content="Chapter 9 – Introduction to IP Routing">
+<meta property="og:description" content="Subnet တွေ ခွဲပြီးသွားပြီ — ဒါဆို တစ်ခန်းနဲ့ တစ်ခန်း ဘယ်လိုစကားပြောကြမလဲ? Router တစ်လုံးက packet တစ်ခုကို ဘယ်လမ်းကြောင်းပို့ရမလဲ ဘယ်လိုဆုံးဖြတ်သလဲ ဆိုတာကို ခြေရာခံကြည့်ရအောင်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 9</span>
+<h1>Chapter 9 – Introduction to IP Routing</h1>
+<p class="lede">Subnet တွေ ခွဲပြီးသွားပြီ — ဒါဆို တစ်ခန်းနဲ့ တစ်ခန်း ဘယ်လိုစကားပြောကြမလဲ? Router တစ်လုံးက packet တစ်ခုကို ဘယ်လမ်းကြောင်းပို့ရမလဲ ဘယ်လိုဆုံးဖြတ်သလဲ ဆိုတာကို ခြေရာခံကြည့်ရအောင်။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">လမ်းပြမြေပုံ မရှိတဲ့ စာပို့သမား</a></li><li><a href="#s2">Packet တစ်ခုရဲ့ ခရီးစဉ် — IP Routing Process</a></li><li><a href="#s3">လက်နဲ့ဆွဲတဲ့ မြေပုံ နဲ့ အလိုအလျောက် မြေပုံ — Static vs Dynamic Routing</a><ul><li><a href="#s3-1">Static routing</a></li><li><a href="#s3-2">Dynamic routing</a></li></ul></li><li><a href="#s4">လမ်းတွေ အများကြီးရှိရင် ဘယ်ဟာရွေးမလဲ — Route Selection</a></li><li><a href="#s5">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s5-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>လမ်းပြမြေပုံ မရှိတဲ့ စာပို့သမား</h2>
+<p>Chapter 8 မှာ network ကြီးကို subnet လေးတွေ ခွဲခဲ့ပါတယ်။ Broadcast တွေ subnet အတွင်းမှာပဲ ကျန်လို့ ကောင်းသွားပေမဲ့ ပြဿနာအသစ်တစ်ခု ပေါ်လာတယ် — 172.16.10.0 က Sally က 172.16.20.0 က server ကို ဘယ်လိုရောက်မလဲ? Switch က MAC address ပဲ နားလည်ပြီး subnet တစ်ခုအပြင်ကို မပို့ပေးနိုင်ပါဘူး။</p>
+<p>ဒီနေရာမှာ <strong>router</strong> ဝင်လာပါတယ်။ Router က layer 3 device ဖြစ်ပြီး packet ရဲ့ <strong>destination network</strong> ကိုကြည့်ပြီး ဘယ် interface ကနေ ထုတ်ပို့ရမလဲ ဆုံးဖြတ်ပါတယ်။ ဆုံးဖြတ်ဖို့ သုံးတာက <strong>routing table</strong> — router ရဲ့ memory ထဲမှာရှိတဲ့ internetwork မြေပုံပါ။ Router က host တစ်လုံးချင်းကို မသိဘူး၊ <strong>network</strong> ကိုပဲ သိတယ် ဆိုတာ မှတ်ထားပါ။</p>
+<p>Router တစ်လုံးက packet ပို့နိုင်ဖို့ သိထားရမှာ —</p>
+<ul>
+<li>Destination address</li>
+<li>ဘယ် neighbor router တွေဆီကနေ remote network တွေကို လေ့လာနိုင်မလဲ</li>
+<li>Remote network တိုင်းဆီ ဖြစ်နိုင်တဲ့ route တွေ</li>
+<li>အကောင်းဆုံး route</li>
+<li>Routing information ကို ဘယ်လို ထိန်းသိမ်း၊ စစ်ဆေးမလဲ</li>
+</ul>
+<p>Cisco router မှာ <code>show ip route</code> နဲ့ routing table ကို ကြည့်နိုင်ပါတယ်။</p>
+<pre><code>Router_A#show ip route
+Gateway of last resort is not set
+C    10.0.0.0/8 is directly connected, FastEthernet0/3
+C    172.16.0.0/16 is directly connected, FastEthernet0/1
+S    192.168.30.0/24 [1/0] via 10.0.0.2</code></pre>
+<p><code>C</code> က interface မှာ IP ပေးထားလို့ အလိုအလျောက်ပေါ်လာတဲ့ <strong>directly connected</strong> network၊ <code>S</code> က admin ကိုယ်တိုင်ထည့်တဲ့ <strong>static</strong> route ပါ။ Routing table ထဲမှာ မရှိတဲ့ network ကို ရည်ရွယ်တဲ့ packet ကို router က broadcast မလုပ်ပါဘူး — default route မရှိရင် <strong>drop</strong> လုပ်ပြီး ICMP destination unreachable ပြန်ပို့ပါတယ်။</p>
+<figure><img src="images/slide-106.jpg" width="1280" height="720" alt="Slide 106 — Routing basics and terms" loading="lazy"><figcaption>Slide 106 — Routing basics and terms</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>Packet တစ်ခုရဲ့ ခရီးစဉ် — IP Routing Process</h2>
+<p>Host A (172.16.10.2) က router တစ်လုံးဖြတ်ပြီး Host B (172.16.20.2) ကို ping လုပ်တယ်ဆိုပါစို့။ အဆင့်တွေကို ခြေရာခံကြည့်ရအောင်။</p>
+<ol>
+<li><strong>ICMP echo request</strong> ဖန်တီး၊ IP packet ထဲထည့်တယ် — source 172.16.10.2၊ destination 172.16.20.2။</li>
+<li>Host A က destination ကို ကိုယ့် subnet နဲ့ နှိုင်းယှဉ်တယ် — <strong>remote network</strong> ဖြစ်နေလို့ packet ကို <strong>default gateway</strong> ဆီ ပို့ရမယ်။</li>
+<li>Gateway ရဲ့ MAC ကို ARP cache မှာရှာ၊ မရှိရင် <strong>ARP</strong> broadcast နဲ့ မေးတယ်။</li>
+<li>Frame ဆောက်တယ် — destination MAC = <strong>router interface ရဲ့ MAC</strong>၊ source MAC = Host A၊ <strong>Ether-Type 0x0800</strong> (IPv4၊ ARP ဆိုရင် 0x0806)၊ နောက်ဆုံးမှာ <strong>FCS</strong> (CRC ရလဒ်)။</li>
+<li>Router က frame လက်ခံ၊ CRC စစ်၊ destination MAC က ကိုယ့်ဟာ ဟုတ်လို့ frame ကို ခွာပြီး IP packet ကို IP protocol ဆီ ပေးတယ်။</li>
+<li>Router က destination network 172.16.20.0 ကို routing table မှာ ရှာ — directly connected ဖြစ်လို့ အဲ့ interface ကို ရွေးတယ်။ <strong>TTL</strong> ကို တစ်လျှော့တယ်။</li>
+<li>Host B ရဲ့ MAC ကို ARP နဲ့ ရှာ၊ frame အသစ် ဆောက်ပြီး ထုတ်ပို့တယ်။</li>
+<li>Host B က echo reply ပြန်ပို့ — ပြောင်းပြန်လမ်းအတိုင်း အဆင့်တွေ ထပ်ဖြစ်တယ်။</li>
+</ol>
+<p>ဒီခရီးစဉ်ရဲ့ သော့ချက်ကတော့ — <strong>IP address (source/destination) က ခရီးတစ်လျှောက်လုံး မပြောင်းဘူး၊ MAC address ကတော့ hop တိုင်းမှာ ပြောင်းတယ်</strong> ဆိုတာပါ။ MAC က &quot;ဒီ link ပေါ်မှာ နောက်ဘယ်သူ့ဆီ&quot; ဆိုတာကိုပဲ ပြောပြီး IP က &quot;နောက်ဆုံး ဘယ်ကိုရောက်ရမလဲ&quot; ကို ပြောပါတယ်။</p>
+<p>Troubleshooting မှာ ဒီအချက်က အလွန်အသုံးဝင်ပါတယ် — host မှာ <code>arp -a</code> ရိုက်ကြည့်လို့ remote server ရဲ့ IP မပါဘဲ gateway ရဲ့ IP/MAC ပဲ ပါနေတာ ပုံမှန်ပါ။ Cisco router မှာတော့ <code>show ip arp</code> နဲ့ ကြည့်ပါတယ်။</p>
+<figure><img src="images/slide-107.jpg" width="1280" height="720" alt="Slide 107 — Following a packet hop by hop" loading="lazy"><figcaption>Slide 107 — Following a packet hop by hop</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>လက်နဲ့ဆွဲတဲ့ မြေပုံ နဲ့ အလိုအလျောက် မြေပုံ — Static vs Dynamic Routing</h2>
+<p>Router တစ်လုံးဟာ directly connected network တွေကိုပဲ အလိုလိုသိပါတယ်။ ကျန်တဲ့ remote network တွေကို routing table ထဲ ထည့်ပေးဖို့ နည်းနှစ်မျိုးရှိပါတယ်။</p>
+<h3 id="s3-1">Static routing</h3>
+<p>Admin က router တိုင်းမှာ remote network တိုင်းအတွက် route ကို ကိုယ်တိုင်ရိုက်ထည့်တာပါ။</p>
+<pre><code>Router(config)#ip route 192.168.30.0 255.255.255.0 10.0.0.2
+Router(config)#ip route 0.0.0.0 0.0.0.0 203.0.113.1   ! default route</code></pre>
+<p>အားသာချက်တွေက router CPU ကို မစားဘူး၊ router အချင်းချင်း update မပို့လို့ bandwidth မကုန်ဘူး၊ ဘယ်လမ်းကသွားမလဲ admin က အတိအကျ ထိန်းချုပ်နိုင်လို့ security လည်း ကောင်းတယ်။ အားနည်းချက်ကတော့ network ကို ကောင်းကောင်းနားလည်ထားရမယ်၊ network အသစ်တစ်ခုထည့်တိုင်း router အားလုံးမှာ လိုက်ထည့်ရမယ်၊ link တစ်ခုပြတ်သွားရင် route က အလိုအလျောက် မပြောင်းဘူး — packet တွေ လမ်းတူတူပဲ ဆက်သွားပြီး ပျောက်ကုန်တယ်။ ဒါကြောင့် static ဟာ router နည်းနည်းပဲရှိတဲ့ network၊ ISP ဆီ ထွက်တဲ့ default route၊ stub network တွေအတွက် အသင့်တော်ဆုံးပါ။</p>
+<p><strong>Default route</strong> (<code>0.0.0.0/0</code>) က &quot;ဘယ် route နဲ့မှ မကိုက်ရင် ဒီကိုပို့&quot; ဆိုတဲ့ catch-all ပါ။ Routing table မှာ <strong>gateway of last resort</strong> အဖြစ် ပေါ်လာပါတယ်။</p>
+<h3 id="s3-2">Dynamic routing</h3>
+<p>Router တွေအများကြီးနဲ့ network ကြီးတွေမှာ static နဲ့ မနိုင်တော့ပါဘူး။ <strong>Dynamic routing protocol</strong> (RIP၊ OSPF၊ EIGRP၊ BGP) တွေက router အချင်းချင်း route information ဖလှယ်ပြီး routing table ကို အလိုအလျောက် တည်ဆောက်၊ update လုပ်ပေးပါတယ်။ Site အသစ်ထပ်ထည့်ရင်လည်း ကျန်တဲ့ router တွေက အလိုလို သိသွားတယ်၊ link ပြတ်ရင် လမ်းအသစ် ပြောင်းရှာတယ်။ အဖိုးအခကတော့ CPU/memory သုံးတယ်၊ update တွေ bandwidth စားတယ်၊ configure လုပ်ရ ပိုရှုပ်တယ်။</p>
+<p>Dynamic protocol တွေကို ပထမဆုံး ခွဲတာက <strong>IGP (Interior Gateway Protocol)</strong> — autonomous system (AS) တစ်ခုအတွင်း (RIP၊ OSPF၊ EIGRP) နဲ့ <strong>EGP (Exterior Gateway Protocol)</strong> — AS အချင်းချင်းကြား (BGP) ပါ။ အသေးစိတ်ကို Chapter 10 မှာ ဆက်ကြည့်ပါမယ်။ လက်တွေ့မှာ static နဲ့ dynamic ကို ရောသုံးတာ အများဆုံးပါ။</p>
+<figure><img src="images/slide-108.jpg" width="1280" height="720" alt="Slide 108 — Static vs dynamic routing" loading="lazy"><figcaption>Slide 108 — Static vs dynamic routing</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>လမ်းတွေ အများကြီးရှိရင် ဘယ်ဟာရွေးမလဲ — Route Selection</h2>
+<p>Router တစ်လုံးမှာ destination တစ်ခုတည်းအတွက် route အများကြီး ရနိုင်ပါတယ် — static တစ်ခု၊ OSPF က တစ်ခု၊ RIP က တစ်ခု။ ဘယ်ဟာကို ယုံမလဲ? Router က အစဉ်လိုက် စည်းမျဉ်းသုံးခု သုံးပါတယ်။</p>
+<p><strong>၁။ Longest prefix match</strong> — Packet ရဲ့ destination နဲ့ အတိကျဆုံး (prefix အရှည်ဆုံး) ကိုက်တဲ့ route ကို အရင်ရွေးတယ်။ 10.1.1.5 အတွက် 10.0.0.0/8၊ 10.1.0.0/16၊ 10.1.1.0/24 သုံးခုရှိရင် /24 ကိုရွေးမယ်။ Default route /0 က အတိကျဆုံးမဟုတ်လို့ နောက်ဆုံးမှ သုံးတာပါ။</p>
+<p><strong>၂။ Administrative distance (AD)</strong> — Prefix တူတဲ့ route တွေ source မတူရင် source ဘယ်လောက်ယုံရလဲဆိုတဲ့ AD (0–255) နည်းတာကို ရွေးတယ်။</p>
+<div class="tbl"><table><thead><tr><th>Route source</th><th>Default AD</th></tr></thead><tbody><tr><td>Directly connected</td><td>0</td></tr><tr><td>Static route</td><td>1</td></tr><tr><td>eBGP</td><td>20</td></tr><tr><td>Internal EIGRP</td><td>90</td></tr><tr><td>OSPF</td><td>110</td></tr><tr><td>RIP</td><td>120</td></tr><tr><td>External EIGRP</td><td>170</td></tr><tr><td>iBGP</td><td>200</td></tr><tr><td>Unknown</td><td>255 (ဘယ်တော့မှ မသုံး)</td></tr></tbody></table></div>
+<p>Static route ကို AD မြင့်မြင့် (ဥပမာ 200) ပေးပြီး dynamic route ပြတ်မှ သုံးမယ့် <strong>floating static route</strong> (backup) အဖြစ် လုပ်တာလည်း လက်တွေ့မှာ အသုံးများပါတယ်။</p>
+<p><strong>၃။ Metric</strong> — Protocol တစ်ခုတည်းက route နှစ်ခုဆိုရင် protocol ကိုယ်ပိုင် metric နဲ့ ဆုံးဖြတ်တယ် — RIP က hop count၊ OSPF က cost (bandwidth အပေါ်မူတည်)၊ EIGRP က bandwidth + delay။ Metric တူရင် load balance လုပ်နိုင်တယ်။</p>
+<figure><img src="images/slide-109.jpg" width="1280" height="720" alt="Slide 109 — Longest match, AD, then metric" loading="lazy"><figcaption>Slide 109 — Longest match, AD, then metric</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Subnet တွေခွဲလိုက်တော့ subnet ကြား ဆက်သွယ်ဖို့ router လိုလာတယ်။ Router က routing table ကြည့်ပြီး destination <strong>network</strong> အလိုက် ဆုံးဖြတ်တယ် — IP မပြောင်း၊ MAC က hop တိုင်းပြောင်း။ Table ကို static နဲ့ လက်နဲ့ဖြည့်ရင် ထိန်းချုပ်လို့ကောင်းပေမဲ့ scale မဖြစ်လို့ dynamic routing protocol တွေ ပေါ်လာတယ်။ လမ်းများလာတော့ longest match → AD → metric နဲ့ အကောင်းဆုံးကို ရွေးတယ်။</p>
+<figure><img src="images/slide-110.jpg" width="1280" height="720" alt="Slide 110 — Chapter 9 exam essentials" loading="lazy"><figcaption>Slide 110 — Chapter 9 exam essentials</figcaption></figure>
+<h3 id="s5-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Router က routing ဆုံးဖြတ်ရာမှာ ဘာကို အဓိကကြည့်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Routing table နဲ့ packet ရဲ့ destination network</p></details></li>
+<li><p>Cisco router မှာ routing table ကြည့်တဲ့ command?</p><details><summary>အဖြေကြည့်ရန်</summary><p>show ip route</p></details></li>
+<li><p>Routing table မှာ <code>C</code> ဆိုတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Directly connected network</p></details></li>
+<li><p>Static route ရဲ့ အားနည်းချက်?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Route အားလုံး လက်နဲ့ထည့်ရပြီး အလိုအလျောက် update မဖြစ်</p></details></li>
+<li><p>Destination က remote network ဆိုရင် host က destination MAC ကို ဘာထားမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Default gateway ရဲ့ MAC</p></details></li>
+<li><p>Routing ခရီးတစ်လျှောက် မပြောင်းတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Source/destination IP address</p></details></li>
+<li><p>Default gateway ရဲ့ MAC ကို ဘယ် protocol နဲ့ ရှာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>ARP</p></details></li>
+<li><p>IPv4 packet ပါတဲ့ frame ရဲ့ Ether-Type?</p><details><summary>အဖြေကြည့်ရန်</summary><p>0x0800 (ARP ဆို 0x0806)</p></details></li>
+<li><p>Cisco router ရဲ့ ARP cache ကြည့်တဲ့ command?</p><details><summary>အဖြေကြည့်ရန်</summary><p>show ip arp</p></details></li>
+<li><p>Site အသစ်တွေ ထည့်တိုင်း routing ကို အလိုအလျောက် ဖြစ်စေချင်ရင်?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Dynamic routing</p></details></li>
+<li><p>Static route ရဲ့ default AD နဲ့ OSPF ရဲ့ AD?</p><details><summary>အဖြေကြည့်ရန်</summary><p>1 နဲ့ 110</p></details></li>
+<li><p>10.1.1.5 အတွက် /8၊ /16၊ /24 route သုံးခုရှိရင် ဘယ်ဟာရွေးမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>10.1.1.0/24 (longest prefix match)</p></details></li>
+<li><p>Routing table မှာ default route ကို ဘယ်လိုခေါ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Gateway of last resort</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 9 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/blog/Network-101/8.IP-Subnetting-Troubleshooting-IP-and-NAT/"><span>← Chapter 8</span>IP Subnetting, Troubleshooting IP, and NAT</a><a class="next" href="/blog/Network-101/10.Routing-Protocols/"><span>Chapter 10 →</span>Routing Protocols</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 9 · <a href="/blog/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
