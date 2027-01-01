@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 3 – User Interfaces — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="Command တစ်ကြောင်းနဲ့ ကိုယ့်ကိုယ်ကိုယ် သော့ခတ်မိတဲ့ညကို ဘယ်တော့မှ မကြုံရအောင် — CLI၊ candidate configuration၊ commit နဲ့ rollback။">
+<meta property="og:title" content="Lesson 3 – User Interfaces">
+<meta property="og:description" content="Command တစ်ကြောင်းနဲ့ ကိုယ့်ကိုယ်ကိုယ် သော့ခတ်မိတဲ့ညကို ဘယ်တော့မှ မကြုံရအောင် — CLI၊ candidate configuration၊ commit နဲ့ rollback။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 3</span>
+<h1>User Interfaces</h1>
+<p class="lede">Command တစ်ကြောင်းနဲ့ ကိုယ့်ကိုယ်ကိုယ် သော့ခတ်မိတဲ့ညကို ဘယ်တော့မှ မကြုံရအောင် — CLI၊ candidate configuration၊ commit နဲ့ rollback။</p><span class="mod">Exam objective — User Interfaces</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — Enter တစ်ချက်နဲ့ မြို့တစ်မြို့ အင်တာနက် ပြတ်သွားတယ်</a></li><li><a href="#s2">ပထမအဆင့် — box ထဲ ဘယ်လိုဝင်မလဲ</a><ul><li><a href="#s2-1">Prompt ကို ကြည့်ပြီး ဘယ်ရောက်နေလဲ သိပါ</a></li></ul></li><li><a href="#s3">Operational mode — command ကို အလွတ်မကျက်ပါနဲ့၊ လမ်းညွှန်ကို ဖတ်ပါ</a><ul><li><a href="#s3-1">အချက်အလက် များလွန်းရင် — အသေးစိတ်အဆင့် ၄ ဆင့်နဲ့ pipe</a></li><li><a href="#s3-2">Internet မရှိလည်း စာအုပ် ပါပြီးသား</a></li></ul></li><li><a href="#s4">Solution — candidate configuration: ပြင်တာနဲ့ အသက်သွင်းတာကို ခွဲလိုက်တယ်</a><ul><li><a href="#s4-1">ကိုယ့်ကိုယ်ကိုယ် သော့ခတ်မိရင် — commit confirmed</a></li><li><a href="#s4-2">Commit မိသားစု</a></li><li><a href="#s4-3">အချိန်ကို နောက်ပြန်ဆုတ်ခြင်း</a></li></ul></li><li><a href="#s5">Config ကို ဖတ်တတ်အောင်</a></li><li><a href="#s6">ပြင်တဲ့ ကိရိယာများ</a><ul><li><a href="#s6-1">လူတိုင်း ချော်ဖူးတဲ့ ထောင်ချောက် ၃ ခု</a></li></ul></li><li><a href="#s7">ပြဿနာအသစ် — လူနှစ်ယောက် တစ်ပြိုင်နက် ပြင်နေတယ်</a></li><li><a href="#s8">Config ကို သိမ်းတာ၊ ပြန်တင်တာ</a></li><li><a href="#s9">J-Web ကို ဘယ်အချိန် သုံးမလဲ</a></li><li><a href="#s10">Recap</a></li><li><a href="#s11">Exam essentials</a></li><li><a href="#s12">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — Enter တစ်ချက်နဲ့ မြို့တစ်မြို့ အင်တာနက် ပြတ်သွားတယ်</h2>
+<p>ည ၂ နာရီ maintenance window။ မန္တလေး POP က router ကို ရန်ကုန်ကနေ SSH နဲ့ ပြင်နေပါတယ်။ Interface IP ကို ပြောင်းဖို့ command တစ်ကြောင်း ရိုက်ပြီး Enter ခေါက်လိုက်တယ်။ Cursor ရပ်သွားတယ်။ စာရိုက်လို့ မရတော့ဘူး။ ကိုယ့် SSH လာတဲ့ လမ်းကြောင်းကို ကိုယ်တိုင် ဖြတ်ချလိုက်မိတာပါ။</p>
+<p>Command ရိုက်တာနဲ့ ချက်ချင်း အသက်ဝင်တဲ့ box တွေမှာ ဒီပြဿနာက အမြဲ စောင့်နေပါတယ်။</p>
+<ul>
+<li>စာလုံးတစ်လုံး မှားတာနဲ့ live network ကို ထိတယ်။</li>
+<li>IP အဟောင်းကို ဖျက်ပြီး အသစ် မထည့်ရသေးခင် link ပြတ်နေတယ်။</li>
+<li>နောက်ပြန်ဆုတ်ချင်ရင် reboot လုပ်ရတယ်။ ဒါဆို customer အားလုံး ပြတ်တယ်။</li>
+</ul>
+<p>Junos ကို ဒီဇိုင်းဆွဲသူတွေ မေးခဲ့တဲ့ မေးခွန်းက ရိုးရှင်းပါတယ်။ <strong>"ပြင်တာနဲ့ အသက်သွင်းတာကို ဘာလို့ တစ်ခုတည်း လုပ်ရတာလဲ။"</strong> အဖြေကို မကြည့်ခင် box ထဲ အရင်ဝင်ကြည့်ရအောင်။</p>
+<h2 id="s2"><span class="num">02</span>ပထမအဆင့် — box ထဲ ဘယ်လိုဝင်မလဲ</h2>
+<figure><img src="images/fig-3-1.png" width="1800" height="840" alt="Four ways in, three prompts" loading="lazy"><figcaption>Four ways in, three prompts</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>လမ်း</th>
+<th>ဘယ်အချိန် သုံးလဲ</th>
+<th>မှတ်ရန်</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Console</strong></td>
+<td>Box အသစ်၊ ဒါမှမဟုတ် network ပြတ်နေချိန်</td>
+<td>IP မလိုပါ။ Cable တိုက်ရိုက်ထိုးပြီး 9600 နဲ့ ဝင်ရပါတယ်</td>
+</tr>
+<tr class="even">
+<td><strong>Management port</strong></td>
+<td>Network တစ်ခုလုံး ကျနေချိန် အပြင်ကနေ ဝင်ဖို့</td>
+<td><code>fxp0</code>၊ <code>em0</code>၊ <code>me0</code>။ Transit traffic ကို မဖြတ်ခိုင်းပါဘူး</td>
+</tr>
+<tr class="odd">
+<td><strong>SSH</strong></td>
+<td>နေ့စဉ်အလုပ်</td>
+<td>TCP 22၊ encrypt လုပ်ထားတယ်</td>
+</tr>
+<tr class="even">
+<td><strong>Telnet</strong></td>
+<td>မသုံးပါနဲ့</td>
+<td>TCP 23၊ password ကို စာသားအတိုင်း ပို့တယ်</td>
+</tr>
+<tr class="odd">
+<td><strong>J-Web</strong></td>
+<td>Branch SRX လို အသေးစား၊ CLI မကျွမ်းသေးသူ</td>
+<td>HTTPS နဲ့ browser ကနေ ဝင်ရပါတယ်</td>
+</tr>
+</tbody>
+</table></div>
+<p>Branch SRX အသေးတွေက DHCP server အသင့်ပါလို့ cable ထိုးလိုက်တာနဲ့ IP ရပြီး <code>https://192.168.1.1</code> ကို ဖွင့်လို့ရပါတယ်။ MX လို အကြီးတွေမှာတော့ interface အားလုံး အလွတ်ပါ။ Vendor က ဘယ် ISP က ဘယ် port ကို ဘာအတွက် သုံးမလဲ မခန့်မှန်းနိုင်လို့ပါ။ ဒါကြောင့် console က ပထမဆုံး လမ်းဖြစ်ပါတယ်။</p>
+<h3 id="s2-1">Prompt ကို ကြည့်ပြီး ဘယ်ရောက်နေလဲ သိပါ</h3>
+<ul>
+<li><code>%</code> — Unix shell ထဲမှာ။ Console နဲ့ root ဝင်ရင် ဒီကို ရောက်ပါတယ်။ <code>cli</code> ရိုက်ပါ။</li>
+<li><code>&gt;</code> — <strong>Operational mode</strong>။ ကြည့်တာ၊ စစ်တာ၊ troubleshoot လုပ်တာ။</li>
+<li><code>#</code> — <strong>Configuration mode</strong>။ ပြင်တာ။</li>
+</ul>
+<p>Login မှာ <code>Amnesiac</code> လို့ ပေါ်ရင် config တစ်ခါမှ မထည့်ရသေးတဲ့ box အသစ်ပါ။</p>
+<h2 id="s3"><span class="num">03</span>Operational mode — command ကို အလွတ်မကျက်ပါနဲ့၊ လမ်းညွှန်ကို ဖတ်ပါ</h2>
+<p>Junos command တွေကို ဘယ်ကနေ ညာကို ဖတ်ရင် ပိုပိုပြီး တိကျသွားပါတယ်။ လိပ်စာ ရေးသလိုပါပဲ။ တိုင်း → မြို့ → လမ်း → အိမ်နံပါတ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show ?
+user@R1&gt; show interfaces ?
+user@R1&gt; show interfaces ge-0/0/0
+user@R1&gt; show interfaces diagnostics optics ge-0/0/0</code></pre></div>
+<p><code>?</code> က ဘယ်နေရာမှာမဆို နောက်ထပ် ဘာရိုက်လို့ရလဲ ပြောပြပါတယ်။ သင် ကိုယ်တိုင် ပေးထားတဲ့ filter နာမည်၊ policy နာမည်တွေကိုတောင် ပြပါတယ်။</p>
+<ul>
+<li><strong>Space</strong> က Junos command ကိုပဲ ဖြည့်ပေးပါတယ်။</li>
+<li><strong>Tab</strong> က command ရော သင်ပေးထားတဲ့ နာမည်ရော ဖြည့်ပေးပါတယ်။</li>
+<li><strong>Ctrl+W</strong> က စကားလုံးတစ်လုံး ဖျက်တယ်။ <strong>Ctrl+U</strong> က တစ်ကြောင်းလုံး ဖျက်တယ်။ <strong>Ctrl+A</strong> / <strong>Ctrl+E</strong> က စာကြောင်းအစ / အဆုံး ရောက်တယ်။ <strong>Ctrl+R</strong> က ရိုက်ခဲ့တာတွေထဲ ပြန်ရှာတယ်။</li>
+</ul>
+<h3 id="s3-1">အချက်အလက် များလွန်းရင် — အသေးစိတ်အဆင့် ၄ ဆင့်နဲ့ pipe</h3>
+<p><code>terse</code> → <code>brief</code> → <code>detail</code> → <code>extensive</code>။ နည်းရာကနေ များရာပါ။ နေ့တိုင်း သုံးရမှာက <code>terse</code> ပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show interfaces terse
+user@R1&gt; show interfaces terse | match ge-
+user@R1&gt; show interfaces terse | match &quot;ge-|inet&quot;
+user@R1&gt; show interfaces terse | match ge- | except inet | count
+user@R1&gt; show interfaces ge-0/0/0 extensive | match &quot;error|flap&quot; | refresh 2
+user@R1&gt; show log messages | last 20</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Pipe</th>
+<th>ဘာလုပ်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>match</code> / <code>except</code></td>
+<td>ပါတဲ့ စာကြောင်းပဲ ပြ / ပါတာကို ဖယ်</td>
+</tr>
+<tr class="even">
+<td><code>find</code></td>
+<td>ပထမဆုံး တွေ့တဲ့နေရာကနေ ဆက်ပြ</td>
+</tr>
+<tr class="odd">
+<td><code>count</code></td>
+<td>စာကြောင်းရေ ရေတွက်</td>
+</tr>
+<tr class="even">
+<td><code>last</code></td>
+<td>နောက်ဆုံး စာကြောင်းတွေပဲ ပြ</td>
+</tr>
+<tr class="odd">
+<td><code>refresh</code></td>
+<td>စက္ကန့်အလိုက် အလိုအလျောက် ပြန်ပြ</td>
+</tr>
+<tr class="even">
+<td><code>no-more</code></td>
+<td>တစ်ခါတည်း အကုန်ပြ</td>
+</tr>
+<tr class="odd">
+<td><code>save</code> / <code>append</code></td>
+<td>ဖိုင်ထဲ သိမ်း / နောက်က ဆက်ထည့်</td>
+</tr>
+</tbody>
+</table></div>
+<p>Error counter တွေ့ရင် ဘယ်တုန်းက ဖြစ်ခဲ့လဲ မသိနိုင်ပါဘူး။ <code>clear interfaces statistics ge-0/0/0</code> နဲ့ သုည ပြန်ထားပြီး <code>refresh</code> နဲ့ စောင့်ကြည့်ပါ။ ထပ်တက်လာရင် အခု ဖြစ်နေတာပါ။</p>
+<h3 id="s3-2">Internet မရှိလည်း စာအုပ် ပါပြီးသား</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; help topic ospf export
+user@R1&gt; help reference ospf export
+user@R1&gt; help apropos optics
+user@R1&gt; help syslog LACPD_TIMEOUT</code></pre></div>
+<p><code>topic</code> က သဘောတရား၊ <code>reference</code> က config ရေးနည်း၊ <code>apropos</code> က စကားလုံးပါတဲ့ command အားလုံး၊ <code>syslog</code> က log code ရဲ့ အဓိပ္ပာယ်ပါ။ နားမလည်တဲ့ log တွေ့ရင် <code>help syslog</code> ကို အရင် ရိုက်ကြည့်ပါ။</p>
+<h2 id="s4"><span class="num">04</span>Solution — candidate configuration: ပြင်တာနဲ့ အသက်သွင်းတာကို ခွဲလိုက်တယ်</h2>
+<p>Junos မှာ <code>set</code> ရိုက်တာက live network ကို လုံးဝ မထိပါဘူး။ <strong>Candidate configuration</strong> ဆိုတဲ့ မူကြမ်းထဲ ရေးတာပါ။ လက်ရှိ run နေတာက <strong>active configuration</strong> ပါ။ <code>commit</code> ရိုက်မှ မူကြမ်းက အစစ် ဖြစ်သွားပါတယ်။</p>
+<figure><img src="images/fig-3-2.png" width="1800" height="780" alt="Nothing is live until you commit" loading="lazy"><figcaption>Nothing is live until you commit</figcaption></figure>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; configure
+user@R1# set system host-name YGN-PE1
+user@R1# set system name-server 8.8.8.8
+user@R1# show | compare
+[edit system]
+-  host-name R1;
++  host-name YGN-PE1;
++  name-server {
++      8.8.8.8;
++  }
+user@R1# commit comment &quot;rename to site standard&quot;</code></pre></div>
+<p><code>show | compare</code> က သင့်ရဲ့ အကောင်းဆုံး သူငယ်ချင်းပါ။ <code>+</code> က ထည့်မှာ၊ <code>-</code> က ဖျက်မှာပါ။ <strong>Commit မလုပ်ခင် အမြဲ ကြည့်ပါ။</strong> မှားနေရင် <code>rollback</code> ရိုက်လိုက်တာနဲ့ မူကြမ်း ပျောက်ပြီး active အတိုင်း ပြန်ဖြစ်သွားပါတယ်။</p>
+<aside class="try">
+<p>⚠️ <code>show | compare</code> ကို hierarchy အောက်ထဲမှာ ရိုက်ရင် အဲဒီအပိုင်းပဲ ပြပါတယ်။ ဒါပေမဲ့ <code>commit</code> က candidate တစ်ခုလုံးကို သိမ်းပါတယ်။ <code>top show | compare</code> ကို အကျင့်လုပ်ပါ။</p>
+</aside>
+<h3 id="s4-1">ကိုယ့်ကိုယ်ကိုယ် သော့ခတ်မိရင် — commit confirmed</h3>
+<p>အစက pain ရဲ့ အဖြေ ရောက်ပါပြီ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1# commit confirmed 5</code></pre></div>
+<p>Config က ချက်ချင်း အသက်ဝင်ပါတယ်။ ဒါပေမဲ့ ၅ မိနစ်အတွင်း <code>commit</code> ထပ်မရိုက်ရင် Junos က အဟောင်းကို သူ့ဘာသာ ပြန်ထားပေးပါတယ်။ SSH ပြတ်သွားရင် ၅ မိနစ် စောင့်လိုက်ပါ။ ပြန်ဝင်လို့ ရပါမယ်။ Reboot မလိုပါဘူး။ မိနစ် မရေးရင် ၁၀ မိနစ်ပါ။</p>
+<h3 id="s4-2">Commit မိသားစု</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>ဘယ်အချိန် သုံးလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>commit check</code></td>
+<td>မသိမ်းဘဲ အမှားစစ်ရုံ။ မနက်ဖြန်အတွက် ကြိုရေးထားတဲ့ config ကို စစ်ဖို့ ကောင်းတယ်</td>
+</tr>
+<tr class="even">
+<td><code>commit and-quit</code></td>
+<td>သိမ်းပြီး operational mode ပြန်သွား</td>
+</tr>
+<tr class="odd">
+<td><code>commit confirmed N</code></td>
+<td>Remote ကနေ ပြင်ရင် အမြဲ</td>
+</tr>
+<tr class="even">
+<td><code>commit comment "..."</code></td>
+<td>ဘာလို့ ပြင်လဲ မှတ်ထား</td>
+</tr>
+<tr class="odd">
+<td><code>commit synchronize</code></td>
+<td>RE နှစ်ခုရှိရင် နှစ်ခုလုံးမှာ သိမ်း</td>
+</tr>
+</tbody>
+</table></div>
+<p>RE နှစ်ခုပါတဲ့ box မှာ <code>set system commit synchronize</code> ကို ပထမဆုံးနေ့ကတည်းက ထည့်ထားပါ။ မေ့ပြီး RE တစ်ဖက်တည်း သိမ်းမိတာကို ကာကွယ်ပေးပါတယ်။</p>
+<p><code>commit check</code> က IP မှားတာကို မသိပါဘူး။ မရှိတဲ့ policy ကို ခေါ်ထားတာလို <strong>အချင်းချင်း မကိုက်တာ</strong> ကိုပဲ သိပါတယ်။</p>
+<h3 id="s4-3">အချိန်ကို နောက်ပြန်ဆုတ်ခြင်း</h3>
+<p>Junos က config ၅၀ (0 ကနေ 49) ကို သိမ်းထားပါတယ်။ 0 က လက်ရှိ၊ 1 က အရင်တစ်ခုပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show system commit
+user@R1# rollback 3
+user@R1# show | compare
+user@R1# commit</code></pre></div>
+<p><code>rollback 3</code> က candidate ထဲ ပြန်တင်ရုံပါ။ <code>commit</code> မလုပ်မချင်း ဘာမှ မပြောင်းသေးပါဘူး။</p>
+<h2 id="s5"><span class="num">05</span>Config ကို ဖတ်တတ်အောင်</h2>
+<p>Junos config က ပုံစံနှစ်မျိုးနဲ့ ကြည့်လို့ရပါတယ်။ အချက်အလက်က အတူတူပါပဲ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show configuration interfaces ge-0/0/0
+unit 0 {
+    family inet {
+        address 10.10.12.1/24;
+    }
+}
+
+user@R1&gt; show configuration interfaces ge-0/0/0 | display set
+set interfaces ge-0/0/0 unit 0 family inet address 10.10.12.1/24</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Stanza</th>
+<th>ဘာတွေ ရှိလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>system</code></td>
+<td>Hostname၊ user၊ DNS၊ NTP၊ syslog</td>
+</tr>
+<tr class="even">
+<td><code>interfaces</code></td>
+<td>IP၊ VLAN၊ description</td>
+</tr>
+<tr class="odd">
+<td><code>protocols</code></td>
+<td>OSPF၊ BGP၊ IS-IS၊ LLDP</td>
+</tr>
+<tr class="even">
+<td><code>routing-options</code></td>
+<td>Static route၊ router ID၊ AS number</td>
+</tr>
+<tr class="odd">
+<td><code>policy-options</code></td>
+<td>Routing policy၊ prefix-list</td>
+</tr>
+<tr class="even">
+<td><code>firewall</code></td>
+<td>Firewall filter၊ policer</td>
+</tr>
+<tr class="odd">
+<td><code>routing-instances</code></td>
+<td>VRF၊ virtual router</td>
+</tr>
+</tbody>
+</table></div>
+<p>OSPF ကို interface အောက်မှာ မထားဘဲ <code>protocols ospf</code> အောက်မှာ ထားတာ သတိပြုပါ။ ဒါဆို interface တစ်ခုအကြောင်း အကုန် ကြည့်ချင်ရင် ဘယ်လိုလုပ်မလဲ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show configuration | display set | match ge-0/0/2</code></pre></div>
+<h2 id="s6"><span class="num">06</span>ပြင်တဲ့ ကိရိယာများ</h2>
+<p>လိပ်စာအရှည်ကြီးကို ထပ်ခါထပ်ခါ မရိုက်ချင်ရင် <code>edit</code> နဲ့ အဲဒီနေရာထဲ ဝင်လိုက်ပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1# edit interfaces ge-0/0/2 unit 0
+[edit interfaces ge-0/0/2 unit 0]
+user@R1# set family inet address 10.10.14.1/24
+user@R1# set family inet6 address 2001:db8:0:14::1/64
+user@R1# top</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>လိုချင်တာ</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IP တစ်ခုကို နောက်တစ်ခုနဲ့ လဲ</td>
+<td><code>rename ... address A to address B</code></td>
+</tr>
+<tr class="even">
+<td>Config တစ်ခုလုံးမှာ နာမည် လဲ</td>
+<td><code>replace pattern ge-0/0/2 with ge-0/0/3</code></td>
+</tr>
+<tr class="odd">
+<td>Interface တစ်ခုကို ပုံတူကူး</td>
+<td><code>copy interfaces ge-0/0/2 to ge-0/0/3</code></td>
+</tr>
+<tr class="even">
+<td>Term အစီအစဉ် ပြောင်း</td>
+<td><code>insert term X before term Y</code></td>
+</tr>
+<tr class="odd">
+<td>Port ပိတ်</td>
+<td><code>set interfaces ge-0/0/1 disable</code></td>
+</tr>
+<tr class="even">
+<td>Config ကို မရှိသလို ထား</td>
+<td><code>deactivate interfaces ge-0/0/1</code></td>
+</tr>
+<tr class="odd">
+<td>မှတ်ချက်ရေး / မဖျက်မိအောင် ကာ</td>
+<td><code>annotate</code> / <code>protect</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s6-1">လူတိုင်း ချော်ဖူးတဲ့ ထောင်ချောက် ၃ ခု</h3>
+<p><strong>၁။ IP အသစ် <code>set</code> လုပ်တာက အဟောင်းကို မဖျက်ပါဘူး။</strong> Hostname က တစ်ခုပဲ ရှိလို့ လဲသွားပါတယ်။ IP ကတော့ အများကြီး ရှိလို့ရတာမို့ နှစ်ခုလုံး ကျန်နေပါတယ်။ <code>rename</code> သုံးပါ။</p>
+<p><strong>၂။ <code>delete</code> က နောက်ဆုံးအပိုင်းကိုပဲ ဖျက်ပါတယ်။</strong> <code>delete ... family inet6 address X</code> လုပ်ရင် <code>family inet6;</code> ကျန်ခဲ့ပါတယ်။ Link-local address နဲ့ IPv6 ဆက် run နေပါမယ်။ အကုန်ဖျက်ချင်ရင် အပေါ်အဆင့်ကနေ ဖျက်ပါ။</p>
+<p><strong>၃။ <code>disable</code> နဲ့ <code>deactivate</code> မတူပါဘူး။</strong> <code>disable</code> က port ကို admin down လုပ်တာပါ။ <code>deactivate</code> က config ကို မရှိသလို လျစ်လျူရှုတာပါ။ Physical port က up ဖြစ်နေဆဲ ဖြစ်နိုင်ပါတယ်။ ကြိုရေးထားပြီး နောက်မှ ဖွင့်မယ့် config အတွက် <code>deactivate</code> က အသင့်တော်ဆုံးပါ။</p>
+<h2 id="s7"><span class="num">07</span>ပြဿနာအသစ် — လူနှစ်ယောက် တစ်ပြိုင်နက် ပြင်နေတယ်</h2>
+<p>Candidate က ပြဿနာကို ဖြေရှင်းပေးပေမဲ့ အသစ်တစ်ခု ပါလာပါတယ်။ Default အရ <strong>candidate က တစ်ခုတည်းပါ၊ အားလုံး မျှသုံးရပါတယ်။</strong> သင် BGP တစ်ဝက် ရေးနေတုန်း လုပ်ဖော်ကိုင်ဖက်က <code>commit</code> ခေါက်လိုက်ရင် သင့် config တစ်ဝက်တစ်ပျက်ပါ live ဖြစ်သွားပါမယ်။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>ဘယ်လိုလုပ်လဲ</th>
+<th>ဘယ်အချိန်</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>configure</code></td>
+<td>Candidate တစ်ခုတည်း မျှသုံး</td>
+<td>Lab၊ တစ်ယောက်တည်း</td>
+</tr>
+<tr class="even">
+<td><code>configure exclusive</code></td>
+<td>သော့ခတ်။ သင်ပဲ commit လုပ်နိုင်</td>
+<td>အရေးကြီး maintenance</td>
+</tr>
+<tr class="odd">
+<td><code>configure private</code></td>
+<td>တစ်ယောက်တစ်ခု သီးသန့် မူကြမ်း</td>
+<td>NOC မှာ လူများတဲ့အခါ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s8"><span class="num">08</span>Config ကို သိမ်းတာ၊ ပြန်တင်တာ</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1# save BASE.conf
+user@R1# load override BASE.conf
+user@R1# load merge terminal
+user@R1# load set terminal</code></pre></div>
+<ul>
+<li><strong>override</strong> — လက်ရှိ candidate ကို အကုန်ဖျက်ပြီး ဖိုင်နဲ့ အစားထိုး။</li>
+<li><strong>merge</strong> — ရှိပြီးသားနဲ့ ပေါင်း။</li>
+<li><strong>replace</strong> — ဖိုင်ထဲမှာ <code>replace:</code> tag ပါတဲ့ အပိုင်းတွေကိုပဲ အစားထိုး။</li>
+<li><strong>terminal</strong> — ဖိုင်မဟုတ်ဘဲ paste လုပ်မယ်။ ပြီးရင် Ctrl+D။</li>
+</ul>
+<p>ပျက်သွားတဲ့ router ကို အသစ်လဲရင် <code>load override terminal</code> နဲ့ backup ကို paste လုပ်ပြီး <code>show | compare</code>၊ <code>commit</code> လုပ်ရုံပါ။ <code>save</code> က candidate ကို သိမ်းတာဖြစ်လို့ commit မလုပ်ရသေးတာတွေပါ ပါသွားပါမယ်။</p>
+<h2 id="s9"><span class="num">09</span>J-Web ကို ဘယ်အချိန် သုံးမလဲ</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set system services web-management https system-generated-certificate
+set system services web-management https interface ge-0/0/0.0</code></pre></div>
+<p>Branch ရုံးက IT ဝန်ထမ်းကို CLI မသင်ဘဲ အခြေခံအလုပ် လုပ်ခိုင်းချင်ရင် J-Web က အဆင်ပြေပါတယ်။ Candidate နဲ့ commit သဘောတရားက အတူတူပါပဲ။ Packet capture ကို browser ကနေ ဒေါင်းလုဒ်ဆွဲလို့လည်း ရပါတယ်။ Internet ဘက် interface မှာတော့ J-Web မဖွင့်ပါနဲ့။</p>
+<p>Automation ခေတ်မှာ CLI က မသုံးရတော့ဘူးလားလို့ မေးကြပါတယ်။ Box ၅၀၀ ကို Ansible နဲ့ ပြင်တာ မှန်ပါတယ်။ ဒါပေမဲ့ ကိုယ် နားမလည်တာကို automate လုပ်လို့ မရသလို ညဘက် ပျက်တဲ့အခါ ဝင်ကြည့်ရမှာကလည်း CLI ပါပဲ။</p>
+<details class="book"><summary>Day One စာအုပ်နဲ့ တွဲဖတ်သူများအတွက် — မတူတဲ့ အချက်များ</summary>
+<ul>
+<li>စာအုပ်က <code>configure exclusive</code> ဝင်ထားရင် တခြားသူ configuration mode ထဲတောင် မဝင်နိုင်ဘူးလို့ ရေးထားပါတယ်။ <a href="https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/configure-command.html">Juniper documentation</a> အရ ဝင်လို့ ထွက်လို့ ရပါတယ်။ Commit လုပ်လို့သာ မရတာပါ။</li>
+<li>စာအုပ်က Gigabit Ethernet ကို တိတိကျကျဆို 1,024 Mbps လို့ ဆိုပါတယ်။ Network speed က ဆယ်လီစနစ်သုံးလို့ 1 Gbps = 1,000 Mbps ပါ။</li>
+<li>Windows မှာ SSH မပါဘူးလို့ ရေးထားပေမဲ့ Windows 10 နဲ့ 11 မှာ OpenSSH client ပါပြီးသားပါ။ PowerShell မှာ <code>ssh admin@192.168.1.1</code> ရိုက်လို့ရပါတယ်။</li>
+<li>J-Web ဖွင့်တဲ့ command မှာ <code>ge-/0/0/0</code> လို့ စာလုံးမှားနေတာကို ပြင်ထားပြီး certificate စာကြောင်းကို ထပ်ထည့်ထားပါတယ်။</li>
+</ul>
+</details><h2 id="s10"><span class="num">10</span>Recap</h2>
+<p>Junos မှာ ပြင်တာက candidate ထဲမှာ၊ အသက်သွင်းတာက <code>commit</code> နဲ့ပါ။ ကြားထဲမှာ <code>show | compare</code> က စစ်ဖို့ အခွင့်အရေး ပေးပြီး <code>commit confirmed</code> က ကိုယ့်ကိုယ်ကိုယ် သော့ခတ်မိတာကို ကယ်ပေးပါတယ်။ Config ၅၀ အထိ နောက်ပြန်ဆုတ်နိုင်ပါတယ်။ Command တွေကို hierarchy အတိုင်း ဖတ်တတ်ရင် အလွတ်ကျက်စရာ မလိုဘဲ <code>?</code> နဲ့ ရှာသွားလို့ ရပါတယ်။</p>
+<h2 id="s11"><span class="num">11</span>Exam essentials</h2>
+<ul>
+<li><code>%</code> shell၊ <code>&gt;</code> operational၊ <code>#</code> configuration။</li>
+<li>Candidate = မူကြမ်း၊ active = run နေတာ၊ <code>rollback 0</code> = active ကို candidate ထဲ ပြန်တင်။</li>
+<li><code>commit confirmed</code> default = ၁၀ မိနစ်။</li>
+<li>Rollback file = 0 ကနေ 49 (စုစုပေါင်း ၅၀)။</li>
+<li>Space က built-in command ကိုပဲ၊ Tab က user နာမည်ကိုပါ ဖြည့်ပေး။</li>
+<li>Configuration mode ထဲက operational command ရိုက်ရင် <code>run</code> ထည့်။</li>
+<li><code>disable</code> = admin down၊ <code>deactivate</code> = config မရှိသလို။</li>
+</ul>
+<h2 id="s12"><span class="num">12</span>Self-check</h2>
+<ol class="quiz">
+<li><p>Prompt က <code>root@%</code> ဆိုရင် ဘာရိုက်ရမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>cli</code>။</p></details></li>
+<li><p><code>set</code> ရိုက်ပြီး commit မလုပ်ဘဲ ထွက်လိုက်ရင် live traffic ထိသလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မထိပါ။ Candidate ထဲမှာပဲ ရှိပါတယ်။</p></details></li>
+<li><p>Remote router ရဲ့ uplink IP ကို ပြင်မယ်။ ဘယ် commit ကို သုံးမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>commit confirmed</code>။</p></details></li>
+<li><p><code>commit confirmed</code> လို့ပဲ ရိုက်ရင် ဘယ်နှစ်မိနစ်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>၁၀ မိနစ်။</p></details></li>
+<li><p><code>rollback 2</code> ရိုက်လိုက်တာနဲ့ config ပြောင်းသွားပြီလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မပြောင်းသေးပါ။ <code>commit</code> လိုပါတယ်။</p></details></li>
+<li><p>ge-0/0/2 ပါတဲ့ config အားလုံးကို ဘယ်လို ရှာမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>show configuration | display set | match ge-0/0/2</code>။</p></details></li>
+<li><p>IP မှားလို့ အမှန်ကို <code>set</code> လုပ်လိုက်တယ်။ Interface မှာ IP ဘယ်နှစ်ခု ရှိမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>နှစ်ခု။ အဟောင်းကို <code>delete</code> ဒါမှမဟုတ် အစကတည်းက <code>rename</code> သုံးပါ။</p></details></li>
+<li><p>NOC မှာ ၃ ယောက် တစ်ပြိုင်နက် config ပြင်ကြမယ်။ ဘယ် mode သုံးသင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>configure private</code>။</p></details></li>
+<li><p><code>commit check</code> က IP address မှားတာကို သိနိုင်လား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မသိပါ။ ရည်ညွှန်းချက် မကိုက်တာကိုပဲ သိပါတယ်။</p></details></li>
+<li><p>CRC error 5,000 တွေ့တယ်။ အခု ဖြစ်နေတာလား အရင်ကလား ဘယ်လို စစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>clear interfaces statistics</code> လုပ်ပြီး <code>refresh</code> နဲ့ စောင့်ကြည့်။</p></details></li>
+<li><p><code>load override</code> နဲ့ <code>load merge</code> ဘာကွာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Override က အကုန်အစားထိုး၊ merge က ပေါင်းထည့်။</p></details></li>
+<li><p>Filter term အသစ်က အောက်ဆုံးရောက်နေတယ်။ အပေါ်ရွှေ့ဖို့ ဘာ command လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>insert term X before term Y</code>။</p></details></li>
+<li><p><code>LACPD_TIMEOUT</code> ဆိုတဲ့ log အဓိပ္ပာယ်ကို box ပေါ်မှာ ဘယ်လို ရှာမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>help syslog LACPD_TIMEOUT</code>။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Chapter 2။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/2.Junos-OS-Fundamentals/"><span>← Lesson 2</span>Junos OS Fundamentals</a><a class="next" href="/training/JNCIA-Exam-Preparation/4.Configuration-Basics/"><span>Lesson 4 →</span>Configuration Basics</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 3 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(3);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(3)?d.filter(n=>n!==3):[...d,3];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

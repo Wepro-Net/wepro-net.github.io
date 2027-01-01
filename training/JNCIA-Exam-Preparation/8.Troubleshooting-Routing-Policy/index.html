@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 8 – Troubleshooting Routing Policy — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="Commit အောင်တယ်၊ ဒါပေမဲ့ အလုပ်မလုပ်ဘူး — အသံမထွက်တဲ့ policy အမှား ၉ မျိုးကို လက္ခဏာကနေ ရှာခြင်း။">
+<meta property="og:title" content="Lesson 8 – Troubleshooting Routing Policy">
+<meta property="og:description" content="Commit အောင်တယ်၊ ဒါပေမဲ့ အလုပ်မလုပ်ဘူး — အသံမထွက်တဲ့ policy အမှား ၉ မျိုးကို လက္ခဏာကနေ ရှာခြင်း။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 8</span>
+<h1>Troubleshooting Routing Policy</h1>
+<p class="lede">Commit အောင်တယ်၊ ဒါပေမဲ့ အလုပ်မလုပ်ဘူး — အသံမထွက်တဲ့ policy အမှား ၉ မျိုးကို လက္ခဏာကနေ ရှာခြင်း။</p><span class="mod">Exam objective — Routing Policy and Firewall Filters</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — commit အောင်တယ်၊ ဒါပေမဲ့ အလုပ်မလုပ်ဘူး</a></li><li><a href="#s2">ပထမ — လက္ခဏာကို အုပ်စုခွဲပါ</a></li><li><a href="#s3">အုပ်စု (က) — Route လုံးဝ မရောက်ဘူး</a><ul><li><a href="#s3-1">Case 1 — accept မေ့ခဲ့တယ်</a></li><li><a href="#s3-2">Case 6 — ဝင်ပေါက်မှာ တံခါးမှူး၊ ထွက်ပေါက်မှာ လူမရှိ</a></li><li><a href="#s3-3">Case 7 — မှန်တဲ့ policy၊ မှားတဲ့ protocol</a></li></ul></li><li><a href="#s4">အုပ်စု (ခ) — မလိုတာတွေ ပေါက်ကြားနေတယ်</a><ul><li><a href="#s4-1">Case 2 — ဘယ်ကလာလဲ မမေးခဲ့ဘူး</a></li><li><a href="#s4-2">Case 3 — ကျယ်တဲ့ term က အရင်ရောက်နေတယ်</a></li><li><a href="#s4-3">Case 8 — term အပြင်မှာ ကျန်ခဲ့တဲ့ accept</a></li></ul></li><li><a href="#s5">အုပ်စု (ဂ) — Route ရောက်တယ်၊ ပုံစံ မမှန်ဘူး</a><ul><li><a href="#s5-1">Case 4 — policy အစီအစဉ် ပြောင်းပြန်</a></li><li><a href="#s5-2">Case 5 — longer လား၊ orlonger လား</a></li><li><a href="#s5-3">Case 9 — longest match ထောင်ချောက်</a></li></ul></li><li><a href="#s6">Commit မလုပ်ခင် ဖမ်းနိုင်မလား</a></li><li><a href="#s7">Checklist — policy တိုင်း တပ်မတပ်ခင်</a></li><li><a href="#s8">Recap</a></li><li><a href="#s9">Exam essentials</a></li><li><a href="#s10">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — commit အောင်တယ်၊ ဒါပေမဲ့ အလုပ်မလုပ်ဘူး</h2>
+<p>Policy ရေးပြီးပြီ။ <code>commit check</code> အောင်တယ်။ Error တစ်လုံးမှ မပေါ်ဘူး။ Customer က ဖုန်းဆက်တယ်။ "ကျွန်တော့် prefix အင်တာနက်မှာ မပေါ်သေးဘူး။"</p>
+<p>ဒါမှမဟုတ် ပိုဆိုးတာက — အားလုံး အလုပ်လုပ်နေပုံရတယ်။ တစ်ပတ်ကြာမှ upstream က email ပို့တယ်။ "ခင်ဗျားတို့ ကျွန်တော်တို့ဆီ route ၈ သိန်း ကြော်ငြာနေတယ်။"</p>
+<p>Policy အမှားရဲ့ ဆိုးတဲ့အချက်က <strong>အသံမထွက်တာ</strong> ပါ။ Interface ပျက်ရင် မီးနီတယ်။ Policy မှားရင် Junos က သင်ရေးထားတဲ့အတိုင်း တိတ်တိတ်လေး လုပ်ပေးသွားပါတယ်။ သင်ရေးတာနဲ့ သင်ရည်ရွယ်တာ မတူရင် သူ မသိပါဘူး။</p>
+<p>ဒီ lesson က အမှား ၉ မျိုးကို ဆေးရုံမှတ်တမ်းလို ကြည့်မှာပါ။ လက္ခဏာ → ရောဂါ → ကုသနည်း။</p>
+<figure><img src="images/fig-8-1.png" width="1800" height="540" alt="Lab: R2 takes static and BGP routes and hands them to OSPF" loading="lazy"><figcaption>Lab: R2 takes static and BGP routes and hands them to OSPF</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>ပထမ — လက္ခဏာကို အုပ်စုခွဲပါ</h2>
+<p>Config ကို အပေါ်ကနေ အောက်အထိ ဖတ်ပြီး အမှားရှာတာ အချိန်ကုန်ပါတယ်။ <strong>ဘာဖြစ်နေလဲ</strong> ကို အရင်မေးပါ။ အဖြေ သုံးမျိုးပဲ ရှိပါတယ်။</p>
+<figure><img src="images/fig-8-2.png" width="1800" height="840" alt="Symptom first, then the suspect" loading="lazy"><figcaption>Symptom first, then the suspect</figcaption></figure>
+<p>ပြီးရင် သုံးနေရာကို အစဉ်လိုက် စစ်ပါ။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>အဆင့်</th>
+<th>မေးခွန်း</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>R2 ရဲ့ table ထဲ route ရှိပြီး active လား</td>
+<td><code>show route 10.1.1.0/24</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>R2 က ထုတ်ပေးလိုက်လား</td>
+<td>OSPF: <code>show ospf database</code>၊ BGP: <code>show route advertising-protocol bgp X</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>R1 မှာ ရောက်လား</td>
+<td><code>show route 10.1.1.0/24</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>အဆင့် 1 အောင်ပြီး အဆင့် 2 ကျရင် policy ပါ။ အဆင့် 1 ကတည်းက ကျရင် policy ကို မထိပါနဲ့။ Static ရဲ့ next hop ကို သွားကြည့်ပါ။</p>
+<h2 id="s3"><span class="num">03</span>အုပ်စု (က) — Route လုံးဝ မရောက်ဘူး</h2>
+<h3 id="s3-1">Case 1 — accept မေ့ခဲ့တယ်</h3>
+<p><strong>လိုချင်တာ:</strong> Static <code>10.1.1.0/24</code> ကို OSPF ထဲ metric 100 နဲ့ ထည့်မယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set policy-options policy-statement P1 term 1 from protocol static
+set policy-options policy-statement P1 term 1 from route-filter 10.1.1.0/24 exact
+set policy-options policy-statement P1 term 1 then metric 100
+set protocols ospf export P1</code></pre></div>
+<p><strong>လက္ခဏာ:</strong> External LSA မရှိ။ R1 မှာ route မရှိ။</p>
+<p><strong>ရောဂါ:</strong> <code>metric 100</code> က ပြင်ပေးရုံပါ။ လက်ခံတာ မဟုတ်ပါဘူး။ Route က policy ကို ဖြတ်ကျော်ပြီး OSPF default export ဆီ ရောက်တယ်။ အဲဒါက အားလုံး ပယ်ပါတယ်။</p>
+<p><strong>ကုသနည်း:</strong> <code>set ... term 1 then accept</code></p>
+<h3 id="s3-2">Case 6 — ဝင်ပေါက်မှာ တံခါးမှူး၊ ထွက်ပေါက်မှာ လူမရှိ</h3>
+<p><strong>ရောဂါ:</strong> <code>set protocols ospf import P4</code> လို့ ရေးထားတယ်။ Static က table ထဲ ရှိပြီးသားပါ။ အပြင်ကို ထုတ်ရမှာ ဖြစ်လို့ export ပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>delete protocols ospf import
+set protocols ospf export P4</code></pre></div>
+<p>မှားထားတဲ့ import ကို ဖျက်ပါ။ အခု ပြဿနာမရှိပေမဲ့ နောက်လူ တစ်ယောက်ကို ရှုပ်စေပါလိမ့်မယ်။</p>
+<h3 id="s3-3">Case 7 — မှန်တဲ့ policy၊ မှားတဲ့ protocol</h3>
+<p><strong>လိုချင်တာ:</strong> BGP ကရတဲ့ route ကို OSPF ထဲ ထည့်မယ်။</p>
+<p><strong>ရောဂါ:</strong> <code>set protocols bgp export P5</code> လို့ ရေးထားတယ်။ Policy ထဲမှာ <code>from protocol bgp</code> ပါလို့ BGP အောက်မှာ ထားမိတာပါ။</p>
+<p>ခွဲမှတ်နည်းက ရှင်းပါတယ်။ <strong><code>from protocol</code> က ဘယ်ကလာလဲ။ Policy ကို တပ်တဲ့နေရာက ဘယ်ကို သွားမလဲ။</strong> သွားမယ့်နေရာက OSPF ဆိုရင် <code>protocols ospf export</code> ပါ။</p>
+<aside class="try">
+<p>⚠️ BGP route တွေကို OSPF ထဲ ထည့်တာက ဒီ lab အတွက်ပဲ ပါ။ Full table ကို IGP ထဲ ထည့်မိရင် network တစ်ခုလုံး ကျသွားနိုင်ပါတယ်။ တကယ်လိုရင် prefix အနည်းငယ်ကိုသာ ရွေးပြီး <code>protocols ospf prefix-export-limit</code> ထားပါ။</p>
+</aside>
+<h2 id="s4"><span class="num">04</span>အုပ်စု (ခ) — မလိုတာတွေ ပေါက်ကြားနေတယ်</h2>
+<h3 id="s4-1">Case 2 — ဘယ်ကလာလဲ မမေးခဲ့ဘူး</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set policy-options policy-statement P2 term 1 from route-filter 10.0.0.0/8 orlonger
+set policy-options policy-statement P2 term 1 then accept</code></pre></div>
+<p><strong>လက္ခဏာ:</strong> Static နှစ်ခုပဲ လိုချင်တာ၊ ၅ ခု ရောက်လာတယ်။</p>
+<p><strong>ရောဂါ:</strong> <code>from protocol static</code> မပါလို့ BGP က ရတဲ့ 10.x တွေပါ ကိုက်သွားတယ်။</p>
+<p><strong>ကုသနည်း:</strong> <code>set ... term 1 from protocol static</code></p>
+<p>ဒီအမှားက <strong>ရေးတဲ့နေ့မှာ မပေါ်ပါဘူး</strong>။ အဲဒီနေ့က 10.x ဆိုလို့ static ပဲ ရှိခဲ့တာ။ ခြောက်လကြာပြီး BGP customer အသစ် ဝင်လာမှ ပေါက်ကြားပါတယ်။ Redistribution policy တိုင်းမှာ source protocol ကို အမြဲ ရေးပါ။</p>
+<h3 id="s4-2">Case 3 — ကျယ်တဲ့ term က အရင်ရောက်နေတယ်</h3>
+<p><strong>လိုချင်တာ:</strong> <code>10.1.1.0/24</code> အောက်က အားလုံး ပို့၊ <code>10.1.1.128/26</code> ကလွဲပြီး။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set term 1 from route-filter 10.1.1.0/24 orlonger
+set term 1 then accept
+set term 2 from route-filter 10.1.1.128/26 exact
+set term 2 then reject</code></pre></div>
+<p><strong>ရောဂါ:</strong> <code>10.1.1.128/26</code> က term 1 မှာ ကိုက်ပြီး လက်ခံခံရတယ်။ Term 2 ကို ဘယ်တော့မှ မရောက်ပါဘူး။</p>
+<p><strong>ကုသနည်း:</strong> <code>insert term 2 before term 1</code></p>
+<h3 id="s4-3">Case 8 — term အပြင်မှာ ကျန်ခဲ့တဲ့ accept</h3>
+<p>စာလုံး နှစ်လုံး မေ့ရုံနဲ့ အန္တရာယ် အကြီးဆုံး အမှားပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set policy-options policy-statement P6 term 1 from route-filter 10.1.1.0/24 exact
+set policy-options policy-statement P6 then accept</code></pre></div>
+<p><strong>လက္ခဏာ:</strong> Route တစ်ခုပဲ လိုချင်တာ၊ table ထဲက အားလုံး ထွက်သွားတယ်။</p>
+<p><strong>ရောဂါ:</strong> ဒုတိယ စာကြောင်းမှာ <code>term 1</code> မပါဘူး။ ဒါကို <strong>unnamed term</strong> လို့ ခေါ်ပါတယ်။ သူ့မှာ <code>from</code> မရှိလို့ အားလုံး ကိုက်ပါတယ်။ Term 1 မှာလည်း action မရှိတော့ပါဘူး။</p>
+<p>ပိုဆိုးတာက unnamed term ကို ဘယ်နေရာမှာ ရေးရေး Junos က <strong>အမြဲ အောက်ဆုံးကို ပို့</strong> ပါတယ်။ Term ၅၀ ပါတဲ့ policy မှာ မျက်စိလျှမ်းသွားဖို့ လွယ်ပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>delete policy-options policy-statement P6 then accept
+set policy-options policy-statement P6 term 1 then accept</code></pre></div>
+<p>စစ်နည်းက <code>show configuration policy-options policy-statement P6 | display set</code> ကြည့်ပြီး <code>term</code> မပါတဲ့ စာကြောင်း ရှာပါ။</p>
+<h2 id="s5"><span class="num">05</span>အုပ်စု (ဂ) — Route ရောက်တယ်၊ ပုံစံ မမှန်ဘူး</h2>
+<h3 id="s5-1">Case 4 — policy အစီအစဉ် ပြောင်းပြန်</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set protocols ospf export [ METRIC-DEFAULT METRIC-100 ]</code></pre></div>
+<p><strong>လက္ခဏာ:</strong> <code>10.1.1.128/26</code> metric 100 ဖြစ်ရမှာ 0 ဖြစ်နေတယ်။</p>
+<p><strong>ရောဂါ:</strong> <code>METRIC-DEFAULT</code> က <code>10.0.0.0/8 orlonger</code> ကို accept လုပ်ထားလို့ ပထမမှာတင် ရပ်သွားတယ်။ Case 3 နဲ့ ရောဂါတူ၊ အဆင့်ပဲ မတူတာပါ။</p>
+<p><strong>ကုသနည်း:</strong> <code>insert protocols ospf export METRIC-100 before METRIC-DEFAULT</code></p>
+<h3 id="s5-2">Case 5 — longer လား၊ orlonger လား</h3>
+<p><strong>လိုချင်တာ:</strong> <code>10.1.1.0/24</code> နဲ့ သူ့အောက်က အားလုံး။</p>
+<p><strong>လက္ခဏာ:</strong> /26 နှစ်ခု ရောက်တယ်။ /24 ကိုယ်တိုင် မရောက်ဘူး။</p>
+<p><strong>ရောဂါ:</strong> <code>longer</code> သုံးထားတယ်။ /24 က /24 ထက် မရှည်ပါဘူး။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>[edit policy-options policy-statement P4 term 1 from]
+rename route-filter 10.1.1.0/24 longer to route-filter 10.1.1.0/24 orlonger</code></pre></div>
+<p><code>orlonger</code> ကို <code>set</code> နဲ့ ထပ်ထည့်ရုံဆို <code>longer</code> လည်း ကျန်နေပြီး filter နှစ်ခု ဖြစ်သွားပါတယ်။ Rename လုပ်ပါ၊ ဒါမှမဟုတ် အဟောင်းကို အရင်ဖျက်ပါ။</p>
+<h3 id="s5-3">Case 9 — longest match ထောင်ချောက်</h3>
+<p><strong>လိုချင်တာ:</strong> <code>10.1.1.0/24</code> အောက်က အားလုံး ပယ်၊ <code>10.1.1.128/26</code> တစ်ခုပဲ လက်ခံ၊ ကျန်တဲ့ static အားလုံး လက်ခံ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set term 1 from protocol static
+set term 1 from route-filter 10.1.1.0/24 orlonger
+set term 1 from route-filter 10.1.1.128/26 exact accept
+set term 1 then reject
+set term 2 from protocol static
+set term 2 then accept</code></pre></div>
+<p><strong>လက္ခဏာ:</strong> ပယ်ရမယ့် <code>10.1.1.160/28</code> ရောက်နေတယ်။</p>
+<figure><img src="images/fig-8-3.png" width="1800" height="660" alt="One term, two route-filters: only the longest match gets a vote" loading="lazy"><figcaption>One term, two route-filters: only the longest match gets a vote</figcaption></figure>
+<p><strong>ရောဂါ:</strong> <code>10.1.1.160/28</code> အတွက် bit အများဆုံး ကိုက်တာက <code>10.1.1.128/26</code> ပါ။ Mask က exact /26 မဟုတ်လို့ term 1 မကိုက်တော့ဘူး။ <code>10.1.1.0/24 orlonger</code> ကို ပြန်မစမ်းပါဘူး။ Term 2 ကို ကျသွားပြီး လက်ခံခံရတယ်။</p>
+<p><strong>ကုသနည်း:</strong> Term ခွဲပါ။ ခြွင်းချက်ကို အပေါ်ဆုံး၊ ကျယ်တာကို အလယ်၊ ကျန်တာကို အောက်ဆုံး။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set term EXCEPTION from protocol static
+set term EXCEPTION from route-filter 10.1.1.128/26 exact
+set term EXCEPTION then accept
+set term BLOCK from protocol static
+set term BLOCK from route-filter 10.1.1.0/24 orlonger
+set term BLOCK then reject
+set term REST from protocol static
+set term REST then accept</code></pre></div>
+<h2 id="s6"><span class="num">06</span>Commit မလုပ်ခင် ဖမ်းနိုင်မလား</h2>
+<p>အမှား ၉ မျိုးလုံးက <code>commit check</code> ကို အောင်ပါတယ်။ ဒါကြောင့် <strong>logic ကို စမ်းတဲ့ နည်း</strong> လိုပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R2&gt; test policy P2 10.0.0.0/8
+inet.0: 19 destinations, 21 routes (19 active, 0 holddown, 0 hidden)
+...
+Policy P2: 5 prefix accepted, 0 prefix rejected</code></pre></div>
+<p><code>test policy</code> က policy ကို ဘယ်နေရာမှာမှ မတပ်သေးခင် table ထဲက route တွေနဲ့ စမ်းပေးပါတယ်။ Static နှစ်ခုပဲ လိုချင်တာ 5 ခု accept ဖြစ်နေရင် ဒီမှာတင် သိပါပြီ။</p>
+<aside class="try">
+<p>⚠️ Policy ကို အရင် commit လုပ်ထားရပါတယ် (<code>protocols</code> အောက်မှာ မတပ်သေးဘဲ)။ <code>test policy</code> ရဲ့ default က မကိုက်တဲ့ route ကို <strong>accept</strong> လို့ ယူဆပါတယ်။ ဒါကြောင့် OSPF export အတွက် စမ်းရင် နောက်ဆုံးမှာ <code>then reject</code> term ထည့်ထားမှ အဖြေမှန် ရပါမယ်။</p>
+</aside>
+<p>လုပ်ငန်းစဉ် တစ်ခုအနေနဲ့ —</p>
+<ol type="1">
+<li>Policy ရေးပြီး commit လုပ်ပါ။ Protocol မှာ မတပ်သေးပါနဲ့။</li>
+<li><code>test policy</code> နဲ့ အရေအတွက် စစ်ပါ။</li>
+<li>Protocol မှာ တပ်ပြီး <code>commit confirmed 5</code>။</li>
+<li><code>advertising-protocol</code> ဒါမှမဟုတ် OSPF database ကို ကြည့်ပါ။ အရေအတွက် မှန်ရင် <code>commit</code>။</li>
+</ol>
+<h2 id="s7"><span class="num">07</span>Checklist — policy တိုင်း တပ်မတပ်ခင်</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Term တိုင်းမှာ accept သို့မဟုတ် reject ပါလား။</label></li>
+<li><label><input type="checkbox" /><code>from protocol</code> ပါလား။</label></li>
+<li><label><input type="checkbox" />ကျဉ်းတဲ့ term က အပေါ်မှာလား။</label></li>
+<li><label><input type="checkbox" /><code>prefix-list</code> သုံးရင် exact ပဲ လိုတာ သေချာလား။</label></li>
+<li><label><input type="checkbox" />Term တစ်ခုထဲ route-filter ထပ်နေလား။ ထပ်ရင် ခွဲပါ။</label></li>
+<li><label><input type="checkbox" /><code>term</code> မပါတဲ့ စာကြောင်း ရှိလား။</label></li>
+<li><label><input type="checkbox" />နောက်ဆုံးမှာ ကျန်တာအတွက် <code>then reject</code> ရှိလား။</label></li>
+<li><label><input type="checkbox" />တပ်ထားတဲ့ protocol နဲ့ ဘက် မှန်လား။</label></li>
+</ul>
+<details class="book"><summary>Day One စာအုပ်နဲ့ တွဲဖတ်သူများအတွက် — မတူတဲ့ အချက်များ</summary>
+<ul>
+<li>Case 2 ရဲ့ ပြင်နည်းမှာ စာအုပ်က <code>set term 1 protocol static</code> လို့ <code>from</code> ကျန်ခဲ့ပါတယ်။ <code>from protocol static</code> ဖြစ်ရပါမယ်။</li>
+<li>Case 5 မှာ စာအုပ်က mask ကို /26 ထက် မရှည်ဘူးလို့ ရေးထားပါတယ်။ ဆိုလိုတာက /24 ပါ။</li>
+<li>Case 6 ရဲ့ စာအုပ် policy မှာ <code>longer</code> ကျန်နေပေမဲ့ ရလဒ်မှာ /24 ပါ ပေါ်နေပါတယ်။ တကယ် /24 ပါ လိုချင်ရင် <code>orlonger</code> ပြောင်းရပါမယ်။</li>
+<li>Config တွေကို စာအုပ်က တချို့နေရာမှာ R1 prompt နဲ့ ပြထားပါတယ်။ Policy တွေက R2 မှာ ရေးရတာပါ။</li>
+<li><code>test policy</code>၊ <code>prefix-export-limit</code> နဲ့ checklist က ထပ်ဖြည့်ထားတာပါ။</li>
+</ul>
+<p>Output ထဲမှာ <code>10.1.1.63</code> လို LSA ID တွေ့ရင် မအံ့ဩပါနဲ့။ <code>10.1.1.0/24</code> နဲ့ <code>10.1.1.0/26</code> က network address တူနေလို့ OSPF က ခွဲနိုင်အောင် ဒုတိယတစ်ခုကို host bit တွေ ဖြည့်ပြီး ပြတာပါ။</p>
+</details><h2 id="s8"><span class="num">08</span>Recap</h2>
+<p>Policy အမှားတွေက တိတ်တိတ်လေး ဖြစ်ပါတယ်။ လက္ခဏာကို သုံးအုပ်စု ခွဲပါ။ မရောက်ရင် accept၊ ဘက်၊ protocol ကို စစ်ပါ။ ပေါက်ကြားရင် <code>from protocol</code>၊ term အစီအစဉ်၊ unnamed term ကို စစ်ပါ။ ပုံစံမမှန်ရင် policy အစီအစဉ်၊ match type၊ longest match ကို စစ်ပါ။ <code>test policy</code> နဲ့ မတပ်ခင် စမ်းပြီး <code>commit confirmed</code> နဲ့ တပ်ပါ။</p>
+<h2 id="s9"><span class="num">09</span>Exam essentials</h2>
+<ul>
+<li>Terminating action မရှိ → နောက် term → နောက် policy → default policy။</li>
+<li>OSPF redistribution အောင်ရင် type 5 LSA တွေ့ရမယ် (<code>show ospf database | match Extern</code>)။</li>
+<li>OSPF external route = preference 150။</li>
+<li>Unnamed term = အမြဲ အောက်ဆုံး၊ <code>from</code> မရှိရင် အားလုံး ကိုက်။</li>
+<li>Term ရွှေ့ = <code>insert</code>၊ match type ပြောင်း = <code>rename</code>။</li>
+<li>Longest match filter မအောင်ရင် term တစ်ခုလုံး မကိုက်။</li>
+</ul>
+<h2 id="s10"><span class="num">10</span>Self-check</h2>
+<ol class="quiz">
+<li><p>Policy မှာ <code>then tag 100</code> ပဲ ပါပြီး OSPF export မှာ တပ်ထားတယ်။ ဘာဖြစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Route မထွက်ပါ။ OSPF default export က ပယ်ပါတယ်။</p></details></li>
+<li><p>Static ကို BGP peer ဆီ ပို့ချင်တယ်။ ဘယ်မှာ ဘယ်ဘက် တပ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>protocols bgp</code> မှာ export။</p></details></li>
+<li><p>External LSA မထွက်ဘူး။ R2 ရဲ့ <code>show route 10.1.1.0/24</code> မှာလည်း မရှိဘူး။ Policy ပြဿနာလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မဟုတ်ပါ။ Static ရဲ့ next hop ကို စစ်ပါ။</p></details></li>
+<li><p>Redistribution policy မှာ <code>from protocol</code> မပါရင် ဘယ်အချိန် ပြဿနာပေါ်တတ်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>နောက်မှ တခြား protocol က prefix အသစ် ဝင်လာတဲ့အခါ။</p></details></li>
+<li><p><code>term 1 accept 10/8 orlonger</code>၊ <code>term 2 reject 10.5.0.0/16</code>။ 10.5.0.0/16 ဘာဖြစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Term 1 မှာ လက်ခံခံရပါတယ်။ Term 2 မရောက်ပါ။</p></details></li>
+<li><p>Unnamed term ကို policy အစမှာ ရေးရင် ဘယ်ရောက်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>အောက်ဆုံးကို ရောက်ပါတယ်။</p></details></li>
+<li><p><code>longer</code> ကနေ <code>orlonger</code> ပြောင်းဖို့ <code>set</code> ထပ်ရိုက်ရုံနဲ့ ရလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မရပါ။ နှစ်ခုလုံး ကျန်နေမယ်။ <code>rename</code> သုံးပါ။</p></details></li>
+<li><p><code>export [ A B ]</code> မှာ A က 0/0 orlonger accept ဆိုရင် B က ဘာအသုံးဝင်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>အသုံးမဝင်ပါ။ ဘယ်တော့မှ မရောက်ပါ။</p></details></li>
+<li><p>Filter <code>10.0.0.0/8 orlonger</code> နဲ့ <code>10.9.0.0/16 exact</code> တစ် term တည်း။ 10.9.1.0/24 ကိုက်လား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မကိုက်ပါ။ Longest match က /16 exact ဖြစ်ပြီး /24 မအောင်လို့။</p></details></li>
+<li><p>Policy logic ကို protocol မှာ မတပ်ခင် ဘယ်လို စမ်းမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>test policy &lt;name&gt; &lt;prefix&gt;</code>။</p></details></li>
+<li><p><code>commit check</code> က ဒီအမှားတွေကို ဘာလို့ မဖမ်းနိုင်တာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Syntax နဲ့ အကိုးအကားပဲ စစ်ပြီး သင့်ရည်ရွယ်ချက်ကို မသိလို့။</p></details></li>
+<li><p>Policy ပြောင်းတာ upstream BGP မှာ။ ဘယ် commit သုံးမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>commit confirmed</code>။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Chapter 7။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/7.Routing-Policy/"><span>← Lesson 7</span>Routing Policy</a><a class="next" href="/training/JNCIA-Exam-Preparation/9.Firewall-Filters-and-uRPF/"><span>Lesson 9 →</span>Firewall Filters, Policers and uRPF</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 8 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(8);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(8)?d.filter(n=>n!==8):[...d,8];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

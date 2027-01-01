@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Practice Exam — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="JNCIA-Junos ပုံစံ မေးခွန်း ၆၅ ခု။ Module အလိုက် လေ့ကျင့်ပါ၊ ဒါမှမဟုတ် ၉၀ မိနစ် exam အပြည့် ဖြေကြည့်ပါ။">
+<meta property="og:title" content="Practice Exam">
+<meta property="og:description" content="JNCIA-Junos ပုံစံ မေးခွန်း ၆၅ ခု။ Module အလိုက် လေ့ကျင့်ပါ၊ ဒါမှမဟုတ် ၉၀ မိနစ် exam အပြည့် ဖြေကြည့်ပါ။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body class="ex">
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Practice Exam</span>
+<h1>Practice Exam</h1>
+<p class="lede">JNCIA-Junos ပုံစံ မေးခွန်း ၆၅ ခု။ Module အလိုက် လေ့ကျင့်ပါ၊ ဒါမှမဟုတ် ၉၀ မိနစ် exam အပြည့် ဖြေကြည့်ပါ။</p>
+</div></header>
+<style>
+.ex article{max-width:860px;margin:0 auto}
+.ex .layout{display:block;max-width:900px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 24px}
+.mode{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--soft)}
+.mode h3{margin:0 0 4px}.mode p{margin:0 0 14px;font-size:16px;line-height:1.75}
+.btn{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:6px 20px;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:var(--paper);cursor:pointer}
+.btn.alt{background:transparent;color:var(--navy)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.opt:focus-within,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+select{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:4px 10px;margin-bottom:12px}
+.stat{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;font-weight:700;color:var(--navy);margin-bottom:8px}
+.stat .low{color:var(--accent)}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:26px}.meter i{display:block;height:100%;background:var(--accent)}
+.qt{font-size:20px;font-weight:700;line-height:1.6;color:var(--ink);margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:11px 16px;margin-bottom:10px;cursor:pointer;line-height:1.6}
+.opt input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--accent)}
+.opt.sel{border-color:var(--navy);background:var(--soft)}
+.opt.ok{border-color:#1E8A5A;background:rgba(30,138,90,.12)}.opt.no{border-color:#C43B31;background:rgba(196,59,49,.1)}
+.opt b{margin-left:auto;flex:none;font-size:14px}
+.why{background:var(--soft);border-radius:12px;padding:14px 18px;margin:16px 0}
+.why p{margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:26px}
+.grid button{font:inherit;font-size:15px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.grid .a{background:var(--soft);font-weight:700;border-color:var(--navy)}.grid .f{box-shadow:inset 0 -4px 0 var(--accent)}.grid .c{outline:3px solid var(--accent)}
+.big{font-size:clamp(44px,9vw,72px);font-weight:800;line-height:1.1;color:var(--navy);margin:0}
+.bar2{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 12px;margin-bottom:16px;line-height:1.6}
+.bar2 span{grid-column:1/-1;height:10px;background:var(--line);border-radius:8px;overflow:hidden}.bar2 i{display:block;height:100%;background:#1E8A5A}.bar2 i.w{background:var(--accent)}
+.bar2 b{text-align:right}
+[hidden]{display:none!important}
+</style>
+<div class="layout"><article>
+<section id="start">
+<p>မေးခွန်းတွေကို တကယ့် exam လိုပဲ English နဲ့ ရေးထားပြီး ရှင်းလင်းချက်ကို မြန်မာလို ပေးထားပါတယ်။ အားလုံးကို course ထဲက အကြောင်းအရာကနေ အသစ်ရေးထားတာပါ။ တကယ့် exam မေးခွန်း (dump) မဟုတ်ပါဘူး။</p>
+<div class="modes">
+<div class="mode"><h3>Practice</h3><p>တစ်ခုဖြေတိုင်း အဖြေနဲ့ အကြောင်းရင်းကို ချက်ချင်း ကြည့်ရပါမယ်။</p><label for="mod" style="font-size:15px;font-weight:700">Module ရွေးပါ</label><select id="mod"></select><button class="btn" id="goP">Practice စမယ်</button></div>
+<div class="mode"><h3>Exam simulation</h3><p>မေးခွန်း ၆၅ ခု၊ ၉၀ မိနစ်။ ပြီးမှ အမှတ်နဲ့ အဖြေတွေ ကြည့်ရပါမယ်။</p><button class="btn" id="goE">Exam စမယ်</button><button class="btn alt" id="goR" hidden style="margin-top:10px">ဆက်ဖြေမယ်</button><p id="last" style="margin:12px 0 0;font-weight:700"></p></div>
+</div>
+</section>
+<section id="run" hidden>
+<div class="stat"><span id="pos"></span><span id="tm" role="timer"></span></div><div class="meter"><i id="mt"></i></div>
+<p class="qt" id="qt" tabindex="-1"></p><div id="ops"></div><div id="why" aria-live="polite"></div>
+<div class="row"><button class="btn alt" id="bk">← ရှေ့</button><button class="btn alt" id="fl">မှတ်ထားမယ်</button><button class="btn" id="nx">ရှေ့ဆက် →</button></div>
+<div class="grid" id="gr" aria-label="မေးခွန်းစာရင်း"></div>
+<div class="row"><button class="btn alt" id="end">အဆုံးသတ်ပြီး အမှတ်ကြည့်မယ်</button></div>
+<p id="sure" hidden style="font-weight:700;margin-top:14px"></p>
+</section>
+<section id="res" hidden></section>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/10.Virtual-Lab/"><span>← Lesson 10</span>Virtual Lab</a><a class="next" href="/training/JNCIA-Exam-Preparation/"><span>Course →</span>Lesson အားလုံး</a></nav>
+</article></div>
+<footer>JNCIA-Junos · Practice Exam · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+<script>
+const URLS={"1": "/training/JNCIA-Exam-Preparation/1.Networking-Fundamentals/", "2": "/training/JNCIA-Exam-Preparation/2.Junos-OS-Fundamentals/", "3": "/training/JNCIA-Exam-Preparation/3.User-Interfaces/", "4": "/training/JNCIA-Exam-Preparation/4.Configuration-Basics/", "5": "/training/JNCIA-Exam-Preparation/5.Operational-Monitoring-and-Maintenance/", "6": "/training/JNCIA-Exam-Preparation/6.Routing-Fundamentals/", "7": "/training/JNCIA-Exam-Preparation/7.Routing-Policy/", "8": "/training/JNCIA-Exam-Preparation/8.Troubleshooting-Routing-Policy/", "9": "/training/JNCIA-Exam-Preparation/9.Firewall-Filters-and-uRPF/"};
+// [lesson, question, [options], [index of correct options], explanation]
+// Lesson 1-6 = Module 1-6. Lesson 7-9 = Module 7.
+const Q = [
+[1,"A 48-port switch has every port in a single VLAN. How many broadcast domains does it create?",["48","1","2","0"],[1],"Switch က port တိုင်းကို collision domain ခွဲပေးပေမဲ့ broadcast domain က VLAN တစ်ခုကို တစ်ခုပါ။"],
+[1,"Which two devices create a separate collision domain on every port? (Choose two.)",["Hub","Switch","Router","Repeater"],[1,2],"Hub နဲ့ repeater က Layer 1 ပါ။ Collision domain ကို မခွဲနိုင်ပါဘူး။"],
+[1,"Which address does a switch use to build its MAC address table?",["Destination MAC address","Source IP address","Source MAC address","Destination IP address"],[2],"ဝင်လာတဲ့ frame ရဲ့ source MAC ကို ကြည့်ပြီး ဘယ် port မှာလဲ မှတ်ပါတယ်။ Destination MAC က ပို့ဖို့ပါ။"],
+[1,"A host sends a packet to a server in a different subnet. Which MAC address does the host place in the destination field of the frame?",["The server's MAC address","The default gateway's MAC address","ff:ff:ff:ff:ff:ff","The switch's MAC address"],[1],"တခြား subnet ဆိုရင် gateway ဆီ ပို့ရတာမို့ gateway ရဲ့ MAC ကို ARP နဲ့ မေးပါတယ်။"],
+[1,"What is the network address of 10.20.30.100/27?",["10.20.30.64","10.20.30.96","10.20.30.100","10.20.30.0"],[1],"Block size = 256 − 224 = 32။ 0၊ 32၊ 64၊ 96၊ 128။ 100 က 96 နဲ့ 128 ကြားမှာပါ။"],
+[1,"Which subnet mask provides at least 100 usable host addresses while wasting the fewest?",["255.255.255.0","255.255.255.128","255.255.255.192","255.255.255.224"],[1],"/25 က host ၁၂၆ ခု ရပါတယ်။ /26 က ၆၂ ခုပဲ ရလို့ မလောက်ပါဘူး။"],
+[1,"Which single prefix summarizes 172.16.8.0/24 through 172.16.11.0/24 exactly?",["172.16.8.0/21","172.16.8.0/22","172.16.0.0/20","172.16.8.0/23"],[1],"/24 ၄ ခု = 2 bit ပြန်ချေးတာမို့ /22 ပါ။ 8 က 4 ရဲ့ ဆတိုးဖြစ်လို့ အစမှတ် မှန်ပါတယ်။"],
+[1,"What is the binary value of decimal 172?",["10101100","10110100","10101010","11001100"],[0],"128 + 32 + 8 + 4 = 172 ပါ။"],
+[1,"Which two statements are true about IPv6? (Choose two.)",["Addresses are 128 bits long","It uses ARP to resolve link-layer addresses","It has no broadcast addresses","The :: shortcut may be used twice in one address"],[0,2],"IPv6 က ARP အစား Neighbor Discovery သုံးပြီး broadcast အစား multicast သုံးပါတယ်။ :: က တစ်ကြိမ်ပဲ ခွင့်ပြုပါတယ်။"],
+[1,"What does class of service do when a link is congested?",["It increases the link bandwidth","It gives chosen traffic preferential treatment","It retransmits dropped packets","It encrypts high-priority traffic"],[1],"CoS က ဘယ် traffic ကို အရင်ပို့မလဲ ဆုံးဖြတ်ပေးတာပါ။ Bandwidth ကို မတိုးပေးပါဘူး။"],
+
+[2,"Which component of a Junos device builds the routing table?",["Packet Forwarding Engine","Routing Engine","Flexible PIC Concentrator","Switch fabric"],[1],"Routing table နဲ့ forwarding table ကို RE က ဆောက်ပြီး forwarding table မိတ္တူကို PFE ဆီ ပို့ပါတယ်။"],
+[2,"Which two functions belong to the Packet Forwarding Engine? (Choose two.)",["Running the OSPF process","Forwarding transit traffic","Storing a copy of the forwarding table","Providing the CLI"],[1,2],"OSPF နဲ့ CLI က RE ပေါ်မှာပါ။ PFE က forwarding table မိတ္တူကို သုံးပြီး packet ပို့ရုံပါ။"],
+[2,"Which packet is exception traffic on router R1?",["A web page passing through R1 to a customer","An OSPF hello addressed to R1","A DNS query passing through R1","A video stream leaving by another interface"],[1],"Router ကိုယ်တိုင်ဆီ လာတဲ့ packet က RE ဆီ တက်ရလို့ exception traffic ပါ။"],
+[2,"How does Junos protect the Routing Engine from excess exception traffic by default?",["It drops all exception traffic","It rate-limits the internal link between the PFE and RE","It encrypts the internal link","It sends exception traffic to the switch fabric"],[1],"PFE ကနေ RE ကို တက်တဲ့ internal link မှာ rate limit ပါပြီးသားပါ။"],
+[2,"Which daemon runs the routing protocols?",["mgd","chassisd","rpd","dcd"],[2],"rpd = routing protocol daemon ပါ။ mgd က management၊ dcd က interface၊ chassisd က hardware ပါ။"],
+[2,"What is an advantage of running each Junos process in its own protected memory space?",["Packets are forwarded by the RE","One failed process does not bring down the others","Only one process can run at a time","Configuration changes take effect without a commit"],[1],"Daemon တစ်ခု ပျက်ရင် အဲဒီတစ်ခုကိုပဲ restart လုပ်ရုံပါ။"],
+[2,"What happens to transit traffic if the routing protocol daemon becomes very busy?",["It stops immediately","It is sent to the RE","The PFE keeps forwarding with its current forwarding table","It is buffered until the daemon recovers"],[2],"Control plane နဲ့ forwarding plane ခွဲထားလို့ PFE က ရှိပြီးသား table နဲ့ ဆက်ပို့နေပါတယ်။"],
+[2,"Which Junos product family is designed mainly as a stateful security platform?",["EX Series","MX Series","PTX Series","SRX Series"],[3],"SRX က firewall ပါ။ EX က campus switch၊ MX က edge router၊ PTX က core router ပါ။"],
+
+[3,"Which prompt shows that you are in configuration mode?",["user@R1>","user@R1#","user@R1%","user@R1$"],[1],"> က operational mode၊ # က configuration mode၊ % က shell ပါ။"],
+[3,"You are in configuration mode and want to run show interfaces terse. What should you type?",["do show interfaces terse","run show interfaces terse","exec show interfaces terse","show interfaces terse | run"],[1],"Junos မှာ run ပါ။ do က Cisco IOS ရဲ့ ပုံစံပါ။"],
+[3,"You issue a set command but do not commit. What has changed?",["The active configuration","The candidate configuration only","The rescue configuration","The forwarding table"],[1],"set က candidate ထဲမှာပဲ ရေးပါတယ်။ commit လုပ်မှ active ဖြစ်ပါတယ်။"],
+[3,"Which command shows the differences between the candidate and the active configuration?",["show | compare","show | display set","show system commit","commit check"],[0],"+ က ထပ်ထည့်တာ၊ - က ဖျက်တာပါ။ commit check က အမှားကိုပဲ စစ်ပါတယ်။"],
+[3,"You enter commit confirmed with no minutes value. What happens if you do nothing more?",["The change becomes permanent after 10 minutes","The device rolls back after 10 minutes","The device reboots after 5 minutes","Nothing is activated until you commit again"],[1],"ချက်ချင်း အသက်ဝင်ပါတယ်။ Default ၁၀ မိနစ်အတွင်း confirm မလုပ်ရင် အရင် config ကို ပြန်ထားပါတယ်။"],
+[3,"How many configurations, including the active one, does Junos keep for rollback?",["10","25","50","100"],[2],"rollback 0 ကနေ 49 အထိ စုစုပေါင်း ၅၀ ပါ။"],
+[3,"Which command loads the previously active configuration into the candidate?",["rollback 0","rollback 1","load rescue","commit previous"],[1],"rollback 0 က လက်ရှိ active၊ rollback 1 က အရင်တစ်ခုပါ။ ပြီးရင် commit လုပ်ရပါသေးတယ်။"],
+[3,"Which key completes both Junos commands and user-defined names such as policy names?",["Spacebar","Tab","Enter","Ctrl+W"],[1],"Space က Junos command ကိုပဲ ဖြည့်ပါတယ်။ Tab က သင်ပေးထားတဲ့ နာမည်တွေကိုပါ ဖြည့်ပေးပါတယ်။"],
+[3,"Several engineers must edit the configuration at the same time without sharing one candidate. Which command should each use?",["configure","configure exclusive","configure private","configure shared"],[2],"private က တစ်ယောက်ကို candidate တစ်ခုစီ ပေးပါတယ်။ exclusive က တစ်ယောက်တည်းပဲ commit လုပ်ခွင့် ပေးပါတယ်။"],
+[3,"Which load option replaces the entire candidate configuration with the contents of a file?",["load merge","load set","load override","load patch"],[2],"override က အကုန်အစားထိုး၊ merge က ပေါင်းထည့်ပါတယ်။"],
+
+[4,"Which statement must exist before the first commit on a factory-default Junos device succeeds?",["A host name","A root password","A management IP address","A default route"],[1],"root-authentication မရှိရင် commit မအောင်ပါဘူး။"],
+[4,"Which interface name describes a 10-Gigabit Ethernet port in FPC 1, PIC 0, port 3, unit 50?",["ge-1/0/3.50","xe-1/0/3.50","xe-0/1/3.50","xe-3/0/1.50"],[1],"xe = 10G။ ပုံစံက type-fpc/pic/port.unit ပါ။"],
+[4,"Where is an IP address configured on a Junos interface?",["On the physical interface","Under a logical unit and protocol family","Under protocols","Under routing-options"],[1],"unit N → family inet → address ပါ။ VLAN မသုံးရင်တောင် unit 0 လိုပါတယ်။"],
+[4,"Which two are predefined login classes? (Choose two.)",["super-user","administrator","operator","guest"],[0,2],"Predefined class ၄ ခုက super-user၊ operator၊ read-only၊ unauthorized ပါ။"],
+[4,"authentication-order is set to radius only. All RADIUS servers are unreachable. What happens when a local user logs in?",["Login is always denied","The local password database is tried","The user gets root access","The device reboots"],[1],"Server မဖြေရင် local password ကို စမ်းပေးပါတယ်။ Server က ငြင်းရင်တော့ မစမ်းပါဘူး။"],
+[4,"Why should every device in a network use NTP?",["To increase forwarding speed","To make log timestamps comparable between devices","To synchronize routing tables","To encrypt syslog messages"],[1],"အချိန်မတူရင် device တွေရဲ့ log ကို တိုက်ကြည့်လို့ မရပါဘူး။"],
+[4,"Which command saves the current active configuration as the rescue configuration?",["save rescue","commit rescue","request system configuration rescue save","set system rescue-configuration"],[2],"Operational mode က command ပါ။ ပြန်သုံးချင်ရင် rollback rescue ပြီး commit လုပ်ပါ။"],
+[4,"Which feature records detailed protocol events, similar to debug on other vendors?",["syslog","traceoptions","SNMP traps","archival"],[1],"traceoptions ပါ။ CPU နဲ့ disk ကို စားလို့ သုံးပြီးရင် ဖျက်ပါ။"],
+[4,"Which archival option sends a copy of the configuration to a remote site every time it is committed?",["transfer-interval","transfer-on-commit","commit synchronize","archive-sites only"],[1],"transfer-interval က အချိန်အလိုက်၊ transfer-on-commit က commit တိုင်းပါ။"],
+
+[5,"show interfaces terse shows ge-0/0/1 as Admin up, Link down. What is the most likely cause?",["The interface was disabled in the configuration","A cable, optic or remote-end problem","The IP address is missing","The unit is deactivated"],[1],"Admin up ဆိုတော့ config နဲ့ မပိတ်ထားပါဘူး။ Link down က physical ပြဿနာပါ။"],
+[5,"Which command shows live counters for all interfaces on one screen?",["monitor interface traffic","monitor traffic interface all","show interfaces extensive","monitor start messages"],[0],"monitor interface traffic က counter တွေ၊ monitor traffic က packet တွေပါ။ နာမည်ဆင်လို့ သတိထားပါ။"],
+[5,"You run monitor traffic interface ge-0/0/0 but do not see customer web traffic that is crossing the router. Why?",["The command needs root access","It captures only traffic sent to or from the Routing Engine","Web traffic is encrypted","The interface is in trunk mode"],[1],"Transit traffic က RE ဆီ မတက်လို့ ဒီ command က မမြင်ပါဘူး။"],
+[5,"Which ping option tests reachability from a specific local address such as the loopback?",["size","source","rapid","count"],[1],"source မထည့်ရင် ထွက်တဲ့ interface ရဲ့ IP ကို သုံးပါတယ်။"],
+[5,"Which command installs a new Junos image on a typical device and restarts it?",["request system software add <image> reboot","set system software <image>","load software <image>","request system reboot <image>"],[0],"VM host ပါတဲ့ platform တချို့မှာတော့ request vmhost software add ကို သုံးရပါတယ်။"],
+[5,"Where should a Junos installation image normally be copied before an upgrade?",["/config","/var/tmp","/etc","/root"],[1],"/var/tmp ပါ။ request system storage cleanup နဲ့ နေရာရှင်းပါ။"],
+[5,"Which command shuts Junos down gracefully and removes system power on supported platforms?",["request system halt","request system power-off","request system reboot","request system zeroize"],[1],"halt က OS ကို ရပ်ပေမဲ့ power ကျန်ပါတယ်။"],
+[5,"What is required to recover a lost root password?",["An SSH session","Console access during boot","An SNMP write community","A RADIUS server"],[1],"Boot ကို ကြားဖြတ်ရတာမို့ console လိုပါတယ်။"],
+[5,"How do you clear an active chassis alarm?",["clear chassis alarms","Correct the condition that caused it","commit full","restart alarm-control"],[1],"Alarm က အကြောင်းရင်း ပျောက်မှ ပျောက်ပါတယ်။"],
+
+[6,"Which route is installed in the forwarding table?",["Every route learned","The active route for each destination","Only static routes","Only direct routes"],[1],"Routing table က အကုန်မှတ်ပြီး active ဖြစ်တာကိုပဲ forwarding table ထဲ ထည့်ပါတယ်။"],
+[6,"The prefix 10.5.0.0/16 is learned from OSPF (internal) and BGP with default preferences. Which becomes active?",["BGP, because it has more attributes","OSPF, because its preference is lower","Both, with load balancing","Neither"],[1],"OSPF internal = 10၊ BGP = 170။ နည်းတာ နိုင်ပါတယ်။ Cisco နဲ့ ပြောင်းပြန်ဆိုတာ သတိထားပါ။"],
+[6,"What is the default route preference of a static route in Junos?",["0","1","5","10"],[2],"Direct = 0၊ static = 5၊ OSPF internal = 10 ပါ။"],
+[6,"A router has 10.1.0.0/16 from static (preference 5) and 10.1.1.0/24 from BGP (preference 170). Which route carries traffic to 10.1.1.9?",["10.1.0.0/16, lower preference","10.1.1.0/24, longest match","Both equally","The default route"],[1],"Prefix အရှည် မတူရင် longest match က အရင် ဆုံးဖြတ်ပါတယ်။ Preference က prefix တူမှပါ။"],
+[6,"Which routing table holds IPv6 unicast routes?",["inet.0","inet.2","inet6.0","mpls.0"],[2],"inet.0 = IPv4၊ inet6.0 = IPv6၊ inet.3 = MPLS next hop ပါ။"],
+[6,"Which static route option sets a backup next hop with its own preference?",["resolve","qualified-next-hop","no-readvertise","discard"],[1],"qualified-next-hop က next hop တစ်ခုစီကို preference သီးသန့် ပေးနိုင်ပါတယ်။"],
+[6,"A static route uses discard as its next hop. What happens to matching packets?",["They are dropped and an ICMP message is returned","They are dropped silently","They are sent to the default gateway","They are queued"],[1],"reject က ICMP ပြန်ပို့ပြီး discard က တိတ်တဆိတ် ပစ်ပါတယ်။"],
+[6,"Which two are benefits of a dynamic routing protocol over static routes? (Choose two.)",["It adapts when a link fails","It uses no CPU or bandwidth","It scales better in large networks","It never needs configuration"],[0,2],"CPU နဲ့ bandwidth နည်းနည်း သုံးပေမဲ့ link ပြတ်ရင် လမ်းသစ် သူ့ဘာသာ ရှာပေးပါတယ်။"],
+[6,"Two customers on one router both use 10.0.0.0/24. Which feature keeps their routes apart?",["Configuration groups","Routing instances","Policers","Route preference"],[1],"Instance တစ်ခုစီမှာ ကိုယ်ပိုင် routing table ရှိပါတယ်။"],
+
+[7,"You want static routes advertised to OSPF neighbors. Which policy do you need?",["An import policy under OSPF","An export policy under OSPF","An import policy under routing-options static","No policy; this is the default"],[1],"Routing table ကနေ ထွက်တာမို့ export ပါ။ သွားမယ့်နေရာက OSPF ဖြစ်လို့ protocols ospf အောက်မှာပါ။"],
+[7,"What is the default BGP export policy?",["Reject everything","Advertise all routes in inet.0","Advertise active BGP routes","Advertise static and direct routes"],[2],"Active BGP route တွေကိုပဲ ကြော်ငြာပါတယ်။ Static နဲ့ OSPF route တွေ မပါပါဘူး။"],
+[7,"A policy term contains only then metric 50. What happens to a matching route?",["It is accepted at once","It is rejected","The metric is set and evaluation continues","The commit fails"],[2],"metric က modifying action ပါ။ Terminating မဟုတ်လို့ နောက် term ကို ဆက်စစ်ပါတယ်။"],
+[7,"Which prefixes match route-filter 192.168.0.0/16 longer? (Choose two.)",["192.168.0.0/16","192.168.10.0/24","192.168.1.1/32","192.169.0.0/24"],[1,2],"longer က /16 ကိုယ်တိုင် မပါပါဘူး။ ပါချင်ရင် orlonger သုံးပါ။"],
+[8,"A policy contains term 1 (accept 10.0.0.0/8 orlonger) followed by term 2 (reject 10.1.1.0/24 exact). What happens to 10.1.1.0/24?",["Rejected by term 2","Accepted by term 1","Rejected by the default policy","Evaluated by both terms"],[1],"ပထမဆုံး ကိုက်တဲ့ terminating action မှာ ရပ်ပါတယ်။ ကျဉ်းတဲ့ term ကို အပေါ် တင်ပါ။"],
+[8,"Which command moves an existing policy term ahead of another?",["move","rename","insert","copy"],[2],"insert term A before term B ပါ။ rename က နာမည်ပဲ ပြောင်းပါတယ်။"],
+[9,"What happens to a packet that matches no term in a firewall filter?",["It is accepted","It is discarded silently","It is rejected with an ICMP message","It is sent to the RE"],[1],"Filter တိုင်းရဲ့ အဆုံးမှာ implicit discard ရှိပါတယ်။"],
+[9,"Where should you apply a filter that protects the Routing Engine from traffic arriving on any interface?",["Output on every interface","Input on lo0","Input on fxp0 only","Under protocols"],[1],"RE ဆီ သွားတဲ့ traffic အားလုံးက lo0 input filter ကို ဖြတ်ပါတယ်။"],
+[9,"A firewall filter term has the action then count HITS and nothing else. What happens to matching packets?",["They are counted and discarded","They are counted and accepted","They are counted and passed to the next term","They are ignored"],[1],"Filter မှာ modifier ပဲ ပါရင် accept လို့ ယူဆပါတယ်။ ဆက်စစ်ချင်ရင် next term ထည့်ပါ။"],
+[9,"In strict mode, unicast RPF accepts a packet only when which condition is met?",["A route to the source exists by any interface","The best route to the source points out of the interface the packet arrived on","The destination is directly connected","The packet has the ACK bit set"],[1],"Strict က route ရော interface ပါ စစ်ပါတယ်။ Loose က route ရှိရင် လုံလောက်ပါတယ်။"]
+];
+{
+const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MOD=["Networking Fundamentals","Junos OS Fundamentals","User Interfaces","Configuration Basics","Operational Monitoring and Maintenance","Routing Fundamentals","Routing Policy and Firewall Filters"];
+const modOf=q=>Math.min(q[0],7), KEY='jncia-exam', BEST='jncia-exam-last', DUR=90*60*1000;
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+let S=null,timer=0;
+$('mod').innerHTML=`<option value="0">Module အားလုံး (${Q.length})</option>`+MOD.map((m,i)=>`<option value="${i+1}">${i+1}. ${m} (${Q.filter(q=>modOf(q)===i+1).length})</option>`).join('');
+const show=id=>['start','run','res'].forEach(x=>$(x).hidden=x!==id);
+function home(){clearInterval(timer);show('start');const s=get(KEY);$('goR').hidden=!(s&&s.end>Date.now());const l=get(BEST);$('last').textContent=l?`နောက်ဆုံးရမှတ် ${l.ok} / ${l.n}`:''}
+function begin(exam,ids){S={exam,end:exam?Date.now()+DUR:0,at:0,ids:shuf(ids),ans:{},fl:{},done:{},ord:{}};S.ids.forEach(i=>S.ord[i]=shuf([0,1,2,3]));go()}
+function go(){show('run');clearInterval(timer);if(S.exam){tick();timer=setInterval(tick,1000)}else $('tm').textContent='Practice';draw();scrollTo(0,$('run').offsetTop+$('run').offsetParent.offsetTop-20)}
+function tick(){const r=Math.max(0,S.end-Date.now()),m=Math.floor(r/60000),s=Math.floor(r/1000)%60;$('tm').textContent=`ကျန်ချိန် ${m}:${String(s).padStart(2,'0')}`;$('tm').className=m<10?'low':'';if(!r)finish()}
+function draw(){const id=S.ids[S.at],q=Q[id],a=S.ans[id]||[],multi=q[3].length>1,d=S.done[id];
+ $('pos').textContent=`မေးခွန်း ${S.at+1} / ${S.ids.length}`;$('mt').style.width=(S.at+1)/S.ids.length*100+'%';$('qt').textContent=q[1];
+ $('ops').innerHTML=S.ord[id].map(o=>{const c=d?(q[3].includes(o)?'ok':a.includes(o)?'no':''):a.includes(o)?'sel':'';return `<label class="opt ${c}"><input type="${multi?'checkbox':'radio'}" name="o" value="${o}" ${a.includes(o)?'checked':''} ${d?'disabled':''}><span>${esc(q[2][o])}</span>${d&&q[3].includes(o)?'<b>✓ အဖြေမှန်</b>':c==='no'?'<b>✗</b>':''}</label>`}).join('');
+ $('why').innerHTML=d?`<div class="why"><p><strong>${same(a,q[3])?'မှန်ပါတယ်။':'မှားပါတယ်။'}</strong> ${esc(q[4])}</p><p><a href="${URLS[q[0]]}">Lesson ${q[0]} ကို ပြန်ဖတ်ရန် →</a></p></div>`:'';
+ $('bk').disabled=!S.at;$('fl').textContent=S.fl[id]?'မှတ်ထားတာ ဖြုတ်မယ်':'မှတ်ထားမယ်';
+ const last=S.at===S.ids.length-1;$('nx').textContent=!S.exam&&!d?'အဖြေစစ်မယ်':'ရှေ့ဆက် →';$('nx').disabled=!S.exam&&!d?!a.length:last;
+ $('gr').innerHTML=S.ids.map((x,i)=>`<button data-i="${i}" class="${(S.ans[x]||[]).length?'a':''} ${S.fl[x]?'f':''} ${i===S.at?'c':''}" aria-label="မေးခွန်း ${i+1}">${i+1}</button>`).join('');
+ $('sure').hidden=true;if(S.exam)put(KEY,S)}
+const move=n=>{S.at=n;draw();$('qt').focus({preventScroll:true})};
+function finish(){clearInterval(timer);const by={},wrong=[];let ok=0;S.ids.forEach(i=>{const q=Q[i],m=modOf(q),r=same(S.ans[i]||[],q[3]);by[m]=by[m]||[0,0];by[m][1]++;if(r){ok++;by[m][0]++}else wrong.push(i)});
+ const n=S.ids.length,p=Math.round(ok/n*100);if(S.exam){put(KEY,null);put(BEST,{ok,n})}
+ $('res').innerHTML=`<p class="big">${ok} / ${n}</p><p>${p}%။ ${p>=80?'ကောင်းပါတယ်။ အမှားတွေကိုပဲ ပြန်ကြည့်ပါ။':'အောက်မှာ အမှတ်နည်းတဲ့ module ကို အရင် ပြန်ဖတ်ပါ။'} 80% ဆိုတာ ဒီ course ရဲ့ ကိုယ်ပိုင်ရည်မှန်းချက်ပါ။ Juniper ရဲ့ တရားဝင် အောင်မှတ် မဟုတ်ပါဘူး။</p>`+
+ Object.keys(by).map(m=>{const [c,t]=by[m],w=Math.round(c/t*100);return `<div class="bar2"><a href="${URLS[m]}">${m}. ${MOD[m-1]}</a><b>${c} / ${t}</b><span><i class="${w<80?'w':''}" style="width:${w}%"></i></span></div>`}).join('')+
+ (wrong.length?`<h2>မှားခဲ့တဲ့ မေးခွန်း ${wrong.length} ခု</h2>`+wrong.map(i=>{const q=Q[i],a=S.ans[i]||[];return `<div class="why"><p class="qt" style="font-size:18px">${esc(q[1])}</p><p>သင့်အဖြေ — ${a.length?a.map(o=>esc(q[2][o])).join('၊ '):'မဖြေခဲ့ပါ'}</p><p><strong>အဖြေမှန် — ${q[3].map(o=>esc(q[2][o])).join('၊ ')}</strong></p><p>${esc(q[4])} <a href="${URLS[q[0]]}">Lesson ${q[0]} →</a></p></div>`}).join(''):'')+
+ `<div class="row">${wrong.length?'<button class="btn" id="again">မှားတာတွေပဲ ပြန်လေ့ကျင့်မယ်</button>':''}<button class="btn alt" id="hm">အစကို ပြန်သွားမယ်</button></div>`;
+ show('res');scrollTo(0,0);if($('again'))$('again').onclick=()=>begin(false,wrong);$('hm').onclick=home}
+$('goP').onclick=()=>{const m=+$('mod').value;begin(false,Q.map((q,i)=>i).filter(i=>!m||modOf(Q[i])===m))};
+$('goE').onclick=()=>begin(true,Q.map((q,i)=>i));
+$('goR').onclick=()=>{S=get(KEY);go()};
+$('ops').onchange=()=>{const id=S.ids[S.at];S.ans[id]=[...$('ops').querySelectorAll('input:checked')].map(x=>+x.value);const v=document.activeElement.value;draw();const e=$('ops').querySelector(`input[value="${v}"]`);if(e)e.focus()};
+$('nx').onclick=()=>{const id=S.ids[S.at];if(!S.exam&&!S.done[id]){S.done[id]=1;draw()}else move(S.at+1)};
+$('bk').onclick=()=>move(S.at-1);$('fl').onclick=()=>{const id=S.ids[S.at];S.fl[id]=!S.fl[id];draw()};
+$('gr').onclick=e=>{const b=e.target.closest('button');if(b)move(+b.dataset.i)};
+$('end').onclick=()=>{const left=S.ids.filter(i=>!(S.ans[i]||[]).length).length;if(left&&$('sure').hidden){$('sure').hidden=false;$('sure').textContent=`မဖြေရသေးတာ ${left} ခု ရှိပါတယ်။ သေချာရင် ခလုတ်ကို ထပ်နှိပ်ပါ။`}else finish()};
+home();
+}
+</script>
+</body>
+</html>

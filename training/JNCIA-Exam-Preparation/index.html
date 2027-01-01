@@ -5,28 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/assets/analytics.js" defer></script>
 <title>JNCIA Exam Preparation Course — Wepro Network Solution and Training</title>
+<meta name="description" content="JNCIA-Junos (JN0-106) exam အတွက် မြန်မာလို lesson ၁၀ ခု၊ diagram၊ Junos config နဲ့ practice question ၆၅ ခု။">
 <link rel="stylesheet" href="/style.css">
+<style>
+.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;padding:.4rem 1.4rem;border-radius:999px;margin-right:1rem}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;color:var(--muted)}.prog div{flex:1 1 14rem;height:10px;border-radius:10px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr));gap:1rem}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem}
+.mod h3{margin:0;font-size:1.12rem;line-height:1.6}.mod p{margin:.2rem 0 .5rem;color:var(--muted);font-size:.98rem;line-height:1.8}.mod ol{margin:0}.mod a{font-weight:700}.mod .ex{margin:.3rem 0 0}
+li.done::after{content:" ✓ ပြီး";color:var(--accent);font-size:.85rem;font-weight:700}
+</style>
 </head>
 <body>
 <header class="site"><div class="bar"><a class="brand" href="/">Wepro Network Solution and Training</a><nav aria-label="Site"><a href="/blog/">Blog</a><a href="/myself/">My Self</a><a href="/training/" aria-current="page">Training</a></nav></div></header>
-<nav class="crumb" aria-label="Breadcrumb"><a href="/training/">Training</a> / JNCIA Exam Preparation Course</nav>
-<main>
+<nav class="crumb wide" aria-label="Breadcrumb"><a href="/training/">Training</a> / JNCIA Exam Preparation Course</nav>
+<main class="wide">
   <h1>JNCIA Exam Preparation Course</h1>
-  <p class="lead">JNCIA-Junos exam အတွက် module အလိုက် ဆောင်းပါး၊ lab နဲ့ practice question များ</p>
-  <ol class="lessons">
-    <li>Networking Fundamentals <span class="badge">မကြာမီ</span></li>
-    <li>Junos OS Fundamentals <span class="badge">မကြာမီ</span></li>
-    <li>User Interfaces <span class="badge">မကြာမီ</span></li>
-    <li>Configuration Basics <span class="badge">မကြာမီ</span></li>
-    <li>Operational Monitoring and Maintenance <span class="badge">မကြာမီ</span></li>
-    <li>Routing Fundamentals <span class="badge">မကြာမီ</span></li>
-    <li>Routing Policy and Firewall Filters <span class="badge">မကြာမီ</span></li>
-    <!-- When a lesson is ready, turn its line into a link, e.g.
-    <li><a href="/training/JNCIA-Exam-Preparation/1.Networking-Fundamentals/">Networking Fundamentals</a></li>
-    -->
-  </ol>
-  <p>Course ရဲ့ အသေးစိတ်နဲ့ ဘယ်သူတွေအတွက်လဲ ဆိုတာကို <a href="/training/JNCIA/">Training → JNCIA-Junos</a> မှာ ကြည့်ပါ။</p>
+  <p class="lead">Junos ကို တစ်ခါမှ မကိုင်ဖူးသေးတဲ့သူကနေ JNCIA-Junos exam ဖြေနိုင်တဲ့အထိ။ Lesson တိုင်းကို တကယ့် network ပြဿနာတစ်ခုနဲ့ စပြီး ဖြေရှင်းပုံကို တစ်ဆင့်ချင်း သွားပါတယ်။</p>
+  <p class="go"><a class="btn" id="next" href="/training/JNCIA-Exam-Preparation/1.Networking-Fundamentals/">Lesson 1 ကို စမယ်</a> <a href="/training/JNCIA-Exam-Preparation/Practice-Exam/">Practice exam ဖြေမယ်</a></p>
+  <div class="prog" aria-live="polite"><div><i id="pb"></i></div><span id="pt">Lesson 10 ခုထဲက 0 ခု ပြီးပါပြီ</span></div>
+
+  <h2>Exam အကြောင်း</h2>
+  <ul class="facts">
+    <li><b>Exam code</b>JN0-106</li>
+    <li><b>မေးခွန်း</b>Multiple-choice ၆၅ ခု</li>
+    <li><b>အချိန်</b>၉၀ မိနစ်</li>
+    <li><b>ဘာသာစကား</b>English</li>
+    <li><b>ကြိုလိုအပ်တဲ့ certification</b>မလိုပါ</li>
+    <li><b>သက်တမ်း</b>၃ နှစ်</li>
+  </ul>
+  <p>အချက်အလက်တွေကို 2027 ခုနှစ် ဇန်နဝါရီလမှာ Juniper ရဲ့ exam page တွေကနေ စစ်ထားပါတယ်။ Exam မမှာခင် <a href="https://learningportal.juniper.net/juniper/user_activity_info.aspx?id=14354">Juniper ရဲ့ JNCIA-Junos page</a> မှာ ပြန်စစ်ပါ။</p>
+
+  <h2>Course modules</h2>
+  <p>Module ၇ ခုကို Juniper ရဲ့ exam objective အုပ်စု ၇ ခုအတိုင်း စီထားပါတယ်။</p>
+  <div class="mods">
+    <section class="mod"><h3>Module 1 — Networking Fundamentals</h3><p>Collision / broadcast domain၊ Ethernet၊ ARP၊ subnetting၊ IPv6၊ longest match၊ CoS၊ TCP / UDP</p><ol class="lessons" start="1"><li data-n="1"><a href="/training/JNCIA-Exam-Preparation/1.Networking-Fundamentals/">Networking Fundamentals</a></li></ol></section>
+    <section class="mod"><h3>Module 2 — Junos OS Fundamentals</h3><p>RE နဲ့ PFE၊ control / forwarding plane၊ transit နဲ့ exception traffic</p><ol class="lessons" start="2"><li data-n="2"><a href="/training/JNCIA-Exam-Preparation/2.Junos-OS-Fundamentals/">Junos OS Fundamentals</a></li></ol></section>
+    <section class="mod"><h3>Module 3 — User Interfaces</h3><p>CLI mode၊ help၊ pipe၊ candidate config၊ commit၊ rollback၊ J-Web</p><ol class="lessons" start="3"><li data-n="3"><a href="/training/JNCIA-Exam-Preparation/3.User-Interfaces/">User Interfaces</a></li></ol></section>
+    <section class="mod"><h3>Module 4 — Configuration Basics</h3><p>Initial config၊ user နဲ့ class၊ interface၊ NTP၊ SNMP၊ syslog၊ rescue၊ archival</p><ol class="lessons" start="4"><li data-n="4"><a href="/training/JNCIA-Exam-Preparation/4.Configuration-Basics/">Configuration Basics</a></li></ol></section>
+    <section class="mod"><h3>Module 5 — Operational Monitoring and Maintenance</h3><p>show / monitor command၊ ping / traceroute၊ upgrade၊ password recovery</p><ol class="lessons" start="5"><li data-n="5"><a href="/training/JNCIA-Exam-Preparation/5.Operational-Monitoring-and-Maintenance/">Operational Monitoring and Maintenance</a></li></ol></section>
+    <section class="mod"><h3>Module 6 — Routing Fundamentals</h3><p>Routing / forwarding table၊ preference၊ static၊ OSPF၊ routing instance</p><ol class="lessons" start="6"><li data-n="6"><a href="/training/JNCIA-Exam-Preparation/6.Routing-Fundamentals/">Routing Fundamentals</a></li></ol></section>
+    <section class="mod"><h3>Module 7 — Routing Policy and Firewall Filters</h3><p>Policy structure၊ import / export၊ default policy၊ firewall filter၊ policer၊ unicast RPF</p><ol class="lessons" start="7"><li data-n="7"><a href="/training/JNCIA-Exam-Preparation/7.Routing-Policy/">Routing Policy</a></li><li data-n="8"><a href="/training/JNCIA-Exam-Preparation/8.Troubleshooting-Routing-Policy/">Troubleshooting Routing Policy</a></li><li data-n="9"><a href="/training/JNCIA-Exam-Preparation/9.Firewall-Filters-and-uRPF/">Firewall Filters, Policers and uRPF</a></li></ol></section>
+    <section class="mod"><h3>လက်တွေ့နဲ့ စစ်ဆေးခြင်း</h3><p>Lesson တွေထဲက config ကို ကိုယ်တိုင် ရိုက်ကြည့်ပြီး exam ပုံစံနဲ့ စစ်ပါ။</p><ol class="lessons" start="10"><li data-n="10"><a href="/training/JNCIA-Exam-Preparation/10.Virtual-Lab/">Virtual Lab</a></li></ol><p class="ex"><a href="/training/JNCIA-Exam-Preparation/Practice-Exam/">Practice Exam — မေးခွန်း ၆၅ ခု</a></p></section>
+  </div>
+
+  <h2>၄ ပတ် လေ့လာရေး အစီအစဉ်</h2>
+  <p>တစ်နေ့ တစ်နာရီလောက် ပေးနိုင်သူအတွက် အကြံပြုချက်ပါ။ ကိုယ့်အချိန်နဲ့ ကိုက်အောင် ချိန်ပါ။</p>
+  <div class="scroll"><table><thead><tr><th>အပတ်</th><th>ဖတ်ရန်</th><th>လက်တွေ့လုပ်ရန်</th></tr></thead><tbody>
+    <tr><td>1</td><td>Lesson 1, 2, 3</td><td>Lab တည်ဆောက် (Lesson 10)၊ <code>commit confirmed</code> ကို စမ်း</td></tr>
+    <tr><td>2</td><td>Lesson 4, 5</td><td>User၊ NTP၊ syslog ထည့်၊ interface ကို ပိတ်ပြီး ပြန်ရှာ</td></tr>
+    <tr><td>3</td><td>Lesson 6, 7</td><td>Static နဲ့ OSPF၊ static ကို OSPF ထဲ export လုပ်</td></tr>
+    <tr><td>4</td><td>Lesson 8, 9</td><td>lo0 filter တပ်၊ practice exam ဖြေပြီး အမှတ်နည်းတဲ့ module ကို ပြန်ဖတ်</td></tr>
+  </tbody></table></div>
+
+  <p>IP နဲ့ subnetting အခြေခံ အားနည်းနေသေးရင် <a href="/training/Network-101/">Network 101</a> ကို အရင် ဖတ်ပါ။</p>
 </main>
 <footer class="site">© 2027 Wepro Network Solution and Training · <a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/myself/">My Self</a> · <a href="/training/">Training</a></footer>
+<script>
+{
+let d=[];try{d=JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){}
+const ls=[...document.querySelectorAll('li[data-n]')].sort((a,b)=>a.dataset.n-b.dataset.n);
+ls.forEach(l=>l.classList.toggle('done',d.includes(+l.dataset.n)));
+const k=ls.filter(l=>l.classList.contains('done')).length,nx=ls.find(l=>!l.classList.contains('done')),b=document.getElementById('next');
+document.getElementById('pb').style.width=k/ls.length*100+'%';
+document.getElementById('pt').textContent=`Lesson 10 ခုထဲက ${k} ခု ပြီးပါပြီ`;
+if(!nx){b.textContent='Practice exam ဖြေမယ်';b.href='/training/JNCIA-Exam-Preparation/Practice-Exam/'}else if(k){b.textContent=`Lesson ${nx.dataset.n} ကို ဆက်ဖတ်မယ်`;b.href=nx.querySelector('a').href}
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 1 – Networking Fundamentals — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="Hub တစ်လုံးပေါ်က ဆူညံမှုကနေ စပြီး switch၊ router၊ IP၊ subnet၊ IPv6 နဲ့ CoS အထိ — တစ်ခုက အရင်တစ်ခုရဲ့ ပြဿနာကို ဖြေသွားပုံ။">
+<meta property="og:title" content="Lesson 1 – Networking Fundamentals">
+<meta property="og:description" content="Hub တစ်လုံးပေါ်က ဆူညံမှုကနေ စပြီး switch၊ router၊ IP၊ subnet၊ IPv6 နဲ့ CoS အထိ — တစ်ခုက အရင်တစ်ခုရဲ့ ပြဿနာကို ဖြေသွားပုံ။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 1</span>
+<h1>Networking Fundamentals</h1>
+<p class="lede">Hub တစ်လုံးပေါ်က ဆူညံမှုကနေ စပြီး switch၊ router၊ IP၊ subnet၊ IPv6 နဲ့ CoS အထိ — တစ်ခုက အရင်တစ်ခုရဲ့ ပြဿနာကို ဖြေသွားပုံ။</p><span class="mod">Exam objective — Networking Fundamentals</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — အခန်းတစ်ခန်းထဲမှာ လူ ၅၀ တစ်ပြိုင်နက် အော်နေတယ်</a></li><li><a href="#s2">Solution ၁ — Switch နဲ့ router: ဆူညံသံကို ဖြတ်တောက်ခြင်း</a></li><li><a href="#s3">Ethernet — frame တစ်ခုရဲ့ စာအိတ်</a></li><li><a href="#s4">ပြဿနာအသစ် — IP ကို သိတယ်၊ MAC ကို မသိဘူး</a></li><li><a href="#s5">Solution ၂ — IP address: မြို့နဲ့ အိမ်နံပါတ်</a><ul><li><a href="#s5-1">Binary — ကြောက်စရာ မဟုတ်ပါဘူး</a></li><li><a href="#s5-2">Subnetting — မုန့်ကို ပိုင်းခြင်း</a></li><li><a href="#s5-3">Supernetting — ပြောင်းပြန်</a></li></ul></li><li><a href="#s6">ပြဿနာအသစ် — route နှစ်ခု ကိုက်နေရင် ဘယ်ဟာကို လိုက်မလဲ</a></li><li><a href="#s7">IPv4 ကုန်သွားပြီ — IPv6</a></li><li><a href="#s8">ပျောက်သွားရင် ဘယ်သူ ပြန်ပို့မလဲ — TCP နဲ့ UDP</a></li><li><a href="#s9">ပြဿနာအသစ် — download တစ်ခုက ဖုန်းပြောနေတာကို ဖြတ်တယ်</a></li><li><a href="#s10">Recap</a></li><li><a href="#s11">Exam essentials</a></li><li><a href="#s12">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — အခန်းတစ်ခန်းထဲမှာ လူ ၅၀ တစ်ပြိုင်နက် အော်နေတယ်</h2>
+<p>အစောပိုင်း LAN တစ်ခုကို စိတ်ကူးကြည့်ပါ။ PC ၅၀ ကို hub တစ်လုံးတည်းနဲ့ ချိတ်ထားတယ်။ တစ်လုံးက စကားပြောရင် ကျန် ၄၉ လုံး ကြားရတယ်။ နှစ်လုံး တစ်ပြိုင်နက် ပြောမိရင် အသံတွေ ရောပြီး နှစ်ခုလုံး ပျက်သွားတယ်။ ပြန်ပြောရတယ်။ လူများလေ ပြန်ပြောရတာ များလေ၊ နောက်ဆုံး ဘယ်သူမှ စကားမပြီးတော့ဘူး။</p>
+<p>ဒီပြဿနာကို ဖြေရှင်းရင်း network တစ်ခုလုံးရဲ့ အခြေခံတွေ ပေါ်လာတာပါ။ Switch၊ VLAN၊ router၊ IP address၊ subnet၊ CoS။ တစ်ခုက အရင်တစ်ခုရဲ့ ပြဿနာကို ဖြေပြီး အသစ်တစ်ခု ချန်ခဲ့ပါတယ်။ ဒီ lesson က အဲဒီ ဇာတ်လမ်းအတိုင်း သွားပါမယ်။</p>
+<h2 id="s2"><span class="num">02</span>Solution ၁ — Switch နဲ့ router: ဆူညံသံကို ဖြတ်တောက်ခြင်း</h2>
+<p>နာမည်နှစ်ခုကို အရင်ခွဲပါ။</p>
+<ul>
+<li><strong>Collision domain</strong> — တစ်ပြိုင်နက် ပို့ရင် တိုက်မိနိုင်တဲ့ နယ်မြေ။</li>
+<li><strong>Broadcast domain</strong> — "အားလုံး နားထောင်ပါ" လို့ အော်ရင် ကြားရတဲ့ နယ်မြေ။</li>
+</ul>
+<figure><img src="images/fig-1-1.png" width="1800" height="750" alt="Who splits which domain?" loading="lazy"><figcaption>Who splits which domain?</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Device</th>
+<th>Layer</th>
+<th>Collision domain</th>
+<th>Broadcast domain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hub</td>
+<td>1</td>
+<td>မခွဲ (port အားလုံး တစ်ခုတည်း)</td>
+<td>မခွဲ</td>
+</tr>
+<tr class="even">
+<td>Switch</td>
+<td>2</td>
+<td><strong>Port တစ်ခု တစ်ခုစီ</strong></td>
+<td>မခွဲ (VLAN တစ်ခု တစ်ခု)</td>
+</tr>
+<tr class="odd">
+<td>Router</td>
+<td>3</td>
+<td>Interface တစ်ခု တစ်ခုစီ</td>
+<td><strong>Interface တစ်ခု တစ်ခုစီ</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Switch က collision ပြဿနာကို ဖြေပေးပါတယ်။ Full-duplex link မှာ ပို့တဲ့လမ်းနဲ့ လက်ခံတဲ့လမ်း သီးခြားမို့ collision လုံးဝ မဖြစ်တော့ပါဘူး။ ဒါပေမဲ့ broadcast ကိုတော့ port တိုင်းဆီ ဆက်ပို့ပေးနေတုန်းပါပဲ။ PC ၅၀၀၀ ရှိရင် broadcast က တစ်ခုလုံးကို နှေးစေပါတယ်။ <strong>Router က broadcast ကို မဖြတ်ခိုင်းပါဘူး။</strong> ဒါကြောင့် network ကြီးကို router (ဒါမှမဟုတ် VLAN) နဲ့ ပိုင်းရပါတယ်။</p>
+<p>အလုပ်ခွဲပုံက ရိုးရှင်းပါတယ်။</p>
+<ul>
+<li><strong>Switch</strong> က frame ရဲ့ <strong>MAC address</strong> ကို ကြည့်ပြီး network တစ်ခုတည်းအတွင်း ပို့ပါတယ်။</li>
+<li><strong>Router</strong> က packet ရဲ့ <strong>IP address</strong> ကို ကြည့်ပြီး network တွေကြား ပို့ပါတယ်။</li>
+</ul>
+<h2 id="s3"><span class="num">03</span>Ethernet — frame တစ်ခုရဲ့ စာအိတ်</h2>
+<p>Ethernet frame မှာ destination MAC၊ source MAC၊ EtherType၊ data၊ FCS ပါပါတယ်။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>အပိုင်း</th>
+<th>အရွယ်</th>
+<th>ဘာအတွက်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Destination MAC</td>
+<td>6 bytes</td>
+<td>ဘယ် NIC ဆီလဲ</td>
+</tr>
+<tr class="even">
+<td>Source MAC</td>
+<td>6 bytes</td>
+<td>ဘယ်သူကလဲ</td>
+</tr>
+<tr class="odd">
+<td>EtherType</td>
+<td>2 bytes</td>
+<td>အထဲမှာ ဘာလဲ — IPv4 <code>0x0800</code>၊ ARP <code>0x0806</code>၊ IPv6 <code>0x86DD</code></td>
+</tr>
+<tr class="even">
+<td>Payload</td>
+<td>46–1500 bytes</td>
+<td>IP packet</td>
+</tr>
+<tr class="odd">
+<td>FCS</td>
+<td>4 bytes</td>
+<td>လမ်းမှာ ပျက်မပျက် စစ်</td>
+</tr>
+</tbody>
+</table></div>
+<p>MAC address က 48 bit ပါ။ <code>00:05:85:12:34:56</code> လို ရေးပါတယ်။ ရှေ့ 24 bit (OUI) က ထုတ်လုပ်သူကို ပြောပြီး နောက် 24 bit က စက်တစ်လုံးချင်းရဲ့ နံပါတ်ပါ။ <code>FF:FF:FF:FF:FF:FF</code> က broadcast ပါ။</p>
+<p>Switch က ဘယ် MAC က ဘယ် port မှာလဲ ဘယ်လိုသိလဲ။ <strong>Source MAC ကို ကြည့်ပြီး မှတ်ပါတယ်။</strong> Destination ကို မသိသေးရင် လာတဲ့ port ကလွဲပြီး ကျန် port အားလုံးဆီ ပို့ပါတယ် (flooding)။</p>
+<p>FCS မကိုက်ရင် frame ကို တိတ်တဆိတ် ပစ်ပါတယ်။ Ethernet က ပြန်မတောင်းပါဘူး။ ပြန်ပို့ခိုင်းတာက TCP ရဲ့ အလုပ်ပါ။</p>
+<h2 id="s4"><span class="num">04</span>ပြဿနာအသစ် — IP ကို သိတယ်၊ MAC ကို မသိဘူး</h2>
+<p>PC က <code>192.168.1.20</code> ဆီ ပို့ချင်တယ်။ ဒါပေမဲ့ Ethernet က MAC မသိရင် မပို့နိုင်ပါဘူး။ <strong>ARP</strong> က ဒါကို ဖြေပါတယ်။</p>
+<ol type="1">
+<li>PC1 က broadcast နဲ့ အော်တယ် — "192.168.1.20 ဘယ်သူလဲ၊ MAC ပေးပါ။"</li>
+<li>192.168.1.20 က unicast နဲ့ ပြန်ဖြေတယ် — "ငါပါ၊ ငါ့ MAC က ဒါပါ။"</li>
+<li>PC1 က ARP cache ထဲ မှတ်ထားလိုက်တယ်။</li>
+</ol>
+<figure><img src="images/fig-1-2.png" width="1800" height="645" alt="Through a router: IP stays, MAC changes at every hop" loading="lazy"><figcaption>Through a router: IP stays, MAC changes at every hop</figcaption></figure>
+<p>တခြား network ကို ပို့ရင် PC က server ရဲ့ MAC ကို မမေးပါဘူး။ <strong>Default gateway ရဲ့ MAC</strong> ကို မေးပါတယ်။ Router ကို ဖြတ်တိုင်း MAC အဟောင်းကို ခွာပြီး အသစ် တပ်ပါတယ်။ IP ကတော့ အစအဆုံး မပြောင်းပါဘူး (NAT မရှိရင်)။ ဒီအချက်ကို သေချာ မှတ်ထားပါ။</p>
+<p>Junos မှာ ကြည့်ချင်ရင် —</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show arp no-resolve
+user@R1&gt; show ethernet-switching table</code></pre></div>
+<h2 id="s5"><span class="num">05</span>Solution ၂ — IP address: မြို့နဲ့ အိမ်နံပါတ်</h2>
+<p>MAC က လူတစ်ယောက်ရဲ့ မှတ်ပုံတင်နံပါတ်လိုပါ။ လူကို ခွဲလို့ရပေမဲ့ ဘယ်မြို့မှာ နေလဲ မပြောနိုင်ပါဘူး။ Internet တစ်ခုလုံးကို မှတ်ပုံတင်နံပါတ်နဲ့ ရှာရင် router တိုင်းမှာ စက်သန်းပေါင်းများစွာကို မှတ်ထားရပါမယ်။</p>
+<p>IP address က အပိုင်းနှစ်ပိုင်း ပါပါတယ်။ <strong>Network</strong> (မြို့) နဲ့ <strong>host</strong> (အိမ်နံပါတ်)။ Router က မြို့ကိုပဲ မှတ်ရပါတယ်။ ဘယ်အထိ network လဲ ဆိုတာကို <strong>subnet mask</strong> က ပြောပါတယ်။</p>
+<h3 id="s5-1">Binary — ကြောက်စရာ မဟုတ်ပါဘူး</h3>
+<p>IPv4 က 32 bit ကို 8 bit စီ ၄ ပိုင်း ခွဲထားတာပါ။ Octet တစ်ခုမှာ bit တန်ဖိုးတွေက —</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>128 + 64 = <strong>192</strong> ပါ။ ပြောင်းပြန် လုပ်ချင်ရင် အကြီးဆုံးကနေ စနုတ်ပါ။ <code>172</code> ဆိုရင် 172 − 128 = 44၊ 44 − 32 = 12၊ 12 − 8 = 4၊ 4 − 4 = 0။ ဒါကြောင့် <code>10101100</code> ပါ။</p>
+<p>Mask မှာ network ဘက်က 1၊ host ဘက်က 0 ပါ။ <code>/26</code> ဆိုတာ 1 က ၂၆ လုံး။ နောက်ဆုံး octet က <code>11000000</code> = 192။ ဒါကြောင့် <code>255.255.255.192</code> ပါ။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Prefix</th>
+<th>Mask</th>
+<th>Address အရေအတွက်</th>
+<th>Host သုံးလို့ရ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/24</td>
+<td>255.255.255.0</td>
+<td>256</td>
+<td>254</td>
+</tr>
+<tr class="even">
+<td>/25</td>
+<td>255.255.255.128</td>
+<td>128</td>
+<td>126</td>
+</tr>
+<tr class="odd">
+<td>/26</td>
+<td>255.255.255.192</td>
+<td>64</td>
+<td>62</td>
+</tr>
+<tr class="even">
+<td>/27</td>
+<td>255.255.255.224</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>/28</td>
+<td>255.255.255.240</td>
+<td>16</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>/29</td>
+<td>255.255.255.248</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>/30</td>
+<td>255.255.255.252</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>/31</td>
+<td>255.255.255.254</td>
+<td>2</td>
+<td>2 (point-to-point link သီးသန့်)</td>
+</tr>
+<tr class="odd">
+<td>/32</td>
+<td>255.255.255.255</td>
+<td>1</td>
+<td>Loopback / host တစ်ခု</td>
+</tr>
+</tbody>
+</table></div>
+<p>Private address ၃ မျိုးကိုလည်း မှတ်ပါ — <code>10.0.0.0/8</code>၊ <code>172.16.0.0/12</code>၊ <code>192.168.0.0/16</code>။</p>
+<h3 id="s5-2">Subnetting — မုန့်ကို ပိုင်းခြင်း</h3>
+<p>Customer တစ်ယောက်ကို <code>/24</code> တစ်ခု ပေးထားတယ်။ ဌာန ၄ ခု ခွဲချင်တယ်။ Host ဘက်က 2 bit ချေးလိုက်ရင် 2² = 4 ပိုင်း ရပါတယ်။</p>
+<figure><img src="images/fig-1-3.png" width="1800" height="600" alt="One /24 cut into four /26 blocks" loading="lazy"><figcaption>One /24 cut into four /26 blocks</figcaption></figure>
+<p><strong>Block size နည်း</strong> က exam မှာ အမြန်ဆုံးပါ။ 256 ထဲက mask ရဲ့ နောက်ဆုံးတန်ဖိုးကို နုတ်ပါ။</p>
+<p><code>192.168.1.77/26</code> က ဘယ် subnet ထဲမှာလဲ။</p>
+<ol type="1">
+<li>Block size = 256 − 192 = <strong>64</strong>။</li>
+<li>64 ရဲ့ ဆတိုးတွေ — 0၊ 64၊ 128၊ 192။ 77 က 64 နဲ့ 128 ကြားမှာ။</li>
+<li>Network = <code>192.168.1.64</code>၊ broadcast = <code>192.168.1.127</code>၊ host = <code>.65</code> ကနေ <code>.126</code>။</li>
+</ol>
+<h3 id="s5-3">Supernetting — ပြောင်းပြန်</h3>
+<p>Subnetting က ပိုင်းတာ၊ <strong>supernetting</strong> (summarization) က ပေါင်းတာပါ။ Customer ၄ ယောက်ရဲ့ route ၄ ကြောင်းကို internet ကို တစ်ကြောင်းတည်း ကြော်ငြာချင်တယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>10.1.0.0/24
+10.1.1.0/24      →   10.1.0.0/22
+10.1.2.0/24
+10.1.3.0/24</code></pre></div>
+<p>တတိယ octet က 0၊ 1၊ 2၊ 3 ဆိုတော့ binary မှာ <code>000000</code>အထိ တူပြီး နောက် 2 bit ပဲ ကွဲပါတယ်။ 24 − 2 = 22 ပါ။ သတိထားရမှာက <strong>အစမှတ် မှန်ရပါမယ်</strong>။ <code>10.1.1.0</code> ကနေ <code>10.1.4.0</code> အထိ ၄ ခုကို /22 တစ်ခုတည်းနဲ့ မပေါင်းနိုင်ပါဘူး။ /22 က 4 ရဲ့ ဆတိုးမှာပဲ စလို့ရပါတယ်။</p>
+<h2 id="s6"><span class="num">06</span>ပြဿနာအသစ် — route နှစ်ခု ကိုက်နေရင် ဘယ်ဟာကို လိုက်မလဲ</h2>
+<p>Summarize လုပ်လိုက်တော့ route တွေ ထပ်လာပါတယ်။ <code>10.1.1.5</code> ဆီ သွားမယ့် packet က ဒီ ၃ ကြောင်းလုံးနဲ့ ကိုက်ပါတယ်။</p>
+<figure><img src="images/fig-1-4.png" width="1800" height="645" alt="Longest match: the most specific route wins" loading="lazy"><figcaption>Longest match: the most specific route wins</figcaption></figure>
+<p>အဖြေက <strong>longest prefix match</strong> ပါ။ အတိကျဆုံး (prefix အရှည်ဆုံး) က အမြဲ အနိုင်ရပါတယ်။ Protocol ဘာလဲ၊ metric ဘယ်လောက်လဲ ဆိုတာ မကြည့်သေးပါဘူး။ <code>0.0.0.0/0</code> (default route) က bit တစ်လုံးမှ ကိုက်စရာ မလိုလို့ အားလုံးနဲ့ ကိုက်ပြီး အမြဲ နောက်ဆုံးမှ ရွေးခံရပါတယ်။</p>
+<h2 id="s7"><span class="num">07</span>IPv4 ကုန်သွားပြီ — IPv6</h2>
+<p>IPv4 က address ၄.၃ ဘီလီယံလောက်ပဲ ရှိပါတယ်။ ဖုန်း၊ TV၊ ကား အကုန် ချိတ်တော့ မလောက်တော့ပါဘူး။ NAT က အချိန်ဆွဲပေးပေမဲ့ အဆုံးသတ်အဖြေ မဟုတ်ပါဘူး။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>အရှည်</td>
+<td>32 bit</td>
+<td><strong>128 bit</strong></td>
+</tr>
+<tr class="even">
+<td>ရေးပုံ</td>
+<td><code>192.0.2.1</code></td>
+<td><code>2001:db8::1</code></td>
+</tr>
+<tr class="odd">
+<td>MAC ရှာနည်း</td>
+<td>ARP (broadcast)</td>
+<td><strong>Neighbor Discovery</strong> (ICMPv6 multicast)</td>
+</tr>
+<tr class="even">
+<td>Broadcast</td>
+<td>ရှိ</td>
+<td><strong>မရှိ</strong></td>
+</tr>
+<tr class="odd">
+<td>Interface တိုင်းမှာ</td>
+<td>တစ်ခုထည့်မှ ရှိ</td>
+<td>Link-local <code>fe80::/10</code> အလိုအလျောက်</td>
+</tr>
+<tr class="even">
+<td>Header</td>
+<td>20 bytes နဲ့အထက်</td>
+<td>40 bytes အတိ</td>
+</tr>
+</tbody>
+</table></div>
+<p>အတိုကောက် ရေးနည်း ၂ ချက် —</p>
+<ol type="1">
+<li>အုပ်စုတစ်ခုစီရဲ့ <strong>ရှေ့က 0</strong> တွေ ဖြုတ်ပါ။ <code>0db8</code> → <code>db8</code>။</li>
+<li>ဆက်တိုက် 0 အုပ်စုတွေကို <code>::</code> နဲ့ <strong>တစ်ကြိမ်ပဲ</strong> အစားထိုးပါ။</li>
+</ol>
+<p><code>2001:0db8:0000:0000:0000:0000:0000:0001</code> → <code>2001:db8::1</code>။ <code>::</code> ကို နှစ်ခါသုံးရင် 0 ဘယ်နှစ်ခုစီလဲ မသိနိုင်တော့လို့ ခွင့်မပြုပါဘူး။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>အမျိုးအစား</th>
+<th>Prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Global unicast</td>
+<td><code>2000::/3</code></td>
+</tr>
+<tr class="even">
+<td>Unique local</td>
+<td><code>fc00::/7</code></td>
+</tr>
+<tr class="odd">
+<td>Link-local</td>
+<td><code>fe80::/10</code></td>
+</tr>
+<tr class="even">
+<td>Multicast</td>
+<td><code>ff00::/8</code></td>
+</tr>
+<tr class="odd">
+<td>Loopback</td>
+<td><code>::1/128</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Junos မှာ IPv6 ကို IPv4 နဲ့ interface တစ်ခုတည်းပေါ်မှာ တွဲထားလို့ရပါတယ် (dual stack)။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set interfaces ge-0/0/0 unit 0 family inet address 192.0.2.1/30
+set interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:0:1::1/64</code></pre></div>
+<h2 id="s8"><span class="num">08</span>ပျောက်သွားရင် ဘယ်သူ ပြန်ပို့မလဲ — TCP နဲ့ UDP</h2>
+<p>IP က စာတိုက်သမားလိုပါ။ ပို့တော့ ပို့တယ်၊ ရောက်မရောက် အာမမခံဘူး။ IP၊ Ethernet၊ UDP က <strong>connectionless</strong> ပါ။ ကြိုမဆက်သွယ်ဘဲ ပို့ပါတယ်။ ဘဏ်စာရင်းတစ်ခု ဒေါင်းလုဒ်လုပ်ရင်း data ပျောက်သွားလို့ မဖြစ်ပါဘူး။ ဒါကြောင့် <strong>connection-oriented</strong> ဖြစ်တဲ့ TCP လိုပါတယ်။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>စတင်ပုံ</td>
+<td>3-way handshake (SYN → SYN/ACK → ACK)</td>
+<td>တန်းပို့</td>
+</tr>
+<tr class="even">
+<td>ပျောက်ရင်</td>
+<td>ပြန်ပို့</td>
+<td>မသိ၊ မပို့</td>
+</tr>
+<tr class="odd">
+<td>အစီအစဉ်</td>
+<td>Sequence number နဲ့ ပြန်စီ</td>
+<td>မစီ</td>
+</tr>
+<tr class="even">
+<td>အမြန်နှုန်းထိန်း</td>
+<td>Window နဲ့ ထိန်း</td>
+<td>မထိန်း</td>
+</tr>
+<tr class="odd">
+<td>သုံးတဲ့နေရာ</td>
+<td>SSH 22၊ BGP 179၊ HTTPS 443</td>
+<td>DNS 53၊ NTP 123၊ SNMP 161၊ syslog 514၊ voice</td>
+</tr>
+</tbody>
+</table></div>
+<p>Voice မှာ UDP သုံးတာ ဘာကြောင့်လဲ။ စကားလုံးတစ်လုံး ပျောက်ရင် တစ်စက္ကန့်နောက်မှ ပြန်ရလည်း အသုံးမဝင်တော့လို့ပါ။</p>
+<h2 id="s9"><span class="num">09</span>ပြဿနာအသစ် — download တစ်ခုက ဖုန်းပြောနေတာကို ဖြတ်တယ်</h2>
+<p>Link တစ်ခု ပြည့်သွားရင် packet တွေ တန်းစီရပါတယ်။ တန်းစီတစ်ခုတည်းဆိုရင် voice packet လေးက download packet ၁၀၀၀ နောက်မှာ စောင့်နေရပါမယ်။ Email က တစ်စက္ကန့် နောက်ကျလည်း ဘယ်သူမှ မသိပါဘူး။ Voice က 150 ms ကျော်ရင် လူက သတိထားမိပါတယ်။</p>
+<p><strong>Class of Service (CoS)</strong> က ဆေးရုံရဲ့ အရေးပေါ်ခန်းလိုပါ။ အရင်ရောက်တဲ့သူကို အရင်မကြည့်ဘဲ အရေးကြီးတဲ့သူကို အရင်ကြည့်ပါတယ်။</p>
+<ol type="1">
+<li><strong>Classify</strong> — ဘာ traffic လဲ ခွဲ (DSCP တန်ဖိုး၊ port၊ address)။</li>
+<li><strong>Queue</strong> — အမျိုးအစားအလိုက် တန်းစီ သီးသန့် ထား။</li>
+<li><strong>Schedule</strong> — ဘယ်တန်းကို အရင်ဖွင့်မလဲ၊ bandwidth ဘယ်လောက်ပေးမလဲ။</li>
+<li><strong>Rewrite</strong> — နောက် router သိအောင် အမှတ်အသား ပြန်ရေးပေး။</li>
+</ol>
+<p>Junos မှာ default <strong>forwarding class</strong> ၄ ခု ရှိပါတယ် — best-effort၊ expedited-forwarding (voice)၊ assured-forwarding၊ network-control (OSPF၊ BGP စတာတွေ)။</p>
+<p>သတိထားပါ။ <strong>CoS က bandwidth အသစ် မဖန်တီးပေးပါဘူး။</strong> ရှိတာကို ဘယ်သူ အရင်ရမလဲ ဆုံးဖြတ်ပေးတာပါ။ Link က အမြဲ ပြည့်နေရင် ချဲ့ဖို့ လိုပါတယ်။ ပြီးတော့ လမ်းတစ်လျှောက် router တိုင်းမှာ ကိုက်ညီအောင် ထားမှ အလုပ်လုပ်ပါတယ်။</p>
+<h2 id="s10"><span class="num">10</span>Recap</h2>
+<p>Hub ခေတ်က ဆူညံမှုကို switch က collision domain ခွဲပြီး ဖြေတယ်။ Broadcast ကို router နဲ့ VLAN က ဖြတ်တယ်။ Network တွေကြား သွားဖို့ IP လာပြီး MAC နဲ့ ချိတ်ဖို့ ARP လာတယ်။ Address ကို subnet နဲ့ ပိုင်းပြီး supernet နဲ့ ပေါင်းတယ်။ ထပ်နေတဲ့ route တွေကြားမှာ longest match က ဆုံးဖြတ်တယ်။ TCP က ပျောက်တာကို ပြန်ပို့ပြီး CoS က ကျပ်တဲ့အချိန်မှာ အရေးကြီးတာကို အရင်သွားခိုင်းတယ်။</p>
+<p>ပိုအသေးစိတ် ဖတ်ချင်ရင် Network 101 ထဲက <a href="/training/Network-101/7.IP-Addressing/">IP Addressing</a>၊ <a href="/training/Network-101/8.IP-Subnetting-Troubleshooting-IP-and-NAT/">IP Subnetting</a> နဲ့ <a href="/training/Network-101/11.Switching-and-Virtual-LANs/">Switching and VLANs</a> ကို ကြည့်ပါ။</p>
+<h2 id="s11"><span class="num">11</span>Exam essentials</h2>
+<ul>
+<li>Switch = collision domain ခွဲ၊ router = broadcast domain ခွဲ။</li>
+<li>Switch က <strong>source</strong> MAC နဲ့ သင်ယူ၊ <strong>destination</strong> MAC နဲ့ ပို့။</li>
+<li>Router ကို ဖြတ်တိုင်း MAC ပြောင်း၊ IP မပြောင်း။</li>
+<li>ARP request = broadcast၊ reply = unicast။ IPv6 မှာ ARP အစား Neighbor Discovery။</li>
+<li>Block size = 256 − mask octet။ Host = 2ⁿ − 2။</li>
+<li>Longest prefix match က အမြဲ အရင်။</li>
+<li>IPv6 = 128 bit၊ <code>::</code> တစ်ကြိမ်ပဲ၊ broadcast မရှိ။</li>
+<li>TCP = connection-oriented၊ UDP နဲ့ IP = connectionless။</li>
+<li>CoS က bandwidth မတိုး၊ ဦးစားပေးပဲ လုပ်။</li>
+</ul>
+<h2 id="s12"><span class="num">12</span>Self-check</h2>
+<ol class="quiz">
+<li><p>24-port switch မှာ VLAN တစ်ခုတည်းဆိုရင် collision domain နဲ့ broadcast domain ဘယ်နှစ်ခုစီလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Collision domain ၂၄ ခု၊ broadcast domain ၁ ခု။</p></details></li>
+<li><p>Switch က destination MAC ကို table ထဲ မတွေ့ရင် ဘာလုပ်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>လာတဲ့ port ကလွဲပြီး ကျန် port အားလုံးဆီ flood လုပ်တယ်။</p></details></li>
+<li><p>PC1 (192.168.1.10/24) က 8.8.8.8 ဆီ ပို့ရင် ARP နဲ့ ဘယ်သူ့ MAC ကို မေးလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Default gateway ရဲ့ MAC။</p></details></li>
+<li><p>172.16.5.130/25 ရဲ့ network address က ဘာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>172.16.5.128။</p></details></li>
+<li><p>Host ၅၀ လိုတဲ့ subnet အတွက် အသေးဆုံး prefix က ဘာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>/26 (host ၆၂ ခု)။ /27 က ၃၀ ပဲ ရ။</p></details></li>
+<li><p>255.255.255.240 ကို prefix နဲ့ ရေးပါ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>/28။</p></details></li>
+<li><p>192.168.4.0/24 ကနေ 192.168.7.0/24 အထိကို တစ်ကြောင်းတည်း ပေါင်းရင် ဘာရလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>192.168.4.0/22။</p></details></li>
+<li><p>10.0.0.0/8၊ 10.1.0.0/16၊ 0.0.0.0/0 ရှိရင် 10.1.9.9 က ဘယ်ဟာကို သုံးလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>10.1.0.0/16။ အရှည်ဆုံး ကိုက်လို့။</p></details></li>
+<li><p><code>2001:0db8:0000:00a1:0000:0000:0000:0010</code> ကို အတိုဆုံး ရေးပါ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>2001:db8:0:a1::10</code>။</p></details></li>
+<li><p>11001010 က decimal မှာ ဘယ်လောက်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>128 + 64 + 8 + 2 = 202။</p></details></li>
+<li><p>BGP က TCP ကို သုံးတာ ဘာအကျိုးရှိလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Update တွေ မပျောက်အောင်၊ အစီအစဉ်တကျ ရောက်အောင် TCP က တာဝန်ယူပေးတယ်။</p></details></li>
+<li><p>CoS ဖွင့်လိုက်ရင် 100 Mbps link က ပိုမြန်သွားမလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မမြန်ပါ။ ဘယ်သူ အရင်သွားမလဲ ဆိုတာပဲ ပြောင်းတယ်။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+
+<nav class="pn"><span></span><a class="next" href="/training/JNCIA-Exam-Preparation/2.Junos-OS-Fundamentals/"><span>Lesson 2 →</span>Junos OS Fundamentals</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 1 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(1);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(1)?d.filter(n=>n!==1):[...d,1];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

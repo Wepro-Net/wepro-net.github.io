@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 2 – Junos OS Fundamentals — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="CPU 100% ဖြစ်နေတဲ့ router က customer ရဲ့ ဖုန်းကို ဘာကြောင့် မဖြတ်တော့တာလဲ — စဉ်းစားတဲ့သူနဲ့ သယ်တဲ့သူကို ခွဲထားတဲ့ ဇာတ်လမ်း။">
+<meta property="og:title" content="Lesson 2 – Junos OS Fundamentals">
+<meta property="og:description" content="CPU 100% ဖြစ်နေတဲ့ router က customer ရဲ့ ဖုန်းကို ဘာကြောင့် မဖြတ်တော့တာလဲ — စဉ်းစားတဲ့သူနဲ့ သယ်တဲ့သူကို ခွဲထားတဲ့ ဇာတ်လမ်း။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 2</span>
+<h1>Junos OS Fundamentals</h1>
+<p class="lede">CPU 100% ဖြစ်နေတဲ့ router က customer ရဲ့ ဖုန်းကို ဘာကြောင့် မဖြတ်တော့တာလဲ — စဉ်းစားတဲ့သူနဲ့ သယ်တဲ့သူကို ခွဲထားတဲ့ ဇာတ်လမ်း။</p><span class="mod">Exam objective — Junos OS Fundamentals</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — အလုပ်များနေတဲ့ router တစ်လုံးက ဘာကြောင့် အသံဖုန်းကိုပါ ဖြတ်ပစ်တာလဲ</a></li><li><a href="#s2">Solution ၁ — နေရာတိုင်းအတွက် box မတူပေမဲ့ Junos ကတော့ တစ်ခုတည်း</a><ul><li><a href="#s2-1">Campus ကို ဘာလို့ အလွှာသုံးလွှာ ခွဲလဲ</a></li><li><a href="#s2-2">Stateless နဲ့ stateful — SRX က ဘာကြောင့် လိုလာတာလဲ</a></li><li><a href="#s2-3">One Junos ရဲ့ တကယ့်တန်ဖိုး</a></li></ul></li><li><a href="#s3">Solution ၂ — စဉ်းစားတဲ့သူနဲ့ သယ်တဲ့သူကို ခွဲထားခြင်း</a><ul><li><a href="#s3-1">Plane သုံးခု</a></li><li><a href="#s3-2">RE က PFE ကို ဘယ်လို ညွှန်ကြားလဲ</a></li></ul></li><li><a href="#s4">Transit traffic နဲ့ exception traffic — ဘယ် packet က RE ဆီ တက်ရလဲ</a></li><li><a href="#s5">Junos ရဲ့ အထဲ — daemon တစ်ခု သေလည်း box မသေဘူး</a></li><li><a href="#s6">ပြဿနာအသစ်တွေ ပေါ်လာပြန်တယ်</a><ul><li><a href="#s6-1">RE နဲ့ PFE ကြားက လမ်းကို တိုက်ခိုက်ရင်ရော</a></li><li><a href="#s6-2">RE တစ်ခုတည်း ပျက်သွားရင်ရော</a></li></ul></li><li><a href="#s7">Recap</a></li><li><a href="#s8">Exam essentials</a></li><li><a href="#s9">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — အလုပ်များနေတဲ့ router တစ်လုံးက ဘာကြောင့် အသံဖုန်းကိုပါ ဖြတ်ပစ်တာလဲ</h2>
+<p>ည ၈ နာရီ၊ traffic အများဆုံးအချိန်။ Upstream က BGP update အကြီးကြီး ပို့လိုက်တယ်။ Router ရဲ့ CPU က 100% ရောက်သွားပြီး customer တွေရဲ့ VoIP ခေါ်ဆိုမှုတွေ ထစ်ကုန်တယ်။ သင်က SSH နဲ့ ဝင်စစ်ချင်ပေမဲ့ login prompt တောင် မပေါ်တော့ပါဘူး။</p>
+<p>ဒီနေရာမှာ ပြဿနာ နှစ်ခု ထပ်နေပါတယ်။</p>
+<ul>
+<li><strong>CPU တစ်လုံးတည်းက အလုပ်သုံးမျိုး လုပ်နေရတယ်။</strong> Packet ပို့တာ၊ လမ်းကြောင်းတွက်တာ၊ admin ကို လက်ခံတာ အကုန် တစ်နေရာတည်းမှာပါ။ တစ်ခုပိရင် ကျန်တာတွေပါ ရပ်သွားပါတယ်။</li>
+<li><strong>Box အမျိုးအစား ပြောင်းတိုင်း CLI ပြောင်းသွားတယ်။</strong> Switch အတွက် command တစ်မျိုး၊ firewall အတွက် တစ်မျိုး ဆိုရင် ညသန်းခေါင် outage မှာ မှားဖို့ များပါတယ်။</li>
+</ul>
+<p>Juniper က 1996 ခုနှစ်မှာ စတည်ထောင်ကတည်းက ဒီပြဿနာ နှစ်ခုကို ဖြေရှင်းဖို့ ကြိုးစားခဲ့တာပါ။ ရလာတဲ့ အဖြေနှစ်ခုက <strong>အလုပ်ခွဲထားတဲ့ hardware</strong> နဲ့ <strong>One Junos</strong> ဖြစ်ပါတယ်။</p>
+<h2 id="s2"><span class="num">02</span>Solution ၁ — နေရာတိုင်းအတွက် box မတူပေမဲ့ Junos ကတော့ တစ်ခုတည်း</h2>
+<p>ရုံးခန်း switch နဲ့ ISP core router က လိုအပ်ချက် လုံးဝမတူပါဘူး။ ဒါကြောင့် Juniper က hardware ကို family ခွဲထုတ်ပြီး အပေါ်မှာ Junos တစ်မျိုးတည်းကို တင်ပါတယ်။ Model နာမည်ရဲ့ ရှေ့ဆုံး အက္ခရာတွေက family ကို ပြောပြီး နောက်က ဂဏန်း ကြီးလေ ပုံမှန်အားဖြင့် စွမ်းအား ကြီးလေပါပဲ။</p>
+<figure><img src="images/fig-2-1.png" width="1800" height="705" alt="Which Juniper family sits where" loading="lazy"><figcaption>Which Juniper family sits where</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>ဘယ်ပြဿနာအတွက်လဲ</th>
+<th>ဘယ်မှာ တွေ့ရလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>EX</strong></td>
+<td>ရုံး၊ campus LAN ထဲက user တွေကို ချိတ်ဖို့</td>
+<td>Access / aggregation / core</td>
+</tr>
+<tr class="even">
+<td><strong>QFX</strong></td>
+<td>Server တွေကြား latency နည်းနည်းနဲ့ မြန်မြန်ပို့ဖို့</td>
+<td>Data center ရဲ့ leaf နဲ့ spine</td>
+</tr>
+<tr class="odd">
+<td><strong>MX</strong></td>
+<td>Route အများကြီးနဲ့ service အမျိုးမျိုးကို ကိုင်ဖို့</td>
+<td>ISP edge (PE)၊ enterprise WAN</td>
+</tr>
+<tr class="even">
+<td><strong>ACX</strong></td>
+<td>တာဝါတိုင်အောက်က နေပူမိုးရွာ ဒဏ်ခံဖို့</td>
+<td>Mobile backhaul၊ metro</td>
+</tr>
+<tr class="odd">
+<td><strong>PTX</strong></td>
+<td>MPLS label ကို အမြန်ဆုံး လဲပြီး ပို့ဖို့</td>
+<td>ISP core (P router)</td>
+</tr>
+<tr class="even">
+<td><strong>SRX</strong></td>
+<td>ခွင့်မပြုတဲ့ traffic ကို တားဖို့</td>
+<td>Branch ကနေ data center အထိ</td>
+</tr>
+</tbody>
+</table></div>
+<p>CTP ဆိုတဲ့ family လည်း ရှိသေးပါတယ်။ Serial၊ T1၊ E1 လို လိုင်းဟောင်းတွေကို IP network ပေါ် တင်ပို့ပေးဖို့ပါ။</p>
+<h3 id="s2-1">Campus ကို ဘာလို့ အလွှာသုံးလွှာ ခွဲလဲ</h3>
+<p>အလုပ်ကို ခွဲဝေချင်လို့ပါ။ <strong>Access layer</strong> က user ကို ချိတ်ပြီး frame မှာ CoS marking ထည့်ပေးတယ် (voice လား၊ data လား)။ <strong>Aggregation layer</strong> က VLAN တွေကြား route လုပ်ပြီး အဲဒီ marking ကိုကြည့်ပြီး ဦးစားပေးတယ်။ <strong>Core layer</strong> ကတော့ မစဉ်းစားဘဲ အမြန်ဆုံး ပစ်ပို့ရုံပါပဲ။ စစ်ဆေးစရာ ရှိရင် အောက်အလွှာတွေမှာ ပြီးအောင် စစ်ခဲ့ရပါတယ်။</p>
+<h3 id="s2-2">Stateless နဲ့ stateful — SRX က ဘာကြောင့် လိုလာတာလဲ</h3>
+<p>အစောပိုင်း firewall တွေက packet တစ်ခုချင်းကိုပဲ ကြည့်ပါတယ်။ “LAN ကနေ အပြင်ကို ခွင့်ပြု၊ အပြင်ကနေ LAN ကို ပိတ်” လို့ ရေးလိုက်ရင် website ကို request ထွက်သွားပေမဲ့ ပြန်လာတဲ့ အဖြေက အပြင်ကလာတာမို့ ပိတ်ခံရပါတယ်။ ဒါက <strong>stateless</strong> ရဲ့ အားနည်းချက်ပါ။</p>
+<p><strong>Stateful firewall</strong> က session ကို မှတ်ထားလို့ "ဒါ အထဲက စထားတဲ့ စကားဝိုင်းရဲ့ အဖြေပဲ" ဆိုတာ သိပြီး လွှတ်ပေးပါတယ်။ SRX က stateful ဖြစ်တဲ့အပြင် VPN၊ URL filtering၊ IPS၊ anti-virus တွေပါ ပါလို့ <strong>NGFW</strong> (next-generation firewall) လို့ ခေါ်ပါတယ်။ Router နဲ့ switch ပေါ်က firewall filter တွေကတော့ stateless ပါ။ ဒါကို <a href="/training/JNCIA-Exam-Preparation/9.Firewall-Filters-and-uRPF/">Lesson 9</a> မှာ အသေးစိတ် ကြည့်ပါမယ်။</p>
+<h3 id="s2-3">One Junos ရဲ့ တကယ့်တန်ဖိုး</h3>
+<p><code>show interfaces terse</code> က EX မှာရော၊ MX မှာရော၊ SRX မှာရော အတူတူပါပဲ။ Switch တစ်လုံးနဲ့ သင်ထားတဲ့ engineer က router အသစ်ရောက်လာလည်း ချက်ချင်း ကိုင်နိုင်ပါတယ်။ ကွာတာက feature ရှိ၊ မရှိ ဆိုတာလောက်ပါပဲ။ ဥပမာ security zone က SRX မှာပဲ ရှိပြီး EX အသေးတွေမှာ MPLS မရနိုင်ပါဘူး။</p>
+<h2 id="s3"><span class="num">03</span>Solution ၂ — စဉ်းစားတဲ့သူနဲ့ သယ်တဲ့သူကို ခွဲထားခြင်း</h2>
+<p>စားသောက်ဆိုင်တစ်ဆိုင်ကို စဉ်းစားကြည့်ပါ။ မန်နေဂျာက menu စီစဉ်၊ ဖုန်းဖြေ၊ ပစ္စည်းမှာရင်း စားပွဲထိုးပါ လုပ်နေရရင် ဧည့်သည်များတာနဲ့ အကုန်ရပ်ပါမယ်။ မန်နေဂျာက ညွှန်ကြားချက် ရေးပေး၊ စားပွဲထိုးက အဲဒီအတိုင်း သယ်ပေးရင်တော့ မန်နေဂျာ ဖုန်းပြောနေလည်း ဟင်းပွဲတွေ ဆက်ထွက်နေပါတယ်။</p>
+<p>Junos box တိုင်းမှာ EX2300-C အသေးလေးကစပြီး PTX အကြီးကြီးအထိ အဲဒီလို အပိုင်းနှစ်ပိုင်း ပါပါတယ်။</p>
+<figure><img src="images/fig-2-2.png" width="1800" height="900" alt="Two machines in one chassis: RE thinks, PFE forwards" loading="lazy"><figcaption>Two machines in one chassis: RE thinks, PFE forwards</figcaption></figure>
+<ul>
+<li><strong>Routing Engine (RE)</strong> — မန်နေဂျာပါ။ Junos OS က ဒီပေါ်မှာ run ပါတယ်။ OSPF၊ BGP က ရတဲ့ အချက်အလက်ကို တွက်ပြီး routing table ဆောက်တယ်။ သင် SSH ဝင်တဲ့နေရာကလည်း RE ပါပဲ။</li>
+<li><strong>Packet Forwarding Engine (PFE)</strong> — စားပွဲထိုးပါ။ ASIC လို့ခေါ်တဲ့ packet ပို့ဖို့သီးသန့် chip ကို သုံးတယ်။ ဉာဏ်မရှိပေမဲ့ အရမ်းမြန်တယ်။ RE က ဘာမှ မပြောသေးရင် ရလာတဲ့ packet တွေကို လွှင့်ပစ်ပါလိမ့်မယ်။</li>
+</ul>
+<h3 id="s3-1">Plane သုံးခု</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Plane</th>
+<th>အလုပ်</th>
+<th>ဘယ်မှာရှိလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Control plane</strong></td>
+<td>Routing protocol တွေနဲ့ စကားပြော၊ လမ်းကြောင်းတွက်</td>
+<td>RE</td>
+</tr>
+<tr class="even">
+<td><strong>Management plane</strong></td>
+<td>SSH၊ HTTPS၊ SNMP၊ NTP နဲ့ box ကို စီမံ</td>
+<td>RE</td>
+</tr>
+<tr class="odd">
+<td><strong>Forwarding plane</strong> (data plane)</td>
+<td>ဖြတ်သွားတဲ့ packet ကို မှန်တဲ့ port ကနေ ထုတ်</td>
+<td>PFE</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3-2">RE က PFE ကို ဘယ်လို ညွှန်ကြားလဲ</h3>
+<ol type="1">
+<li>Routing protocol က route အသစ် သင်လာတယ်၊ ဒါမှမဟုတ် သင်က config ပြောင်းလိုက်တယ်။</li>
+<li>RE က တွက်ချက်ပြီး <strong>routing table</strong> ကို ပြင်တယ်။</li>
+<li>အကောင်းဆုံး route တွေကို ထွက်ရမယ့် interface နဲ့တွဲပြီး <strong>forwarding table</strong> ဆောက်တယ်။</li>
+<li>Forwarding table မိတ္တူကို PFE ဆီ ပို့တယ်။</li>
+</ol>
+<p>အဲဒီနောက်မှာ packet တွေက RE ဆီ မတက်တော့ပါဘူး။ ဒါကြောင့် BGP update ကြီးကြီး ရောက်လာလို့ RE အလုပ်ရှုပ်နေလည်း VoIP packet တွေက PFE ပေါ်မှာ ဆက်သွားနေပါတယ်။ အစက pain က ဒီနေရာမှာ ပြေသွားတာပါ။ RE ပေါ်က software ပြဿနာဖြစ်နေတုန်းမှာတောင် PFE က နောက်ဆုံးသိထားတဲ့ table နဲ့ ခဏ ဆက်ပို့နိုင်ပါတယ်။</p>
+<h2 id="s4"><span class="num">04</span>Transit traffic နဲ့ exception traffic — ဘယ် packet က RE ဆီ တက်ရလဲ</h2>
+<ul>
+<li><strong>Transit traffic</strong> — ဒီ router ကို ဖြတ်သွားရုံပဲ။ PFE တစ်ခုတည်းက ကိုင်တယ်။</li>
+<li><strong>Exception traffic</strong> — router ကိုယ်တိုင်ဆီ လာတာ၊ router က ထုတ်လိုက်တာ၊ ဒါမှမဟုတ် PFE က မကိုင်နိုင်တာ။ RE ဆီ တက်ရတယ်။</li>
+</ul>
+<figure><img src="images/fig-2-3.png" width="1800" height="495" alt="Same packet: transit on two routers, exception on the last" loading="lazy"><figcaption>Same packet: transit on two routers, exception on the last</figcaption></figure>
+<p>Packet တစ်ခုတည်းက router တစ်လုံးမှာ transit ဖြစ်ပြီး နောက်တစ်လုံးမှာ exception ဖြစ်နိုင်ပါတယ်။ Destination address က ဆုံးဖြတ်တာပါ။</p>
+<p>RE ဆီ တက်ရတဲ့ ဥပမာတွေက OSPF/BGP update၊ SSH၊ SNMP query၊ NTP၊ VRRP hello တွေပါ။ TTL ကုန်သွားတဲ့ packet၊ ဒါမှမဟုတ် လမ်းမရှိလို့ ICMP unreachable ပြန်ပို့ရမယ့်အခါမှာလည်း RE ရဲ့ အကူအညီ လိုတတ်ပါတယ်။ ဒီခွဲခြားမှုကို သေချာမှတ်ထားပါ။ <a href="/training/JNCIA-Exam-Preparation/5.Operational-Monitoring-and-Maintenance/">Lesson 5</a> က packet capture နဲ့ <a href="/training/JNCIA-Exam-Preparation/9.Firewall-Filters-and-uRPF/">Lesson 9</a> က RE ကာကွယ်ရေး filter က ဒီအချက်ပေါ်မှာပဲ တည်ဆောက်ထားပါတယ်။</p>
+<h2 id="s5"><span class="num">05</span>Junos ရဲ့ အထဲ — daemon တစ်ခု သေလည်း box မသေဘူး</h2>
+<p>Junos က FreeBSD ပေါ်မှာ (အသစ်တချို့မှာ Linux ပေါ်မှာ) run ပါတယ်။ အလုပ်တစ်ခုကို <strong>daemon</strong> တစ်ခုစီ ခွဲထားပြီး daemon တိုင်းမှာ ကိုယ်ပိုင် memory နေရာ ရှိပါတယ်။ တစ်ခု crash ဖြစ်ရင် အဲဒီတစ်ခုကိုပဲ restart လုပ်ရုံပါ။ Box တစ်ခုလုံး reboot လုပ်စရာ မလိုပါဘူး။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Daemon</th>
+<th>တာဝန်</th>
+<th><code>restart</code> မှာ သုံးရမယ့် နာမည်</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rpd</code></td>
+<td>Routing protocol အားလုံး</td>
+<td><code>routing</code></td>
+</tr>
+<tr class="even">
+<td><code>chassisd</code></td>
+<td>Hardware၊ ပန်ကာ၊ အပူချိန်</td>
+<td><code>chassis-control</code></td>
+</tr>
+<tr class="odd">
+<td><code>mgd</code></td>
+<td>CLI နဲ့ management session</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>dcd</code></td>
+<td>Interface config</td>
+<td><code>interface-control</code></td>
+</tr>
+<tr class="odd">
+<td><code>snmpd</code></td>
+<td>SNMP</td>
+<td><code>snmp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>သတိထားရမှာက <code>restart</code> မှာ daemon ရဲ့ အတိုကောက် မဟုတ်ဘဲ အဓိပ္ပာယ်နာမည်ကို သုံးရတာပါ။ မမှတ်မိရင် <code>restart ?</code> ရိုက်ကြည့်ပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show system processes summary
+user@R1&gt; show system processes extensive | match rpd
+user@R1&gt; restart routing gracefully
+user@R1&gt; show log messages | match &quot;routing.*(terminated|started)&quot;</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>ဘာလုပ်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gracefully</code> (default)</td>
+<td>ညင်ညင်သာသာ ပိတ်ပြီး ပြန်ဖွင့်</td>
+</tr>
+<tr class="even">
+<td><code>immediately</code></td>
+<td>ချက်ချင်း သတ်ပြီး ပြန်ဖွင့် (SIGKILL)</td>
+</tr>
+<tr class="odd">
+<td><code>soft</code></td>
+<td>မပိတ်ဘဲ config ကိုပဲ ပြန်ဖတ် (SIGHUP)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="try">
+<p>⚠️ Production မှာ <code>restart routing</code> က OSPF adjacency နဲ့ BGP session အားလုံးကို ဖြုတ်ပစ်နိုင်ပါတယ်။ Maintenance window မရှိဘဲ မလုပ်ပါနဲ့။</p>
+</aside>
+<h2 id="s6"><span class="num">06</span>ပြဿနာအသစ်တွေ ပေါ်လာပြန်တယ်</h2>
+<h3 id="s6-1">RE နဲ့ PFE ကြားက လမ်းကို တိုက်ခိုက်ရင်ရော</h3>
+<p>ခွဲထားလိုက်တော့ RE က လုံခြုံသွားပြီလို့ ထင်ရပါတယ်။ ဒါပေမဲ့ တိုက်ခိုက်သူက exception ဖြစ်စေမယ့် packet တွေကို (TTL ကုန်တာ၊ ထူးဆန်းတဲ့ IP options ပါတာ) အများကြီး ပို့ရင် အကုန် RE ဆီ တက်လာပါမယ်။ Junos က PFE ကနေ RE ကို တက်တဲ့လမ်းမှာ <strong>rate limit</strong> ထားပြီး ပိုတာကို ဖြုတ်ချပါတယ်။</p>
+<p>ဒါပေမဲ့ rate limit က လူကောင်း လူဆိုး မခွဲနိုင်ပါဘူး။ ဘယ်သူ့ကို RE နဲ့ စကားပြောခွင့်ပေးမလဲ ဆိုတာကို သင်ကိုယ်တိုင် ရေးရပါတယ်။ အဲဒါက <code>lo0</code> ပေါ်မှာ တပ်တဲ့ filter ဖြစ်ပြီး <a href="/training/JNCIA-Exam-Preparation/9.Firewall-Filters-and-uRPF/">Lesson 9</a> မှာ လုပ်ပါမယ်။</p>
+<h3 id="s6-2">RE တစ်ခုတည်း ပျက်သွားရင်ရော</h3>
+<p>PFE က ခဏ ဆက်ပို့နိုင်ပေမဲ့ route အသစ် မသင်နိုင်တော့ပါဘူး။ ဒါကြောင့် MX၊ PTX အကြီးတွေမှာ RE နှစ်ခု ထည့်လို့ရပြီး တစ်ခုက master၊ တစ်ခုက backup ဖြစ်ပါတယ်။ <a href="/training/JNCIA-Exam-Preparation/5.Operational-Monitoring-and-Maintenance/">Lesson 5</a> မှာ GRES နဲ့ NSR ကို တွေ့ပါမယ်။</p>
+<details class="book"><summary>Day One စာအုပ်နဲ့ တွဲဖတ်သူများအတွက် — မတူတဲ့ အချက်များ</summary>
+<ul>
+<li>စာအုပ်က exception traffic ကို interface ပေါ်က firewall filter က မထိဘူးလို့ ရေးထားပါတယ်။ တကယ်တော့ interface ရဲ့ input filter က router ဆီ လာတဲ့ packet ကိုပါ စစ်ပါတယ်။ <code>lo0</code> filter ကလည်း RE ဆီ တက်မယ့် packet ကို စစ်ပါတယ်။</li>
+<li>စာအုပ်က QFX10008 ကို 36 port switch တစ်လုံးလို ရေးထားပါတယ်။ တကယ်က line card ၈ ခု ထည့်လို့ရတဲ့ chassis ဖြစ်ပြီး 36 port ဆိုတာ card တစ်ခုရဲ့ အရေအတွက်ပါ။</li>
+<li>Model နာမည်နဲ့ throughput ဂဏန်းတွေက 2020 ခုနှစ်ကမို့ ဒီ article မှာ ချန်ထားခဲ့ပါတယ်။ ဝယ်မယ်ဆိုရင် Juniper datasheet အသစ်ကို ကြည့်ပါ။</li>
+</ul>
+</details><h2 id="s7"><span class="num">07</span>Recap</h2>
+<p>Juniper က နေရာအလိုက် hardware family ခွဲထုတ်ပြီး Junos တစ်မျိုးတည်းနဲ့ ထိန်းပါတယ်။ Box တိုင်းမှာ RE က စဉ်းစားပြီး PFE က ပို့ပေးလို့ တစ်ဖက်အလုပ်ရှုပ်နေလည်း ကျန်တစ်ဖက် မရပ်ပါဘူး။ ဖြတ်သွားတဲ့ packet က transit၊ router ကိုယ်တိုင်ဆီလာတဲ့ packet က exception ဖြစ်ပါတယ်။ Junos ရဲ့ daemon တွေက သီးခြားစီမို့ တစ်ခုပျက်ရင် တစ်ခုပဲ restart လုပ်ရပါတယ်။</p>
+<h2 id="s8"><span class="num">08</span>Exam essentials</h2>
+<ul>
+<li>EX = campus၊ QFX = data center၊ MX = edge၊ PTX = core၊ ACX = metro/backhaul၊ SRX = firewall။</li>
+<li>RE = control plane + management plane။ PFE = forwarding plane။</li>
+<li>Routing table နဲ့ forwarding table ကို RE က ဆောက်ပြီး forwarding table မိတ္တူကို PFE ဆီ ပို့တယ်။</li>
+<li>Exception traffic က PFE ကနေ RE ဆီ rate-limited link နဲ့ တက်တယ်။</li>
+<li><code>rpd</code> ကို <code>restart routing</code> နဲ့ restart လုပ်တယ်။ Default က <code>gracefully</code>။</li>
+<li>Firewall filter = stateless။ SRX security policy = stateful။</li>
+</ul>
+<h2 id="s9"><span class="num">09</span>Self-check</h2>
+<ol class="quiz">
+<li><p>RE နဲ့ PFE ခွဲထားတာက ဘယ် pain ကို ဖြေရှင်းတာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>CPU တစ်ခုတည်း ပိပြီး packet ပို့တာပါ ရပ်သွားတဲ့ ပြဿနာ။</p></details></li>
+<li><p>Management plane က RE မှာလား၊ PFE မှာလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>RE။</p></details></li>
+<li><p>Mobile tower အောက်မှာ တပ်ဖို့ ဘယ် family ကို ရွေးမလဲ။ ဘာကြောင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ACX။ အပူအအေးဒဏ်ခံပြီး အများစုက ပန်ကာမပါလို့။</p></details></li>
+<li><p>ISP core ထဲက P router အတွက် ဘယ် family က အသင့်တော်ဆုံးလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>PTX။ Label lookup နဲ့ swap ကို အမြန်ဆုံး လုပ်ဖို့ ထုတ်ထားလို့။</p></details></li>
+<li><p>Customer က YouTube ကြည့်နေတဲ့ packet က သင့် PE router မှာ transit လား၊ exception လား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Transit။</p></details></li>
+<li><p>အဲဒီ PE router ဆီ လာတဲ့ BGP update ကရော။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Exception။</p></details></li>
+<li><p>PFE ပေါ်မှာ ဘယ် table ရှိလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Forwarding table ရဲ့ မိတ္တူ။</p></details></li>
+<li><p>RE crash ဖြစ်သွားရင် ဖြတ်သွားတဲ့ traffic က ချက်ချင်း ရပ်သွားလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မရပ်ပါ။ PFE က နောက်ဆုံးရထားတဲ့ table နဲ့ ခဏ ဆက်ပို့နိုင်ပါတယ်။</p></details></li>
+<li><p><code>rpd</code> ကို restart လုပ်ဖို့ ဘာရိုက်ရမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>restart routing</code>။</p></details></li>
+<li><p><code>soft</code> နဲ့ <code>immediately</code> ဘာကွာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>soft</code> က config ပြန်ဖတ်ရုံ။ <code>immediately</code> က ချက်ချင်း သတ်ပြီး ပြန်ဖွင့်။</p></details></li>
+<li><p>Stateless firewall မှာ website ဖွင့်လို့ မရတတ်တာ ဘာကြောင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Session ကို မမှတ်လို့ ပြန်လာတဲ့ အဖြေကို အပြင်က traffic အသစ်လို့ ထင်ပြီး ပိတ်လို့။</p></details></li>
+<li><p>PFE ကနေ RE ကို တက်တဲ့ link မှာ rate limit ထားရတာ ဘာကြောင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Exception packet အများကြီး ပို့ပြီး RE ကို DoS လုပ်တာ ကာကွယ်ဖို့။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Chapter 1။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/1.Networking-Fundamentals/"><span>← Lesson 1</span>Networking Fundamentals</a><a class="next" href="/training/JNCIA-Exam-Preparation/3.User-Interfaces/"><span>Lesson 3 →</span>User Interfaces</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 2 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(2);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(2)?d.filter(n=>n!==2):[...d,2];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

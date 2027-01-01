@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 10 – Virtual Lab — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="Customer ကို မထိဘဲ အမှားလုပ်လို့ရတဲ့ နေရာ — ကိုယ့်ကွန်ပျူတာထဲမှာ Junos lab တည်ဆောက်ခြင်း။">
+<meta property="og:title" content="Lesson 10 – Virtual Lab">
+<meta property="og:description" content="Customer ကို မထိဘဲ အမှားလုပ်လို့ရတဲ့ နေရာ — ကိုယ့်ကွန်ပျူတာထဲမှာ Junos lab တည်ဆောက်ခြင်း။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 10</span>
+<h1>Virtual Lab</h1>
+<p class="lede">Customer ကို မထိဘဲ အမှားလုပ်လို့ရတဲ့ နေရာ — ကိုယ့်ကွန်ပျူတာထဲမှာ Junos lab တည်ဆောက်ခြင်း။</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — စာဖတ်ပြီးပြီ၊ လက်တော့ မတည့်သေးဘူး</a></li><li><a href="#s2">Solution — laptop ထဲက router</a><ul><li><a href="#s2-1">ဘာမှ install မလုပ်ချင်ရင်</a></li></ul></li><li><a href="#s3">ပြဿနာအသစ် — VM ထဲက VM</a></li><li><a href="#s4">ပထမဆုံး boot ပြီးရင်</a></li><li><a href="#s5">လေ့ကျင့်ခန်း အစီအစဉ်</a></li><li><a href="#s6">Recap</a></li><li><a href="#s7">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — စာဖတ်ပြီးပြီ၊ လက်တော့ မတည့်သေးဘူး</h2>
+<p>Lesson အားလုံး ဖတ်ပြီးပါပြီ။ <code>commit confirmed</code> ကို နားလည်တယ်။ ဒါပေမဲ့ တကယ့် router ရှေ့ရောက်ရင် လက်တုန်တယ်။ MX တစ်လုံးက ဈေးကြီးပြီး production router ပေါ်မှာလည်း လေ့ကျင့်လို့ မရပါဘူး။</p>
+<p>စက်ဝယ်စရာမလိုဘဲ၊ customer ကို မထိဘဲ အမှားလုပ်လို့ရတဲ့ နေရာ လိုပါတယ်။</p>
+<h2 id="s2"><span class="num">02</span>Solution — laptop ထဲက router</h2>
+<p>Juniper က Junos ကို virtual machine အနေနဲ့ ထုတ်ပေးထားပါတယ်။ EVE-NG ဒါမှမဟုတ် GNS3 ထဲ ထည့်ပြီး ကြိုးဆက်သလို ဆက်ရုံပါ။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Image</th>
+<th>ဘာအတွက်လဲ</th>
+<th>မှတ်ချက်</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>vJunos-router</strong></td>
+<td>Routing၊ policy၊ BGP၊ OSPF။ Lesson 1–9</td>
+<td>အခမဲ့၊ lab သုံးဖို့ပဲ</td>
+</tr>
+<tr class="even">
+<td><strong>vJunos-switch</strong></td>
+<td>EX ပုံစံ switching</td>
+<td>အခမဲ့၊ lab သုံးဖို့ပဲ</td>
+</tr>
+<tr class="odd">
+<td><strong>vJunosEvolved</strong></td>
+<td>Junos OS Evolved (PTX)</td>
+<td>အခမဲ့၊ lab သုံးဖို့ပဲ</td>
+</tr>
+<tr class="even">
+<td><strong>vSRX</strong></td>
+<td>Security zone၊ stateful firewall</td>
+<td>Trial</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tutorial အဟောင်းတွေမှာ vMX ကို သုံးပြထားတတ်ပါတယ်။ <strong>vMX က End of Life ဖြစ်သွားပါပြီ။</strong> အသစ် download လုပ်လို့ မရတော့လို့ vJunos-router ကို သုံးပါ။ Command တွေက အတူတူနီးပါးပါ။</p>
+<h3 id="s2-1">ဘာမှ install မလုပ်ချင်ရင်</h3>
+<p><strong>Juniper vLabs</strong> က browser ထဲကနေ အသင့်ဆောက်ထားတဲ့ topology ကို အချိန်ကန့်သတ်နဲ့ သုံးခွင့်ပေးပါတယ်။ ပထမဆုံးနေ့မှာ CLI ကို စမ်းဖို့ အကောင်းဆုံးပါ။ ကိုယ့် topology ကို သိမ်းထားချင်လာရင် EVE-NG ကို ပြောင်းပါ။</p>
+<h2 id="s3"><span class="num">03</span>ပြဿနာအသစ် — VM ထဲက VM</h2>
+<p>vJunos-router က သူ့အတွင်းမှာ နောက်ထပ် VM တစ်ခု run ပါတယ်။ ဒါကြောင့် CPU ရဲ့ virtualization ကို တိုက်ရိုက် ရဖို့ လိုပါတယ်။</p>
+<ul>
+<li>EVE-NG ကို <strong>စက်ပေါ် တိုက်ရိုက် (bare metal)</strong> တင်ပါ။ VMware ထဲက EVE-NG ပေါ်မှာ run တာကို Juniper က support မလုပ်ပါဘူး။ တချို့စက်မှာ ရတတ်ပေမဲ့ မတည်ငြိမ်ပါဘူး။</li>
+<li>BIOS မှာ Intel VT-x ဖွင့်ထားရပါမယ်။</li>
+<li>Node တစ်ခုစီက RAM များများ စားပါတယ်။ Router ၃ လုံး စဖွင့်ခင် download page က requirement ကို စစ်ပါ။</li>
+</ul>
+<p>Lesson 7 နဲ့ 8 ရဲ့ R1–R2–R3 lab အတွက် router ၃ လုံး လိုပါတယ်။ RAM မလောက်ရင် vJunos-router တစ်လုံးထဲမှာ <strong>logical system</strong> သုံးပြီး ခွဲစမ်းကြည့်ပါ။ Image နဲ့ version က support လုပ်မလုပ်တော့ အရင်စစ်ရပါမယ်။</p>
+<h2 id="s4"><span class="num">04</span>ပထမဆုံး boot ပြီးရင်</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>login: root
+root@:~ # cli
+root&gt; configure
+root# set system host-name R1
+root# set system root-authentication plain-text-password
+root# set interfaces ge-0/0/0 unit 0 family inet address 172.16.1.1/24
+root# set interfaces lo0 unit 0 family inet address 192.168.1.1/32
+root# commit check
+root# commit</code></pre></div>
+<p>Root password မထားရင် commit မအောင်ပါဘူး။ <a href="/training/JNCIA-Exam-Preparation/3.User-Interfaces/">Lesson 3</a> မှာ ပြောခဲ့တဲ့အတိုင်းပါ။ Node ကို ဖွင့်ပြီး interface တွေ ပေါ်လာဖို့ မိနစ်အနည်းငယ် စောင့်ပါ။ <code>show chassis fpc</code> မှာ <code>Online</code> ဖြစ်မှ <code>ge-</code> တွေ ပေါ်ပါတယ်။</p>
+<h2 id="s5"><span class="num">05</span>လေ့ကျင့်ခန်း အစီအစဉ်</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Lesson 3</strong> — Config ပြောင်း၊ <code>commit confirmed 1</code>၊ confirm မလုပ်ဘဲ စောင့်ကြည့်</label></li>
+<li><label><input type="checkbox" /><strong>Lesson 4</strong> — User နှစ်ယောက်၊ class မတူ၊ syslog</label></li>
+<li><label><input type="checkbox" /><strong>Lesson 5</strong> — Interface ကို <code>disable</code> လုပ်ပြီး Admin/Link column ကို ဖတ်</label></li>
+<li><label><input type="checkbox" /><strong>Lesson 6</strong> — Static နဲ့ OSPF တစ်ခုတည်းသော prefix၊ preference ပြောင်း</label></li>
+<li><label><input type="checkbox" /><strong>Lesson 7</strong> — R2 ကနေ static ကို OSPF ထဲ ထည့်</label></li>
+<li><label><input type="checkbox" /><strong>Lesson 8</strong> — အမှား ၉ မျိုးကို ကိုယ်တိုင် ဖန်တီးပြီး သူငယ်ချင်းကို ရှာခိုင်း</label></li>
+<li><label><input type="checkbox" /><strong>Lesson 9</strong> — PROTECT-RE ကို OSPF term မပါဘဲ တပ်၊ neighbor ကျပုံကို ကြည့်၊ rollback</label></li>
+</ul>
+<p>နောက်ဆုံးနှစ်ခုက အရေးကြီးဆုံးပါ။ <strong>Lab ထဲမှာ တမင်ဖျက်ဖူးသူက production မှာ မြန်မြန်ပြင်တတ်ပါတယ်။</strong></p>
+<h2 id="s6"><span class="num">06</span>Recap</h2>
+<p>CLI စမ်းချင်ရင် vLabs၊ ကိုယ်ပိုင် lab လိုချင်ရင် bare metal EVE-NG ပေါ်က vJunos-router ပါ။ vMX အဟောင်းကို လိုက်ရှာစရာ မလိုတော့ပါဘူး။ vJunos image တွေက lab နဲ့ လေ့လာရေးအတွက်ပဲ ခွင့်ပြုထားပါတယ်။ Production မှာ မသုံးပါနဲ့။</p>
+<h2 id="s7"><span class="num">07</span>Self-check</h2>
+<ol class="quiz">
+<li><p>Tutorial အဟောင်းတွေထဲက vMX အစား အခု ဘာသုံးမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>vJunos-router။</p></details></li>
+<li><p>vJunos-router အတွက် EVE-NG ကို ဘယ်လို install လုပ်သင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Bare metal။</p></details></li>
+<li><p>Stateful firewall စမ်းချင်ရင် ဘယ် image လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>vSRX။</p></details></li>
+<li><p>ပထမဆုံး commit မအောင်ဘူး။ ဘာမေ့တာ ဖြစ်နိုင်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Root password။</p></details></li>
+<li><p><code>ge-0/0/0</code> မပေါ်သေးဘူး။ ဘယ် command နဲ့ စစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>show chassis fpc</code>။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Appendix။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/9.Firewall-Filters-and-uRPF/"><span>← Lesson 9</span>Firewall Filters, Policers and uRPF</a><a class="next" href="/training/JNCIA-Exam-Preparation/Practice-Exam/"><span>နောက်ဆုံးအဆင့် →</span>Practice Exam</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 10 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(10);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(10)?d.filter(n=>n!==10):[...d,10];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

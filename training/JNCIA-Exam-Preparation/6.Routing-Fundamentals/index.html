@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 6 – Routing Fundamentals — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="လမ်းပြသူ သုံးယောက်က အဖြေ သုံးမျိုး ပေးနေရင် router က ဘယ်သူ့ကို ယုံမလဲ — preference၊ static၊ OSPF နဲ့ routing instance။">
+<meta property="og:title" content="Lesson 6 – Routing Fundamentals">
+<meta property="og:description" content="လမ်းပြသူ သုံးယောက်က အဖြေ သုံးမျိုး ပေးနေရင် router က ဘယ်သူ့ကို ယုံမလဲ — preference၊ static၊ OSPF နဲ့ routing instance။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 6</span>
+<h1>Routing Fundamentals</h1>
+<p class="lede">လမ်းပြသူ သုံးယောက်က အဖြေ သုံးမျိုး ပေးနေရင် router က ဘယ်သူ့ကို ယုံမလဲ — preference၊ static၊ OSPF နဲ့ routing instance။</p><span class="mod">Exam objective — Routing Fundamentals</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — လမ်းပြသူ သုံးယောက်က အဖြေ သုံးမျိုး ပေးနေတယ်</a></li><li><a href="#s2">အခြေခံ — ဘယ်အချိန်မှာ router လိုတာလဲ</a></li><li><a href="#s3">Solution — table နှစ်ခု၊ အလုပ်နှစ်မျိုး</a><ul><li><a href="#s3-1">ဘယ်သူ့ကို ပိုယုံလဲ — route preference</a></li><li><a href="#s3-2">Table တွေ အများကြီး</a></li><li><a href="#s3-3">Forwarding table ကို ဘယ်အချိန် ကြည့်မလဲ</a></li></ul></li><li><a href="#s4">Static route — ကိုယ်တိုင်ရေးတဲ့ လမ်းညွှန်</a><ul><li><a href="#s4-1">ပြဿနာ ၁ — လိုင်းနှစ်လိုင်းရှိပြီး static က တစ်ခုတည်း</a></li><li><a href="#s4-2">ပြဿနာ ၂ — next hop က တိုက်ရိုက် မချိတ်ထားဘူး</a></li></ul></li><li><a href="#s5">ပြဿနာအသစ် — router ၅၀ မှာ static ရေးဖို့ စိတ်ကူးကြည့်ပါ</a><ul><li><a href="#s5-1">OSPF — မြေပုံတစ်ခုတည်းကို အားလုံး ကိုင်ထားကြတယ်</a></li><li><a href="#s5-2">ပြဿနာ ၃ — 10G နဲ့ 1G ကို OSPF က တန်းတူ မြင်နေတယ်</a></li><li><a href="#s5-3">ပြဿနာ ၄ — လမ်းနှစ်ခု တန်းတူပေမဲ့ တစ်ခုပဲ သုံးနေတယ်</a></li></ul></li><li><a href="#s6">Routing instance — router တစ်လုံးထဲမှာ router အများကြီး</a></li><li><a href="#s7">Troubleshooting</a></li><li><a href="#s8">Recap</a></li><li><a href="#s9">Exam essentials</a></li><li><a href="#s10">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — လမ်းပြသူ သုံးယောက်က အဖြေ သုံးမျိုး ပေးနေတယ်</h2>
+<p>သင် မြို့အသစ်တစ်ခု ရောက်နေပါတယ်။ ဘူတာကို သွားချင်တယ်။ လမ်းသုံးယောက်ကို မေးတယ်။ တစ်ယောက်က ဘယ်ဘက်၊ တစ်ယောက်က ညာဘက်၊ နောက်တစ်ယောက်က တည့်တည့်။ ဘယ်သူ့စကားကို ယုံမလဲ။</p>
+<p>Router လည်း နေ့တိုင်း ဒီလို ကြုံရပါတယ်။ <code>10.1.1.0/24</code> ကို static route က link A လို့ ပြောတယ်။ OSPF က link B။ BGP က upstream။ <strong>Packet တစ်ခုကို လမ်းတစ်ခုတည်းပဲ ပို့လို့ရပါတယ်။</strong> ဒါကို microsecond အတွင်း ဆုံးဖြတ်ရပါတယ်။</p>
+<p>ဒီဆုံးဖြတ်ချက်ကို နားမလည်ရင် တွေ့ရမယ့် ပြဿနာတွေက —</p>
+<ul>
+<li>Static route ထည့်လိုက်တာ OSPF route အကောင်းကြီး ပျောက်သွားတယ်။</li>
+<li>Backup လိုင်း ရှိတယ်၊ ဒါပေမဲ့ ပြတ်တဲ့အခါ မပြောင်းဘူး။</li>
+<li>Route ကို table ထဲမှာ တွေ့တယ်၊ ဒါပေမဲ့ packet က မသွားဘူး။</li>
+</ul>
+<h2 id="s2"><span class="num">02</span>အခြေခံ — ဘယ်အချိန်မှာ router လိုတာလဲ</h2>
+<p>တစ်အိမ်တည်းမှာ နေတဲ့သူကို တံခါးခေါက်ပြီး ခေါ်လို့ရပါတယ်။ ဒါက Layer 2 ပါ။ PC1 က PC2 ရဲ့ MAC ကို ARP နဲ့ မေးပြီး တိုက်ရိုက် ပို့ပါတယ်။ တခြားမြို့က လူကို ခေါ်ချင်ရင်တော့ စာတိုက်ကို သွားရပါတယ်။ ဒါက <strong>default gateway</strong> ပါ။</p>
+<p>သတိထားပါ။ တခြား subnet ကို ပို့တဲ့အခါမှာတောင် PC က ARP မေးပါတယ်။ ဒါပေမဲ့ server ရဲ့ MAC ကို မဟုတ်ဘဲ <strong>gateway ရဲ့ MAC</strong> ကို မေးတာပါ။</p>
+<p>ပြီးတော့ routing က <strong>တစ်ဖက်သတ်</strong> ပါ။ သင် ပို့တဲ့လမ်းနဲ့ ပြန်လာတဲ့လမ်း တူမယ်လို့ အာမမခံနိုင်ပါဘူး။ Internet မှာ မတူတာ (asymmetric) က ပုံမှန်ပါ။ Ping မရတိုင်း "သွားလမ်း" ကိုပဲ မစစ်ဘဲ "ပြန်လမ်း" ကိုပါ စစ်ပါ။ Stateful firewall က asymmetric လမ်းကို ဖြတ်ချတတ်တာလည်း သတိရပါ။</p>
+<h2 id="s3"><span class="num">03</span>Solution — table နှစ်ခု၊ အလုပ်နှစ်မျိုး</h2>
+<figure><img src="images/fig-6-1.png" width="1800" height="780" alt="From many answers to one forwarding entry" loading="lazy"><figcaption>From many answers to one forwarding entry</figcaption></figure>
+<p><strong>Routing table</strong> က ကြားသမျှ အကုန် မှတ်ထားတဲ့ မှတ်စုစာအုပ်ပါ။ အဖြေသုံးခုလုံး ရှိပါတယ်။ <code>*</code> ပါတာက ရွေးထားတဲ့ <strong>active route</strong> ပါ။ <strong>Forwarding table</strong> က အဖြေတစ်ခုတည်း ရေးထားတဲ့ လမ်းညွှန်ဆိုင်းဘုတ်ပါ။ Active route ပဲ ဒီထဲ ရောက်ပြီး PFE ဆီ ကူးပါတယ် (Lesson 2)။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@vSRX1&gt; show route 10.2.2.0/30
+10.2.2.0/30    *[Static/5] 00:00:32
+                 &gt; to 172.31.253.2 via ge-0/0/1.0
+                [OSPF/10] 06:07:50, metric 2
+                   to 172.31.254.2 via ge-0/0/0.0
+                 &gt; to 172.31.253.2 via ge-0/0/1.0
+
+user@vSRX1&gt; show route 10.2.2.0/30 detail | match &quot;Inactive reason&quot;
+    Inactive reason: Route Preference</code></pre></div>
+<p><code>[Static/5]</code> မှာ 5 က preference ပါ။ <code>&gt;</code> က ရွေးထားတဲ့ next hop ပါ။ Route တစ်ခု ဘာကြောင့် မရွေးခံရလဲ သိချင်ရင် <code>Inactive reason</code> က တိုက်ရိုက် ပြောပြပါတယ်။ မှန်းစရာ မလိုပါဘူး။</p>
+<h3 id="s3-1">ဘယ်သူ့ကို ပိုယုံလဲ — route preference</h3>
+<figure><img src="images/fig-6-2.png" width="1800" height="780" alt="Default route preference (lower wins)" loading="lazy"><figcaption>Default route preference (lower wins)</figcaption></figure>
+<p>နံပါတ် <strong>နည်းတဲ့သူကို ပိုယုံပါတယ်</strong>။ Cisco ရဲ့ administrative distance နဲ့ သဘောတူပေမဲ့ ဂဏန်းတွေ မတူပါဘူး။ Cisco မှာ eBGP 20၊ OSPF 110 ပါ။ Junos မှာ BGP 170၊ OSPF 10 ပါ။ ဒါကြောင့် OSPF နဲ့ eBGP ကနေ prefix တူတူ ရရင် <strong>Cisco က BGP ကို ရွေးပြီး Junos က OSPF ကို ရွေးပါတယ်။</strong> Vendor နှစ်မျိုး ရောသုံးတဲ့ network မှာ ဒီအချက်ကြောင့် loop ဖြစ်တတ်ပါတယ်။</p>
+<p>ဒါပေမဲ့ preference ကို မသုံးခင် စည်းမျဉ်းတစ်ခု အရင်လာပါတယ်။</p>
+<aside class="try">
+<p>ℹ️ <strong>Longest prefix match က အမြဲ အနိုင်ရပါတယ်။</strong> <code>192.168.1.0/24</code> က static (5)၊ <code>192.168.1.0/27</code> က BGP (170) ဆိုရင်တောင် <code>192.168.1.5</code> ဆီ သွားတဲ့ packet က /27 လမ်းကို လိုက်ပါတယ်။ Preference က prefix <strong>အရှည်တူ</strong> တဲ့အခါမှ ဆုံးဖြတ်ပေးတာပါ။</p>
+</aside>
+<p>Preference နဲ့ metric လည်း မရောပါနဲ့။ Preference က protocol မတူတာတွေကြား၊ metric က protocol တစ်ခုအတွင်းမှာ ရွေးတာပါ။ Preference က ကိုယ့် router ထဲမှာပဲ သက်ရောက်ပြီး အိမ်နီးချင်းဆီ မပါသွားပါဘူး။</p>
+<h3 id="s3-2">Table တွေ အများကြီး</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Table</th>
+<th>ဘာထားလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>inet.0</code></td>
+<td>IPv4 unicast</td>
+</tr>
+<tr class="even">
+<td><code>inet6.0</code></td>
+<td>IPv6 unicast</td>
+</tr>
+<tr class="odd">
+<td><code>inet.2</code></td>
+<td>Multicast RPF အတွက်</td>
+</tr>
+<tr class="even">
+<td><code>inet.3</code></td>
+<td>BGP next hop ကို MPLS LSP နဲ့ ဖြေရှင်းဖို့</td>
+</tr>
+<tr class="odd">
+<td><code>mpls.0</code></td>
+<td>MPLS label</td>
+</tr>
+<tr class="even">
+<td><code>CUST-A.inet.0</code></td>
+<td>Routing instance တစ်ခုရဲ့ IPv4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3-3">Forwarding table ကို ဘယ်အချိန် ကြည့်မလဲ</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@vSRX1&gt; show route forwarding-table destination 10.1.1.1</code></pre></div>
+<p>Routing table မှာ မှန်နေပြီး packet မသွားရင် ဒီမှာ ကြည့်ပါ။ Type က <code>ucst</code> ဆို ပုံမှန်ပို့၊ <code>rjct</code> ဆို ငြင်းပြီး ICMP ပြန်၊ <code>dscd</code> ဆို တိတ်တဆိတ် ပစ်၊ <code>indr</code> ဆို next hop ကို ထပ်ဖြေရှင်းရတာ၊ <code>locl</code> ဆို ကိုယ်တိုင်ပါ။ Default route မထည့်ထားရင်တောင် <code>default ... rjct</code> တစ်ကြောင်း အမြဲရှိပါတယ်။ မသိတဲ့နေရာကို "မသိဘူး" လို့ ပြန်ပြောဖို့ပါ။</p>
+<h2 id="s4"><span class="num">04</span>Static route — ကိုယ်တိုင်ရေးတဲ့ လမ်းညွှန်</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set routing-options static route 10.1.1.0/24 next-hop 172.31.254.2
+set routing-options static route 192.168.10.0/24 discard
+set routing-options static route 192.168.11.0/24 reject
+set routing-options static route 192.0.2.0/24 next-hop 172.31.254.2 no-readvertise</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>ရွေးချယ်စရာ</th>
+<th>ဘယ်အချိန် သုံးလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>next-hop</code></td>
+<td>ပုံမှန်</td>
+</tr>
+<tr class="even">
+<td><code>discard</code></td>
+<td>တိတ်တဆိတ် ပစ်။ DDoS blackhole၊ BGP နဲ့ ကြော်ငြာမယ့် aggregate</td>
+</tr>
+<tr class="odd">
+<td><code>reject</code></td>
+<td>ပစ်ပြီး ICMP unreachable ပြန်ပို့</td>
+</tr>
+<tr class="even">
+<td><code>no-readvertise</code></td>
+<td>Management route လို တခြား protocol ထဲ မပေါက်ကြားစေချင်တဲ့ route</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4-1">ပြဿနာ ၁ — လိုင်းနှစ်လိုင်းရှိပြီး static က တစ်ခုတည်း</h3>
+<p>Static ၂ ခု ထည့်ရင် preference 5 ချင်း တူနေပါတယ်။ Primary နဲ့ backup ခွဲလို့ မရပါဘူး။ <strong>qualified-next-hop</strong> က next hop တစ်ခုချင်းကို preference သီးသန့် ပေးပါတယ်။</p>
+<figure><img src="images/fig-6-3.png" width="1800" height="600" alt="qualified-next-hop: a static route with a spare" loading="lazy"><figcaption>qualified-next-hop: a static route with a spare</figcaption></figure>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set routing-options static route 10.1.1.0/24 next-hop 172.31.254.2
+set routing-options static route 10.1.1.0/24 qualified-next-hop 172.31.253.2 preference 9</code></pre></div>
+<p>ဘာလို့ 9 လဲ။ OSPF internal က 10 ပါ။ Backup static ကို OSPF ထက် ဦးစားပေးချင်ရင် 10 အောက် ထားရပါတယ်။ ပြောင်းပြန် — OSPF ကို အရင်သုံးပြီး static ကို နောက်ဆုံး အားကိုးချင်ရင် 10 အထက် (ဥပမာ 200) ထားပါ။</p>
+<aside class="try">
+<p>⚠️ ဒီ failover က link <strong>physically down</strong> ဖြစ်မှ အလုပ်လုပ်ပါတယ်။ အလယ်မှာ switch ခံနေပြီး တစ်ဖက် router သေသွားရင် ကိုယ့်ဘက် port က up နေဆဲဆိုတော့ static က မပြောင်းပါဘူး။ Traffic တွေ ပျောက်နေပါလိမ့်မယ်။ BFD ကို static route နဲ့ တွဲပါ။</p>
+</aside>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set routing-options static route 10.1.1.0/24 bfd-liveness-detection minimum-interval 300</code></pre></div>
+<h3 id="s4-2">ပြဿနာ ၂ — next hop က တိုက်ရိုက် မချိတ်ထားဘူး</h3>
+<p>Junos static route က next hop ကို တိုက်ရိုက်ချိတ်ထားတဲ့ subnet ထဲမှာပဲ ရှာပါတယ်။ Loopback ဒါမှမဟုတ် အဝေးက IP ကို ညွှန်ရင် route က active မဖြစ်ပါဘူး။ <code>show route hidden</code> မှာ ရှာကြည့်ပါ။ <strong>resolve</strong> ထည့်ရင် အဲဒီ next hop ကို OSPF လို တခြား route ကနေ ထပ်ရှာပေးပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set routing-options static route 0.0.0.0/0 next-hop 10.2.2.2 resolve</code></pre></div>
+<p>အကျိုးက 10.2.2.2 ဆီ လမ်းနှစ်ခုရှိပြီး တစ်ခုပြတ်ရင် OSPF က လမ်းသစ် ရှာပေးလို့ default route က မပြတ်တော့တာပါ။</p>
+<h2 id="s5"><span class="num">05</span>ပြဿနာအသစ် — router ၅၀ မှာ static ရေးဖို့ စိတ်ကူးကြည့်ပါ</h2>
+<p>Network အသေးမှာ static က ရိုးရှင်းပြီး ကောင်းပါတယ်။ Router ၅၀ ဖြစ်လာရင် subnet တစ်ခု တိုးတိုင်း ၅၀ နေရာ လိုက်ရေးရပါမယ်။ တစ်နေရာ မေ့ရင် loop ဒါမှမဟုတ် blackhole ပါ။ လိုင်းပြတ်ရင်လည်း သူ့ဘာသာ လမ်းလွှဲ မရှာတတ်ပါဘူး။</p>
+<p>ဒါကြောင့် router တွေကို အချင်းချင်း စကားပြောခိုင်းတဲ့ <strong>dynamic routing</strong> ပေါ်လာပါတယ်။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>အမျိုးအစား</th>
+<th>ဘယ်မှာ</th>
+<th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>IGP</strong></td>
+<td>AS တစ်ခုအတွင်း</td>
+<td>OSPF၊ IS-IS၊ RIP</td>
+</tr>
+<tr class="even">
+<td><strong>EGP</strong></td>
+<td>AS တွေကြား</td>
+<td>BGP</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s5-1">OSPF — မြေပုံတစ်ခုတည်းကို အားလုံး ကိုင်ထားကြတယ်</h3>
+<p>Router တစ်လုံးချင်းက "ငါ့မှာ ဒီ link တွေရှိတယ်" ဆိုတဲ့ LSA ကို area ထဲ ဖြန့်ပါတယ်။ အားလုံး စုလိုက်တော့ router တိုင်းမှာ <strong>မြေပုံအတူတူ</strong> (LSDB) ရလာပါတယ်။ ပြီးမှ Dijkstra (SPF) နဲ့ ကိုယ့်နေရာကနေ အတိုဆုံးလမ်းကို ကိုယ်တိုင် တွက်ပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set routing-options router-id 10.255.0.1
+set protocols ospf area 0 interface ge-0/0/0.0
+set protocols ospf area 0 interface ge-0/0/1.0
+set protocols ospf area 0 interface lo0.0 passive</code></pre></div>
+<ul>
+<li>OSPF config အားလုံးက <code>protocols ospf</code> အောက်မှာပါ။ Interface အောက်မှာ မရေးပါဘူး။</li>
+<li><strong>Unit နံပါတ်</strong> ထည့်ပါ။ မထည့်ရင် Junos က <code>.0</code> လို့ ယူဆပါတယ်။ VLAN 100 ကို ဆိုလိုချင်ရင် မှားသွားပါလိမ့်မယ်။</li>
+<li><code>area 0</code> လို့ ရေးလည်း <code>0.0.0.0</code> အဖြစ် ပြပါတယ်။ အတူတူပါပဲ။</li>
+<li><strong>passive</strong> က "ကြော်ငြာပါ၊ ဒါပေမဲ့ neighbor မရှာနဲ့" ပါ။ Loopback နဲ့ customer LAN အတွက် သုံးပါ။</li>
+</ul>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@vSRX1&gt; show ospf neighbor
+Address          Interface       State  ID            Pri  Dead
+172.31.254.2     ge-0/0/0.0      Full   10.1.1.1      128    30
+172.31.253.2     ge-0/0/1.0      Full   10.1.1.1      128    39
+
+user@vSRX1&gt; show ospf interface
+user@vSRX1&gt; show ospf database
+user@vSRX1&gt; show route protocol ospf</code></pre></div>
+<p><code>Full</code> ဖြစ်မှ မြေပုံတူပြီလို့ ပြောနိုင်ပါတယ်။ OSPF internal route က preference 10၊ အပြင်ကနေ redistribute လုပ်ထားတာက 150 ပါ။</p>
+<h3 id="s5-2">ပြဿနာ ၃ — 10G နဲ့ 1G ကို OSPF က တန်းတူ မြင်နေတယ်</h3>
+<p>Metric = reference bandwidth ÷ link bandwidth ပါ။ Default reference က 100 Mbps ဖြစ်လို့ 100M၊ 1G၊ 10G အားလုံး metric 1 ဖြစ်နေပါတယ်။ Router တိုင်းမှာ တန်ဖိုးတူတူ ပြောင်းပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set protocols ospf reference-bandwidth 100g</code></pre></div>
+<p>တစ်လုံးတည်း ပြောင်းရင် လမ်းတွေ ရှုပ်သွားပါမယ်။ Interface တစ်ခုချင်း <code>metric</code> ထားလို့လည်း ရပါတယ်။ ဒါပေမဲ့ metric က ထွက်တဲ့ဘက်မှာပဲ သက်ရောက်လို့ တစ်ဖက်တည်း ပြောင်းရင် asymmetric ဖြစ်သွားပါတယ်။</p>
+<h3 id="s5-3">ပြဿနာ ၄ — လမ်းနှစ်ခု တန်းတူပေမဲ့ တစ်ခုပဲ သုံးနေတယ်</h3>
+<p>OSPF က next hop နှစ်ခုလုံး ရှာတွေ့ပါတယ်။ ဒါပေမဲ့ forwarding table ထဲ တစ်ခုပဲ ရောက်ပါတယ်။ Load balancing က Junos မှာ default မပါပါဘူး။ Policy တစ်ခုနဲ့ ဖွင့်ရပြီး <a href="/training/JNCIA-Exam-Preparation/7.Routing-Policy/">Lesson 7</a> မှာ လုပ်ပါမယ်။</p>
+<h2 id="s6"><span class="num">06</span>Routing instance — router တစ်လုံးထဲမှာ router အများကြီး</h2>
+<p>Customer A နဲ့ B နှစ်ယောက်လုံးက <code>10.0.0.0/24</code> သုံးနေပါတယ်။ <code>inet.0</code> တစ်ခုတည်းမှာ နှစ်ခု ထားလို့ မရပါဘူး။ Router နှစ်လုံး ဝယ်မလား။ မလိုပါဘူး။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set routing-instances CUST-A instance-type virtual-router
+set routing-instances CUST-A interface ge-0/0/2.100
+set routing-instances CUST-A interface lo0.1
+set routing-instances CUST-A routing-options static route 0.0.0.0/0 next-hop 10.5.5.1
+set routing-instances CUST-A protocols ospf area 0 interface ge-0/0/2.100
+set routing-instances CUST-A protocols ospf area 0 interface lo0.1 passive</code></pre></div>
+<p>Instance တစ်ခုစီမှာ ကိုယ်ပိုင် table (<code>CUST-A.inet.0</code>) ရှိပါတယ်။ Logical interface တစ်ခုက instance တစ်ခုမှာပဲ ရှိနိုင်ပါတယ်။ Physical port တစ်ခုတည်းကိုတော့ unit ခွဲပြီး instance အများကြီး သုံးလို့ရပါတယ်။</p>
+<p><strong>အမေ့ဆုံး အချက်</strong> — ping နဲ့ traceroute မှာ instance နာမည် ထည့်ပါ။ မထည့်ရင် <code>inet.0</code> မှာ သွားရှာပြီး “customer ကျနေတယ်” လို့ အထင်မှားပါလိမ့်မယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@PE1&gt; show route table CUST-A.inet.0
+user@PE1&gt; ping 10.5.5.1 routing-instance CUST-A</code></pre></div>
+<h2 id="s7"><span class="num">07</span>Troubleshooting</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>လက္ခဏာ</th>
+<th>ဖြစ်နိုင်တာ</th>
+<th>စစ်ရန်</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Static route မပေါ်</td>
+<td>Next hop ကို တိုက်ရိုက် မရောက်</td>
+<td><code>show route hidden</code>၊ <code>resolve</code></td>
+</tr>
+<tr class="even">
+<td>Route ရှိ၊ active မဖြစ်</td>
+<td>Preference ပိုနည်းတဲ့ route ရှိ</td>
+<td><code>show route X detail</code> မှာ Inactive reason</td>
+</tr>
+<tr class="odd">
+<td>Backup မပြောင်း</td>
+<td>တစ်ဖက်သေ၊ ကိုယ့် port က up</td>
+<td>BFD</td>
+</tr>
+<tr class="even">
+<td>OSPF neighbor လုံးဝမရှိ</td>
+<td>Unit မှား၊ passive၊ area/timer မတူ</td>
+<td><code>show ospf interface</code></td>
+</tr>
+<tr class="odd">
+<td>Neighbor Full၊ loopback မတွေ့</td>
+<td><code>lo0.0</code> ကို OSPF ထဲ မထည့်</td>
+<td><code>show ospf database</code></td>
+</tr>
+<tr class="even">
+<td>Customer ping မရ၊ တကယ်က အလုပ်လုပ်</td>
+<td>Routing instance မထည့်</td>
+<td><code>ping ... routing-instance</code></td>
+</tr>
+</tbody>
+</table></div>
+<details class="book"><summary>Day One စာအုပ်နဲ့ တွဲဖတ်သူများအတွက် — မတူတဲ့ အချက်များ</summary>
+<ul>
+<li>Qualified next hop ဥပမာမှာ စာအုပ်က config ထဲ 172.31.253.3၊ စာသားထဲ 172.31.253.2 လို့ ရောနေပါတယ်။ Topology အရ မှန်တဲ့ 172.31.253.2 ကို သုံးထားပါတယ်။</li>
+<li>စာအုပ်က OSPF link တစ်ခုကို default cost 1 လို့ ရေးထားပါတယ်။ တကယ်က reference bandwidth 100 Mbps ကနေ တွက်တာမို့ 100M နဲ့အထက် link တွေမှာ 1 ထွက်တာပါ။ 10 Mbps ဆိုရင် 10 ဖြစ်ပါတယ်။</li>
+<li>BFD၊ reference-bandwidth နဲ့ Cisco နှိုင်းယှဉ်ချက်က ထပ်ဖြည့်ထားတာပါ။ စာအုပ်မှာ မပါပါဘူး။</li>
+</ul>
+</details><h2 id="s8"><span class="num">08</span>Recap</h2>
+<p>Routing table က ကြားသမျှ မှတ်ထားပြီး forwarding table က ရွေးထားတာကိုပဲ သုံးပါတယ်။ Prefix အရှည်ဆုံးက အရင်နိုင်ပြီး အရှည်တူမှ preference နည်းတာ နိုင်ပါတယ်။ Static မှာ backup လိုရင် <code>qualified-next-hop</code>၊ အဝေး next hop လိုရင် <code>resolve</code>။ Network ကြီးလာရင် OSPF က မြေပုံအတူတူ ကိုင်ပြီး လမ်းကို သူ့ဘာသာ ရှာပေးပါတယ်။ Customer တွေကို ခွဲချင်ရင် routing instance သုံးပါတယ်။</p>
+<h2 id="s9"><span class="num">09</span>Exam essentials</h2>
+<ul>
+<li>Direct/Local 0၊ Static 5၊ OSPF internal 10၊ IS-IS L1 15 / L2 18၊ RIP 100၊ Aggregate 130၊ OSPF external 150၊ BGP 170။</li>
+<li>Longest match → preference → metric အစဉ်လိုက်။</li>
+<li><code>inet.0</code> IPv4၊ <code>inet6.0</code> IPv6၊ <code>inet.3</code> MPLS next hop၊ <code>mpls.0</code> label။</li>
+<li><code>discard</code> = တိတ်တဆိတ်၊ <code>reject</code> = ICMP ပြန်ပို့။</li>
+<li>OSPF default reference bandwidth = 100 Mbps။</li>
+<li><code>passive</code> = ကြော်ငြာ၊ adjacency မလုပ်။</li>
+<li>Default load balancing မရှိ၊ next hop တစ်ခုပဲ forwarding table ထဲ ဝင်။</li>
+</ul>
+<h2 id="s10"><span class="num">10</span>Self-check</h2>
+<ol class="quiz">
+<li><p>Static 10.1.0.0/16 နဲ့ OSPF 10.1.1.0/24 ရှိရင် 10.1.1.9 က ဘယ်လမ်းသွားမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>OSPF /24။ Longest match အရင်နိုင်လို့။</p></details></li>
+<li><p>OSPF 10.1.1.0/24 နဲ့ BGP 10.1.1.0/24 ဆိုရင် Junos က ဘာရွေးမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>OSPF (10 &lt; 170)။</p></details></li>
+<li><p><code>*</code> နဲ့ <code>&gt;</code> ဘာကွာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>*</code> က active route၊ <code>&gt;</code> က ရွေးထားတဲ့ next hop။</p></details></li>
+<li><p>Route တစ်ခု မရွေးခံရတဲ့ အကြောင်းရင်းကို ဘယ်မှာ ကြည့်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>show route &lt;prefix&gt; detail</code> ရဲ့ Inactive reason။</p></details></li>
+<li><p>OSPF ကို အဓိက၊ static ကို အရန် လုပ်ချင်ရင် static preference ဘယ်လောက်ထားမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>10 ထက်ကြီးတဲ့ တန်ဖိုး၊ ဥပမာ 200။ External OSPF ကိုပါ ဦးစားပေးချင်ရင် 150 ထက် ကြီးရမယ်။</p></details></li>
+<li><p><code>discard</code> နဲ့ <code>reject</code> ဘယ်ဟာက attacker ကို အချက်အလက် ပေးမိလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>reject</code>။ ICMP ပြန်ပို့လို့။</p></details></li>
+<li><p><code>resolve</code> ဘယ်အချိန် လိုလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Next hop က တိုက်ရိုက် မချိတ်ထားတဲ့အခါ။</p></details></li>
+<li><p>OSPF မှာ loopback ကို passive ထားတာ ဘာကြောင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ကြော်ငြာချင်ပေမဲ့ neighbor ရှာစရာ မလိုလို့။</p></details></li>
+<li><p>1G နဲ့ 10G metric တူနေရင် ဘာပြင်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Router အားလုံးမှာ <code>reference-bandwidth</code> တူတူ တိုးမယ်။</p></details></li>
+<li><p>Logical interface တစ်ခုကို instance နှစ်ခုမှာ ထည့်လို့ရလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မရပါ။</p></details></li>
+<li><p>PC က တခြား subnet က server ဆီ ပို့ရင် ဘယ်သူ့ MAC ကို ARP မေးလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Default gateway ရဲ့ MAC။</p></details></li>
+<li><p>Forwarding table မှာ <code>rjct</code> တွေ့ရင် ဘာအဓိပ္ပာယ်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Packet ကို ပစ်ပြီး ICMP unreachable ပြန်ပို့မယ်။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Chapter 5။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/5.Operational-Monitoring-and-Maintenance/"><span>← Lesson 5</span>Operational Monitoring and Maintenance</a><a class="next" href="/training/JNCIA-Exam-Preparation/7.Routing-Policy/"><span>Lesson 7 →</span>Routing Policy</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 6 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(6);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(6)?d.filter(n=>n!==6):[...d,6];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

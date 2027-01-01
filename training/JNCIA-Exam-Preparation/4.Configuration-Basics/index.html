@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 4 – Configuration Basics — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="Router အသစ် ၂၀ ကို root password တစ်ခုတည်းနဲ့ လွှတ်လိုက်ရင် ဘာဖြစ်မလဲ — user၊ NTP၊ log၊ SNMP နဲ့ backup ကို စနစ်တကျ တည်ဆောက်ခြင်း။">
+<meta property="og:title" content="Lesson 4 – Configuration Basics">
+<meta property="og:description" content="Router အသစ် ၂၀ ကို root password တစ်ခုတည်းနဲ့ လွှတ်လိုက်ရင် ဘာဖြစ်မလဲ — user၊ NTP၊ log၊ SNMP နဲ့ backup ကို စနစ်တကျ တည်ဆောက်ခြင်း။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 4</span>
+<h1>Configuration Basics</h1>
+<p class="lede">Router အသစ် ၂၀ ကို root password တစ်ခုတည်းနဲ့ လွှတ်လိုက်ရင် ဘာဖြစ်မလဲ — user၊ NTP၊ log၊ SNMP နဲ့ backup ကို စနစ်တကျ တည်ဆောက်ခြင်း။</p><span class="mod">Exam objective — Configuration Basics</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — router အသစ် ၂၀ နဲ့ root password တစ်ခုတည်း</a></li><li><a href="#s2">ပထမနာရီ — box အသစ်ကို ဘယ်လို နှိုးမလဲ</a><ul><li><a href="#s2-1">အစကနေ ပြန်စချင်ရင်</a></li></ul></li><li><a href="#s3">Interface — နာမည်ထဲမှာ အကုန် ပါပြီးသား</a></li><li><a href="#s4">ဘယ်သူ ဝင်လဲ — user နဲ့ class</a><ul><li><a href="#s4-1">Box ၂၀၀ မှာ user ကို တစ်ခုချင်း မဖျက်နိုင်တော့ဘူး — RADIUS / TACACS+</a></li><li><a href="#s4-2">ပြဿနာအသစ် — RADIUS server ကျနေရင် ကိုယ်ပါ အပြင်မှာ ကျန်ခဲ့မလား</a></li></ul></li><li><a href="#s5">ဘယ်အချိန်လဲ — NTP</a></li><li><a href="#s6">ဘာဖြစ်သွားလဲ — log နဲ့ traceoptions</a><ul><li><a href="#s6-1">Syslog: နေ့စဉ် ဒိုင်ယာရီ</a></li><li><a href="#s6-2">Traceoptions: မှန်ဘီလူး</a></li></ul></li><li><a href="#s7">Monitoring — SNMP</a></li><li><a href="#s8">ပျက်ရင် ဘယ်လိုပြန်ရမလဲ — အကာအကွယ် ၃ ထပ်</a></li><li><a href="#s9">Port ၄၈ ခုကို တစ်ခုချင်း ပြင်ရမလား — configuration groups</a></li><li><a href="#s10">Recap</a></li><li><a href="#s11">Exam essentials</a></li><li><a href="#s12">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — router အသစ် ၂၀ နဲ့ root password တစ်ခုတည်း</h2>
+<p>ISP တစ်ခုမှာ POP အသစ် ၂၀ ဖွင့်တယ်။ အလျင်လိုလို့ box တိုင်းမှာ IP ထည့်၊ root password တူတူထား၊ ပြီးရင် လွှတ်လိုက်တယ်။ ခြောက်လကြာတော့ ပြဿနာတွေ တန်းစီလာပါတယ်။</p>
+<ul>
+<li>Engineer တစ်ယောက် အလုပ်ထွက်သွားတယ်။ သူ သိတဲ့ password က box ၂၀ လုံးမှာ။</li>
+<li>Outage တစ်ခုကို စစ်တော့ router A က 12:13၊ router B က 15:20 လို့ ပြနေတယ်။ ဘယ်ဟာ အရင်ဖြစ်လဲ မသိနိုင်တော့ဘူး။</li>
+<li>Config တစ်ခု ပျက်သွားတယ်။ ဘယ်သူ ပြင်လဲ မှတ်တမ်း မရှိဘူး။ Flash ပါ ပျက်လို့ rollback လည်း မရတော့ဘူး။</li>
+</ul>
+<p>Traffic ပို့နိုင်ရုံနဲ့ production box မဖြစ်သေးပါဘူး။ <strong>ဘယ်သူဝင်လဲ၊ ဘယ်အချိန်လဲ၊ ဘာလုပ်သွားလဲ၊ ပျက်ရင် ဘယ်လိုပြန်ရမလဲ</strong> ဆိုတဲ့ မေးခွန်း ၄ ခုကို ဖြေနိုင်ရပါမယ်။ ဒီ lesson က အဲဒီ ၄ ခုကို တည်ဆောက်တာပါ။</p>
+<h2 id="s2"><span class="num">02</span>ပထမနာရီ — box အသစ်ကို ဘယ်လို နှိုးမလဲ</h2>
+<p>Junos မှာ commit အောင်ဖို့ <strong>မဖြစ်မနေ လိုတာ တစ်ခုတည်း ရှိပါတယ်။ Root password ပါ။</strong> မထည့်ရင် <code>Missing mandatory statement: 'root-authentication'</code> ဆိုပြီး ငြင်းပါမယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>root@% cli
+root&gt; configure
+
+set system host-name YGN-PE1
+set system root-authentication plain-text-password
+set system services ssh
+set system name-server 8.8.8.8
+
+# Out-of-band management
+set interfaces fxp0 unit 0 family inet address 192.0.2.11/24
+set system backup-router 192.0.2.1 destination 198.51.100.0/24
+
+# In-band management address
+set interfaces lo0 unit 0 family inet address 10.255.0.1/32
+
+commit</code></pre></div>
+<p>SSH ကို ကိုယ်တိုင် ဖွင့်ရတာ သတိပြုပါ။ Telnet၊ FTP၊ SSH အကုန် default မှာ ပိတ်ထားပါတယ်။ လုံခြုံရေးအတွက်ပါ။</p>
+<p><code>backup-router</code> က ဘာလဲ။ Boot တက်နေချိန် ဒါမှမဟုတ် <code>rpd</code> မ run သေးချိန်မှာ route တစ်ခုမှ မရှိပါဘူး။ အဲဒီအချိန် management network ကနေ ဝင်လို့ရအောင် ယာယီ gateway ပေးထားတာပါ။</p>
+<h3 id="s2-1">အစကနေ ပြန်စချင်ရင်</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>ဘာဖြစ်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>load factory-default</code></td>
+<td>Config ကိုပဲ စက်ရုံထုတ်အတိုင်း ပြန်တင်။ Root password ထည့်ပြီး commit လုပ်ရ</td>
+</tr>
+<tr class="even">
+<td><code>request system zeroize</code></td>
+<td>Config၊ log၊ key၊ rollback အကုန် ဖျက်ပြီး reboot</td>
+</tr>
+</tbody>
+</table></div>
+<p>နှစ်ခုလုံးက network ကနေ ဝင်လို့ မရတော့အောင် ဖြစ်စေပါတယ်။ Console ရှိမှ လုပ်ပါ။ Box ကို ပြန်ရောင်းမယ်၊ ပြန်ပို့မယ်ဆိုရင် <code>zeroize</code> သုံးပါ။</p>
+<h2 id="s3"><span class="num">03</span>Interface — နာမည်ထဲမှာ အကုန် ပါပြီးသား</h2>
+<p>ဖုန်းထဲက လုပ်ဖော်ကိုင်ဖက်က “port 12 မှာ ထိုးထားတယ်” လို့ ပြောတယ်။ သူ ၁ ကနေ ရေတွက်တာလား၊ ၀ ကနေလား။ <strong>Junos က ၀ ကနေ ရေတွက်ပါတယ်။</strong> မမေးရင် port မှား ပြင်မိပါလိမ့်မယ်။</p>
+<figure><img src="images/fig-4-1.png" width="1800" height="600" alt="How to read a Junos interface name" loading="lazy"><figcaption>How to read a Junos interface name</figcaption></figure>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set interfaces xe-0/0/12 description &quot;to YGN-P1 xe-0/0/3&quot;
+set interfaces xe-0/0/12 unit 0 family inet address 10.10.10.10/24</code></pre></div>
+<p>IP ကို physical port ပေါ် တိုက်ရိုက် မထည့်ဘဲ <strong>unit</strong> (logical interface) ပေါ်မှာ ထည့်ရပါတယ်။ VLAN မသုံးရင်တောင် <code>unit 0</code> လိုပါတယ်။ ဒါကြောင့် VLAN သုံးသုံး မသုံးသုံး နာမည်ပုံစံ တူနေပါတယ်။ VLAN အများကြီးဆိုရင် —</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set interfaces ge-0/0/0 vlan-tagging
+set interfaces ge-0/0/0 unit 100 vlan-id 100
+set interfaces ge-0/0/0 unit 100 family inet address 172.16.1.1/24
+set interfaces ge-0/0/0 unit 200 vlan-id 200
+set interfaces ge-0/0/0 unit 200 family inet address 172.16.2.1/24</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Interface</th>
+<th>ဘာလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>lo0</code></td>
+<td>Loopback။ အမြဲ up ဖြစ်လို့ router ရဲ့ လိပ်စာအစစ်</td>
+</tr>
+<tr class="even">
+<td><code>fxp0</code> / <code>em0</code> / <code>me0</code></td>
+<td>Management port။ Transit မဖြတ်</td>
+</tr>
+<tr class="odd">
+<td><code>ae0</code>, <code>ae1</code></td>
+<td>LAG။ Link တွေ စုစည်းထားတာ</td>
+</tr>
+<tr class="even">
+<td><code>irb</code></td>
+<td>VLAN တစ်ခုရဲ့ Layer 3 gateway</td>
+</tr>
+<tr class="odd">
+<td><code>gr-</code> / <code>so-</code></td>
+<td>GRE tunnel / SONET-SDH</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4"><span class="num">04</span>ဘယ်သူ ဝင်လဲ — user နဲ့ class</h2>
+<p>Root ကို မျှသုံးရင် "ဘယ်သူလုပ်တာလဲ" ကို ဘယ်တော့မှ မသိနိုင်ပါဘူး။ တစ်ယောက်တစ်ခု account ပေးပြီး <strong>login class</strong> နဲ့ ခွင့်ပြုချက် ကန့်သတ်ပါ။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>ဘာလုပ်ခွင့် ရှိလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>super-user</code></td>
+<td>အကုန်</td>
+</tr>
+<tr class="even">
+<td><code>operator</code></td>
+<td>clear၊ network၊ reset၊ trace၊ view</td>
+</tr>
+<tr class="odd">
+<td><code>read-only</code></td>
+<td>ကြည့်ရုံ</td>
+</tr>
+<tr class="even">
+<td><code>unauthorized</code></td>
+<td>ဘာမှ မရ</td>
+</tr>
+</tbody>
+</table></div>
+<p>NOC အတွက် ကိုယ်ပိုင် class ဆောက်ကြည့်ရအောင်။ Ping၊ traceroute လုပ်မယ်၊ config ကြည့်မယ်၊ ဒါပေမဲ့ မပြင်ရဘူး။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set system login class NOC permissions [ clear network trace view view-configuration ]
+set system login class NOC idle-timeout 15
+set system login class NOC login-alarms
+set system login class NOC login-tip
+set system login user aung class NOC authentication plain-text-password</code></pre></div>
+<p><code>login-alarms</code> က ဝင်လိုက်တာနဲ့ alarm ရှိရင် ပြပေးပါတယ်။ NOC အတွက် အလွန်အသုံးဝင်ပါတယ်။ ဒီ user က <code>configure</code> ရိုက်ရင် <code>unknown command</code> ပဲ ပေါ်ပါမယ်။ Junos က ခွင့်မပြုတဲ့ command ကို မရှိသလို ဟန်ဆောင်တာပါ။</p>
+<h3 id="s4-1">Box ၂၀၀ မှာ user ကို တစ်ခုချင်း မဖျက်နိုင်တော့ဘူး — RADIUS / TACACS+</h3>
+<p>Local user က box ၅ လုံးအထိ အဆင်ပြေပါတယ်။ ၂၀၀ ဆိုရင် အလုပ်ထွက်သွားသူတစ်ယောက်အတွက် login ၂၀၀ ကြိမ် ဝင်ဖျက်ရပါမယ်။ တစ်လုံး ကျန်ခဲ့ရင် တံခါးပွင့် ကျန်ခဲ့တာပါ။ Server တစ်ခုတည်းမှာ စုထားလိုက်ရင် တစ်ချက်နှိပ်ရုံနဲ့ ပြီးပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set system radius-server 172.16.2.200 secret &quot;&lt;shared-secret&gt;&quot;
+set system radius-server 172.16.2.200 source-address 10.255.0.1
+set system authentication-order [ radius password ]
+
+# Templates that RADIUS maps people to
+set system login user remote class read-only
+set system login user NOC-OPERATORS class operator
+set system login user ADMINS class super-user</code></pre></div>
+<p>RADIUS server က <code>Juniper-Local-User-Name = ADMINS</code> လို့ ပြန်ဖြေရင် အဲဒီသူက super-user ရပါတယ်။ ဘာမှ မပြောရင် <code>remote</code> template ကို ကျပါတယ်။ ဒါကြောင့် <code>remote</code> ကို <code>read-only</code> ပဲ ပေးထားပါ။ <code>source-address</code> ကို loopback ထားတာက server ဘက်မှာ IP တစ်ခုတည်း မှတ်ပုံတင်ရုံနဲ့ လုံလောက်အောင်ပါ။</p>
+<h3 id="s4-2">ပြဿနာအသစ် — RADIUS server ကျနေရင် ကိုယ်ပါ အပြင်မှာ ကျန်ခဲ့မလား</h3>
+<p>ဒီမေးခွန်းရဲ့ အဖြေက <code>authentication-order</code> ပေါ်မှာ မူတည်ပါတယ်။</p>
+<figure><img src="images/fig-4-2.png" width="1800" height="780" alt="authentication-order: what happens when RADIUS says no, or says nothing" loading="lazy"><figcaption>authentication-order: what happens when RADIUS says no, or says nothing</figcaption></figure>
+<p>အဓိက ကွာခြားချက်က <strong>"ငြင်းတာ" နဲ့ "မဖြေတာ" မတူဘူး</strong> ဆိုတာပါ။ Server မဖြေရင် ဘယ်လို စီထားထား local password ကို စမ်းပေးပါတယ်။ Server က ငြင်းရင်တော့ <code>password</code> ကို စာရင်းထဲ ထည့်ထားမှ local ကို ဆက်စမ်းပါတယ်။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>အစီအစဉ်</th>
+<th>လုံခြုံရေး</th>
+<th>သတိပြုရန်</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>radius</code></td>
+<td>ပိုတင်း။ RADIUS က ငြင်းရင် ပြီးပြီ</td>
+<td>Server မှားပြီး ငြင်းနေရင် ဝင်မရ</td>
+</tr>
+<tr class="even">
+<td><code>[ radius password ]</code></td>
+<td>ပိုလျော့။ RADIUS က ငြင်းလည်း local စမ်း</td>
+<td>Local account အဟောင်း ကျန်နေရင် အပေါက်ဖြစ်</td>
+</tr>
+</tbody>
+</table></div>
+<p>ဘယ်ဟာရွေးရွေး local emergency account တစ်ခုကို password ခိုင်ခိုင်နဲ့ ထားပြီး သိမ်းထားပါ။</p>
+<h2 id="s5"><span class="num">05</span>ဘယ်အချိန်လဲ — NTP</h2>
+<p>NTP မရှိရင် log ဘယ်လောက်များများ အသုံးမဝင်ပါဘူး။ Router ၅ လုံးက အချိန်ချင်း မတူရင် ဇာတ်လမ်းကို ပြန်စီလို့ မရပါဘူး။ အားလုံး တူနေဖို့က အချိန်မှန်တာထက်တောင် အရေးကြီးပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set system time-zone Asia/Yangon
+set system ntp server 10.1.4.2
+set system ntp source-address 10.255.0.1
+set system ntp authentication-key 2 type md5 value &quot;&lt;ntp-key&gt;&quot;
+set system ntp trusted-key 2
+set system ntp server 10.1.4.2 key 2</code></pre></div>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show ntp associations
+user@R1&gt; show ntp status</code></pre></div>
+<p><code>*</code> ပါတဲ့ server က လက်ရှိ sync လုပ်နေတာပါ။ နိုင်ငံအများကြီးမှာ POP ရှိရင် time zone ကို UTC တူတူ ထားတာက ပိုရှင်းပါတယ်။</p>
+<h2 id="s6"><span class="num">06</span>ဘာဖြစ်သွားလဲ — log နဲ့ traceoptions</h2>
+<h3 id="s6-1">Syslog: နေ့စဉ် ဒိုင်ယာရီ</h3>
+<p>Log တစ်ခုစီမှာ <strong>facility</strong> (ဘယ်ကလာလဲ) နဲ့ <strong>severity</strong> (ဘယ်လောက် ဆိုးလဲ) ပါပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set system syslog file messages any notice
+set system syslog file messages authorization info
+set system syslog file interactive-commands interactive-commands any
+set system syslog archive size 5m files 10
+set system syslog host 172.16.2.200 any notice
+set system syslog host 172.16.2.200 interactive-commands any</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>ဖိုင်</th>
+<th>ဘာကြည့်ဖို့လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>messages</code></td>
+<td>အားလုံးရဲ့ အစ</td>
+</tr>
+<tr class="even">
+<td><code>chassisd</code></td>
+<td>Hardware</td>
+</tr>
+<tr class="odd">
+<td><code>interactive-commands</code></td>
+<td>ဘယ်သူ ဘာ command ရိုက်လဲ</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>host</code> စာကြောင်းက အရေးကြီးဆုံးပါ။ Box ပျက်သွားရင် အထဲက log တွေလည်း ပါသွားပါတယ်။ အပြင် server မှာ ရှိမှ အကြောင်းရင်း ရှာလို့ရပါမယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show log messages | last 50
+user@R1&gt; monitor start messages
+user@R1&gt; monitor stop messages</code></pre></div>
+<h3 id="s6-2">Traceoptions: မှန်ဘီလူး</h3>
+<p>Log က “OSPF neighbor down” လို့ပဲ ပြောပါတယ်။ ဘာကြောင့်လဲ သိချင်ရင် packet အဆင့်အထိ ကြည့်ရပါမယ်။ တခြား vendor တွေရဲ့ debug နဲ့ သဘောတူပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set protocols ospf traceoptions file ospf-trace size 1m files 5
+set protocols ospf traceoptions flag error detail
+set protocols ospf traceoptions flag hello detail
+set protocols ospf traceoptions flag database-description detail</code></pre></div>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show log ospf-trace | last 50
+user@R1# delete protocols ospf traceoptions</code></pre></div>
+<aside class="try">
+<p>⚠️ CPU နဲ့ disk ကို စားပါတယ်။ <code>flag all</code> ကို production မှာ မသုံးပါနဲ့။ Size နဲ့ files ကို အမြဲ ကန့်သတ်ပြီး ပြီးတာနဲ့ ဖျက်ပါ။</p>
+</aside>
+<p>Trace ကို routing-options (အားလုံး)၊ protocol၊ neighbor၊ interface အဆင့်တွေမှာ ထားလို့ရပါတယ်။ ပိုတိကျတဲ့ အဆင့်က အနိုင်ရပါတယ်။</p>
+<h2 id="s7"><span class="num">07</span>Monitoring — SNMP</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set snmp location &quot;Mandalay POP, row 4&quot;
+set snmp contact &quot;noc@example.com&quot;
+set snmp client-list NMS 192.0.2.50/32
+set snmp community &quot;&lt;hard-to-guess&gt;&quot; authorization read-only
+set snmp community &quot;&lt;hard-to-guess&gt;&quot; client-list-name NMS
+set snmp trap-group NMS-TRAPS version v2
+set snmp trap-group NMS-TRAPS categories link
+set snmp trap-group NMS-TRAPS targets 192.0.2.50</code></pre></div>
+<p>NMS က မေးမှ ဖြေတာက <strong>polling</strong>။ Link ပြတ်ရင် မမေးဘဲ ချက်ချင်း လှမ်းပြောတာက <strong>trap</strong> ပါ။ SNMPv2c က community ကို စာသားအတိုင်း ပို့လို့ NMS IP ကိုပဲ ခွင့်ပြုပါ။ ဖြစ်နိုင်ရင် SNMPv3 သုံးပါ။ <code>public</code> ကို ဘယ်တော့မှ မသုံးပါနဲ့။</p>
+<h2 id="s8"><span class="num">08</span>ပျက်ရင် ဘယ်လိုပြန်ရမလဲ — အကာအကွယ် ၃ ထပ်</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>အထပ်</th>
+<th>ဘာကို ကာကွယ်လဲ</th>
+<th>ဘာကို မကာကွယ်နိုင်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Rollback 0–49</strong></td>
+<td>ခုနက မှားပြင်တာ</td>
+<td>Flash ပျက်ရင် အကုန်ပါသွား</td>
+</tr>
+<tr class="even">
+<td><strong>Rescue config</strong></td>
+<td>Commit ၅၀ ကျော်သွားလည်း ကျန်တဲ့ "သိပြီးသား ကောင်းတဲ့ config"</td>
+<td>Flash ပျက်တာ</td>
+</tr>
+<tr class="odd">
+<td><strong>Archival</strong></td>
+<td>Box ခိုးခံရတာ၊ မီးလောင်တာအထိ</td>
+<td>Server ပါ ပျက်ရင်</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; request system configuration rescue save
+user@R1# rollback rescue
+user@R1# commit
+
+set system archival configuration transfer-on-commit
+set system archival configuration archive-sites &quot;scp://backup@192.0.2.60:/configs&quot; password &quot;&lt;password&gt;&quot;</code></pre></div>
+<p><code>transfer-on-commit</code> က commit တိုင်း ပို့ပါတယ်။ <code>transfer-interval 60</code> ကတော့ အချိန်အလိုက်ပါ (၁၅ ကနေ ၂,၈၈၀ မိနစ်)။ နှစ်ခု တွဲသုံးလို့ မရပါဘူး။ URL အဆုံးမှာ <code>/</code> မထည့်ပါနဲ့။</p>
+<p>ပို့မပို့ စစ်ချင်ရင် <code>file list /var/transfer/config/</code> ကြည့်ပါ။ ဖိုင်တွေ စုပုံနေရင် server ဆီ မရောက်ဘူးလို့ ဆိုလိုပါတယ်။</p>
+<p>Rescue config မရှိရင် Junos က minor alarm ပြနေပါတယ်။ Box အသစ် config ပြီးတာနဲ့ တစ်ခါ save လုပ်လိုက်ရင် alarm လည်း ပျောက်၊ စိတ်လည်း ချရပါတယ်။ SRX300 လို branch box တွေမှာ RESET CONFIG ခလုတ်ကို ခဏနှိပ်ရင် rescue ပြန်တက်ပြီး ၁၅ စက္ကန့် ဖိထားရင် အကုန် ဖျက်ပါတယ်။</p>
+<h2 id="s9"><span class="num">09</span>Port ၄၈ ခုကို တစ်ခုချင်း ပြင်ရမလား — configuration groups</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set groups CORE-LINKS interfaces &lt;xe-*&gt; mtu 9192
+set groups CORE-LINKS interfaces &lt;xe-*&gt; hold-time up 2000 down 0
+set interfaces apply-groups CORE-LINKS</code></pre></div>
+<p>တစ်နေရာမှာ ရေးပြီး <code>xe-</code> port အားလုံး အမွေဆက်ခံပါတယ်။ Port တစ်ခုမှာ သီးသန့် MTU ထည့်ထားရင် အဲဒါက အနိုင်ရပါတယ်။ <strong>ပိုတိကျတာက အမြဲ အနိုင်ရပါတယ်။</strong></p>
+<p>ပြဿနာတစ်ခုက <code>show configuration</code> မှာ group ကလာတာတွေ မမြင်ရတော့တာပါ။ အကုန်မြင်ချင်ရင် —</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show configuration interfaces xe-0/0/3 | display inheritance</code></pre></div>
+<details class="book"><summary>Day One စာအုပ်နဲ့ တွဲဖတ်သူများအတွက် — မတူတဲ့ အချက်များ</summary>
+<ul>
+<li>စာအုပ်က RADIUS config ထည့်လိုက်ရင် RADIUS ကို default အရ အရင်စမ်းတယ်လို့ ရေးထားပါတယ်။ <a href="https://www.juniper.net/documentation/us/en/software/junos/user-access/topics/topic-map/junos-os-authentication-order.html">Juniper documentation</a> အရ <code>authentication-order</code> မထည့်ရင် local password ကိုပဲ စစ်ပါတယ်။ ဒါကြောင့် ကိုယ်တိုင် ထည့်ပါ။</li>
+<li><code>ntp boot-server</code> ကို Junos 20.4R1 ကစပြီး <a href="https://www.juniper.net/documentation/software/topics/reference/configuration-statement/boot-server-edit-system-ntp.html">deprecated</a> လုပ်ထားလို့ <code>ntp server</code> ကိုပဲ သုံးထားပါတယ်။ အရင် version ဟောင်းမှာပဲ <code>boot-server</code> သုံးပါ။</li>
+<li>SNMP trap port ကို စာအုပ်မှာ 155 လို့ ပြထားပါတယ်။ Standard port က UDP 162 (default) ပါ။ စာအုပ်က community <code>public</code> ကိုလည်း ဥပမာပြထားပေမဲ့ ဒီမှာ မသုံးထားပါဘူး။</li>
+<li>Command အမှားတွေ ပြင်ထားပါတယ် — <code>loopback0</code> → <code>lo0</code>၊ <code>request system-zeroize</code> → <code>request system zeroize</code>၊ <code>radius-server address X</code> → <code>radius-server X</code>၊ <code>set login user</code> → <code>set system login user</code>။</li>
+<li>စာအုပ်က unit 0 နဲ့ unit 1 မှာ IP တူတူ ပြထားပါတယ်။ တကယ် commit လုပ်ရင် အဆင်မပြေနိုင်လို့ VLAN နဲ့ ဥပမာ ပြောင်းထားပါတယ်။</li>
+</ul>
+</details><h2 id="s10"><span class="num">10</span>Recap</h2>
+<p>Production box တစ်ခု ဖြစ်ဖို့ IP ထည့်ရုံနဲ့ မလုံလောက်ပါဘူး။ User တစ်ယောက်ချင်း account နဲ့ class ပေး၊ box များလာရင် RADIUS/TACACS+ ကို ပြောင်း၊ NTP နဲ့ အချိန်ညှိ၊ log ကို အပြင် server ဆီ ပို့၊ rescue config နဲ့ archival ထားပါ။ ပြင်စရာ များလာရင် configuration group နဲ့ တစ်နေရာတည်း ရေးပါ။</p>
+<h2 id="s11"><span class="num">11</span>Exam essentials</h2>
+<ul>
+<li>Commit အတွက် မဖြစ်မနေ လိုတာ = root-authentication။</li>
+<li>Predefined class ၄ ခု = super-user၊ operator၊ read-only၊ unauthorized။</li>
+<li>Interface = <code>type-fpc/pic/port.unit</code>၊ ၀ ကနေ ရေတွက်။</li>
+<li>Server မဖြေ → local password ကို အမြဲ စမ်း။ Server ငြင်း → <code>password</code> စာရင်းထဲ ပါမှ စမ်း။</li>
+<li><code>transfer-interval</code> = ၁၅–၂,၈၈၀ မိနစ်၊ <code>transfer-on-commit</code> နဲ့ တွဲမရ။</li>
+<li>Rescue = <code>request system configuration rescue save</code> / <code>rollback rescue</code>။</li>
+<li>Syslog = facility + severity။ Traceoptions = flag။</li>
+<li>Group နဲ့ local တိုက်ရင် local အနိုင်ရ။ <code>display inheritance</code> နဲ့ ကြည့်။</li>
+</ul>
+<h2 id="s12"><span class="num">12</span>Self-check</h2>
+<ol class="quiz">
+<li><p>Box အသစ်မှာ hostname ပဲ ထည့်ပြီး commit လုပ်ရင် ဘာဖြစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Commit မအောင်ဘူး။ root-authentication မရှိလို့။</p></details></li>
+<li><p><code>load factory-default</code> နဲ့ <code>request system zeroize</code> ဘာကွာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ပထမက config ကိုပဲ၊ ဒုတိယက log၊ key၊ rollback အကုန် ဖျက်ပြီး reboot။</p></details></li>
+<li><p>xe-1/2/3.50 ထဲက 1, 2, 3, 50 က ဘာတွေလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>FPC 1၊ PIC 2၊ port 3၊ unit 50။</p></details></li>
+<li><p>NOC ဝန်ထမ်းက ping လုပ်နိုင်ပြီး config မပြင်နိုင်စေချင်ရင် ဘာဆောက်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>network နဲ့ view permission ပါတဲ့ custom login class။</p></details></li>
+<li><p><code>authentication-order radius</code> ပဲ ထားပြီး server ကျနေရင် local user ဝင်လို့ရလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ရပါတယ်။ Server မဖြေရင် local ကို နောက်ဆုံးအနေနဲ့ စမ်းပါတယ်။</p></details></li>
+<li><p>အဲဒီအခြေအနေမှာ server က ရှိပြီး password မှားလို့ ငြင်းရင်ရော။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မရပါ။ <code>password</code> စာရင်းထဲ မပါလို့။</p></details></li>
+<li><p>RADIUS က template နာမည် မပြောရင် ဘယ် user template ကို ကျမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>remote</code>။</p></details></li>
+<li><p><code>interactive-commands</code> log က ဘာအတွက်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ဘယ်သူ ဘာ command ရိုက်ခဲ့လဲ စစ်ဖို့။</p></details></li>
+<li><p>Traceoptions သုံးပြီးရင် ဘာလုပ်ရမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ဖျက်ပြီး commit လုပ်ရမယ်။</p></details></li>
+<li><p>SNMP polling နဲ့ trap ဘာကွာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Polling က NMS က မေးတာ၊ trap က device က အရင် လှမ်းပြောတာ။</p></details></li>
+<li><p>Flash ပျက်သွားရင် rollback နဲ့ rescue ထဲက ဘယ်ဟာ ကျန်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ဘာမှ မကျန်ပါ။ နှစ်ခုလုံး box ထဲမှာ ရှိလို့ archival လိုပါတယ်။</p></details></li>
+<li><p><code>/var/transfer/config/</code> ထဲမှာ ဖိုင်တွေ စုပုံနေရင် ဘာကို ပြတာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Archive server ဆီ ပို့လို့ မရနေဘူး။</p></details></li>
+<li><p>Group က MTU 9192၊ interface မှာ 1514 ဆိုရင် ဘယ်ဟာ သုံးမလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>1514။ ပိုတိကျတာက အနိုင်ရ။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Chapter 3။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/3.User-Interfaces/"><span>← Lesson 3</span>User Interfaces</a><a class="next" href="/training/JNCIA-Exam-Preparation/5.Operational-Monitoring-and-Maintenance/"><span>Lesson 5 →</span>Operational Monitoring and Maintenance</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 4 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(4);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(4)?d.filter(n=>n!==4):[...d,4];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

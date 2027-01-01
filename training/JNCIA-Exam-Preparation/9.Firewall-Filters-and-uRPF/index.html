@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 9 – Firewall Filters, Policers and uRPF — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="ည ၂ နာရီမှာ router က မသေဘူး၊ ဒါပေမဲ့ ဘာမှ မလုပ်နိုင်ဘူး — packet ကို စစ်၊ နှုန်းကို ကန့်သတ်၊ အတုကို ဖမ်းခြင်း။">
+<meta property="og:title" content="Lesson 9 – Firewall Filters, Policers and uRPF">
+<meta property="og:description" content="ည ၂ နာရီမှာ router က မသေဘူး၊ ဒါပေမဲ့ ဘာမှ မလုပ်နိုင်ဘူး — packet ကို စစ်၊ နှုန်းကို ကန့်သတ်၊ အတုကို ဖမ်းခြင်း။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 9</span>
+<h1>Firewall Filters, Policers and uRPF</h1>
+<p class="lede">ည ၂ နာရီမှာ router က မသေဘူး၊ ဒါပေမဲ့ ဘာမှ မလုပ်နိုင်ဘူး — packet ကို စစ်၊ နှုန်းကို ကန့်သတ်၊ အတုကို ဖမ်းခြင်း။</p><span class="mod">Exam objective — Routing Policy and Firewall Filters</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — ည ၂ နာရီ၊ router က မသေဘူး၊ ဒါပေမဲ့ ဘာမှ မလုပ်နိုင်ဘူး</a></li><li><a href="#s2">Solution ၁ — Firewall filter</a><ul><li><a href="#s2-1">Routing policy နဲ့ ဘာကွာလဲ</a></li><li><a href="#s2-2">Action များ</a></li><li><a href="#s2-3">from ထဲက AND နဲ့ OR</a></li></ul></li><li><a href="#s3">ပြဿနာအသစ် — ကိုယ့်ကိုယ်ကို အပြင်ပိတ်မိခြင်း</a></li><li><a href="#s4">Solution ၂ — RE ကို ကာကွယ်တဲ့ lo0 filter</a><ul><li><a href="#s4-1">Stateless ရဲ့ ဈေး</a></li></ul></li><li><a href="#s5">အသုံးဝင်တဲ့ လှည့်ကွက်များ</a></li><li><a href="#s6">Solution ၃ — Policer၊ ခွင့်ပြုပေမဲ့ အကန့်အသတ်နဲ့</a><ul><li><a href="#s6-1">Burst ကို ဘယ်လောက် ထားမလဲ</a></li></ul></li><li><a href="#s7">ပြဿနာအသစ် — source IP အတု</a></li><li><a href="#s8">Solution ၄ — uRPF</a><ul><li><a href="#s8-1">uRPF က ဖန်တီးတဲ့ ပြဿနာ သုံးခု</a></li></ul></li><li><a href="#s9">ဘယ်မှာ ဘာတပ်မလဲ</a></li><li><a href="#s10">Recap</a></li><li><a href="#s11">Exam essentials</a></li><li><a href="#s12">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — ည ၂ နာရီ၊ router က မသေဘူး၊ ဒါပေမဲ့ ဘာမှ မလုပ်နိုင်ဘူး</h2>
+<p>NOC ကနေ ဖုန်းဆက်ပါတယ်။ BGP session တွေ တစ်ခုပြီးတစ်ခု ကျနေတယ်။ SSH ဝင်ဖို့ စက္ကန့် ၃၀ စောင့်ရတယ်။ Link တွေ အားလုံး up ပါ။ Traffic လည်း သိပ်မများဘူး။</p>
+<p>Log ကို ကြည့်လိုက်တော့ ကမ္ဘာအနှံ့က IP တွေက router ရဲ့ SSH port ကို စက္ကန့်တိုင်း ခေါက်နေတာ တွေ့ရပါတယ်။ ICMP တွေလည်း router ဆီ တိုက်ရိုက် လာနေတယ်။</p>
+<p>Lesson 2 က ပုံကို ပြန်တွေးကြည့်ပါ။ Customer traffic က PFE ပေါ်မှာပဲ ဖြတ်သွားပါတယ်။ <strong>Router ကိုယ်တိုင်ဆီ လာတဲ့ packet</strong> ကတော့ RE ရဲ့ CPU ကို သုံးပါတယ်။ အဲဒီ CPU က BGP နဲ့ OSPF ကိုလည်း မောင်းနေတာပါ။ တံခါးခေါက်သံတွေ များလွန်းလို့ အိမ်ရှင် အလုပ်မလုပ်နိုင်တော့တာပါ။</p>
+<p>လိုအပ်တာ သုံးခု ရှိပါတယ်။</p>
+<ol type="1">
+<li>ဘယ်သူ ဝင်ခွင့်ရှိလဲ ရွေးမယ် → <strong>firewall filter</strong></li>
+<li>ဝင်ခွင့်ရှိသူတောင် အလွန်အကျွံ မသုံးရအောင် ကန့်သတ်မယ် → <strong>policer</strong></li>
+<li>ID အတု ကိုင်လာသူကို ဖမ်းမယ် → <strong>uRPF</strong></li>
+</ol>
+<h2 id="s2"><span class="num">02</span>Solution ၁ — Firewall filter</h2>
+<p>Lesson 7 က policy နဲ့ ပုံစံတူပါတယ်။ Term တွေ၊ <code>from</code>၊ <code>then</code>။ ကွာတာက policy က <strong>route</strong> ကို စစ်ပြီး filter က <strong>packet</strong> ကို စစ်ပါတယ်။</p>
+<figure><img src="images/fig-9-1.png" width="1800" height="600" alt="Top to bottom, first match decides, leftovers are dropped" loading="lazy"><figcaption>Top to bottom, first match decides, leftovers are dropped</figcaption></figure>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set firewall family inet filter WEB-ONLY term allow-icmp from protocol icmp
+set firewall family inet filter WEB-ONLY term allow-icmp then count icmp-in
+set firewall family inet filter WEB-ONLY term allow-icmp then accept
+
+set firewall family inet filter WEB-ONLY term allow-http from protocol tcp
+set firewall family inet filter WEB-ONLY term allow-http from destination-port [ 80 443 ]
+set firewall family inet filter WEB-ONLY term allow-http then count http-in
+set firewall family inet filter WEB-ONLY term allow-http then accept
+
+set interfaces ge-0/0/0 unit 0 family inet filter input WEB-ONLY</code></pre></div>
+<p><code>input</code> က interface ထဲ ဝင်လာတဲ့ packet၊ <code>output</code> က ထွက်သွားတဲ့ packet ပါ။ <code>family inet</code> က IPv4 အတွက်ပဲ ဖြစ်ပါတယ်။ <strong>IPv6 run ထားရင် <code>family inet6</code> filter သပ်သပ် ရေးရပါတယ်။</strong> မရေးရင် ရှေ့တံခါး သော့ခတ်ပြီး နောက်တံခါး ဖွင့်ထားသလိုပါ။</p>
+<h3 id="s2-1">Routing policy နဲ့ ဘာကွာလဲ</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Routing policy</th>
+<th>Firewall filter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>စစ်တာ</td>
+<td>Route</td>
+<td>Packet</td>
+</tr>
+<tr class="even">
+<td>ဘာမှ မကိုက်ရင်</td>
+<td>Protocol ရဲ့ default policy</td>
+<td><strong>Discard</strong></td>
+</tr>
+<tr class="odd">
+<td><code>then</code> မှာ modifier ပဲ ပါရင်</td>
+<td>နောက် term ကို ဆက်သွား</td>
+<td><strong>accept</strong> လို့ ယူဆ</td>
+</tr>
+<tr class="even">
+<td><code>then</code> လုံးဝ မပါရင်</td>
+<td>နောက် term ကို ဆက်သွား</td>
+<td><strong>accept</strong></td>
+</tr>
+<tr class="odd">
+<td><code>prefix-list</code> ကိုက်ပုံ</td>
+<td>exact</td>
+<td>အဲဒီ range ထဲက address အားလုံး</td>
+</tr>
+</tbody>
+</table></div>
+<p>ဇယားရဲ့ အလယ် သုံးကြောင်းက <a href="/training/JNCIA-Exam-Preparation/7.Routing-Policy/">Lesson 7</a> အကျင့်နဲ့ ရေးသူတွေကို ဖမ်းပါတယ်။ Filter မှာ <code>then count X</code> ပဲ ရေးရင် ရေတွက်ပြီး <strong>လက်ခံ</strong> လိုက်ပါတယ်။ ရေတွက်ပြီး ဆက်စစ်ချင်ရင် <code>then next term</code> ထည့်ပါ။</p>
+<h3 id="s2-2">Action များ</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>ဘာဖြစ်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>accept</code></td>
+<td>လွှတ်ပေး</td>
+</tr>
+<tr class="even">
+<td><code>discard</code></td>
+<td>တိတ်တိတ်လေး ပစ်။ ပို့သူက timeout ပဲ မြင်ရ</td>
+</tr>
+<tr class="odd">
+<td><code>reject</code></td>
+<td>ပစ်ပြီး ICMP unreachable ပြန်ပို့</td>
+</tr>
+<tr class="even">
+<td><code>count NAME</code></td>
+<td>Counter တိုး</td>
+</tr>
+<tr class="odd">
+<td><code>log</code></td>
+<td>Router ရဲ့ memory ထဲ header မှတ် (<code>show firewall log</code>)</td>
+</tr>
+<tr class="even">
+<td><code>syslog</code></td>
+<td>Syslog ဆီ ပို့</td>
+</tr>
+<tr class="odd">
+<td><code>policer NAME</code></td>
+<td>နှုန်း ကန့်သတ်</td>
+</tr>
+<tr class="even">
+<td><code>next term</code></td>
+<td>နောက် term ကို ဆက်စစ်</td>
+</tr>
+</tbody>
+</table></div>
+<p>Internet ဘက်မှာ <code>discard</code> ကို သုံးလေ့ရှိပါတယ်။ <code>reject</code> က packet တိုင်းကို ပြန်ဖြေနေရလို့ တိုက်ခိုက်သူအတွက် အလုပ်ပိုလုပ်ပေးနေသလို ဖြစ်တတ်ပါတယ်။</p>
+<h3 id="s2-3">from ထဲက AND နဲ့ OR</h3>
+<p><code>protocol tcp</code> နဲ့ <code>destination-port 80</code> က အမျိုးအစား မတူလို့ <strong>AND</strong> ပါ။ <code>destination-port [ 80 443 ]</code> က အမျိုးအစား တူလို့ <strong>OR</strong> ပါ။ Port စစ်တိုင်း <code>protocol</code> ကိုပါ ရေးပါ။ Junos က protocol ကို အလိုအလျောက် မထည့်ပေးပါဘူး။ မရေးရင် တခြား protocol ရဲ့ byte တွေက port နံပါတ်နဲ့ တိုက်ဆိုင်ပြီး ကိုက်သွားနိုင်ပါတယ်။</p>
+<h2 id="s3"><span class="num">03</span>ပြဿနာအသစ် — ကိုယ့်ကိုယ်ကို အပြင်ပိတ်မိခြင်း</h2>
+<p>Filter ရဲ့ အောက်ဆုံးမှာ <strong>မမြင်ရတဲ့ discard</strong> ရှိပါတယ်။ ICMP ကို ပိတ်ချင်လို့ term တစ်ခုပဲ ရေးလိုက်ရင် —</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set firewall family inet filter BLOCK-PING term 1 from protocol icmp
+set firewall family inet filter BLOCK-PING term 1 then discard</code></pre></div>
+<p>ICMP တင် မဟုတ်ဘဲ <strong>အားလုံး</strong> သေသွားပါတယ်။ OSPF ပါ ပါသွားလို့ neighbor ပါ ကျပါတယ်။ ပိတ်ချင်တာ တစ်ခုပဲ ဆိုရင် အောက်ဆုံးမှာ <code>term REST then accept</code> ထည့်ရပါတယ်။</p>
+<p>ဒါကြောင့် filter နဲ့ ပတ်သက်ရင် ဒီ command တစ်ခုပဲ သုံးပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1# commit confirmed 5</code></pre></div>
+<p>ပြတ်သွားရင် ငါးမိနစ်အတွင်း သူ့ဘာသာ ပြန်ကောင်းလာပါတယ်။ ကားငှားပြီး site ကို ပြေးစရာ မလိုတော့ပါဘူး။</p>
+<h2 id="s4"><span class="num">04</span>Solution ၂ — RE ကို ကာကွယ်တဲ့ lo0 filter</h2>
+<p>Router မှာ interface ၅၀ ရှိတယ်။ SSH ကို ကန့်သတ်ဖို့ interface တိုင်းမှာ filter တပ်ရမလား။ မလိုပါဘူး။ Junos မှာ RE ဆီ သွားတဲ့ packet အားလုံးက <strong>lo0 ရဲ့ input filter</strong> ကို ဖြတ်ရပါတယ်။ ဘယ် interface ကနေ ဝင်ဝင်ပါ။</p>
+<figure><img src="images/fig-9-2.png" width="1800" height="750" alt="Where you hang the filter decides what it protects" loading="lazy"><figcaption>Where you hang the filter decides what it protects</figcaption></figure>
+<p>ဖြတ်သွားတဲ့ customer traffic ကို ဒီ filter က လုံးဝ မထိပါဘူး။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set policy-options prefix-list MGMT 10.10.10.0/24
+set policy-options prefix-list BGP-PEERS apply-path &quot;protocols bgp group &lt;*&gt; neighbor &lt;*&gt;&quot;
+
+edit firewall family inet filter PROTECT-RE
+set term SSH from source-prefix-list MGMT
+set term SSH from protocol tcp
+set term SSH from destination-port ssh
+set term SSH then accept
+
+set term BGP from source-prefix-list BGP-PEERS
+set term BGP from protocol tcp
+set term BGP from port bgp
+set term BGP then accept
+
+set term OSPF from protocol ospf
+set term OSPF then accept
+
+set term ICMP from protocol icmp
+set term ICMP then policer ICMP-1M
+set term ICMP then accept
+
+set term TCP-REPLIES from protocol tcp
+set term TCP-REPLIES from tcp-established
+set term TCP-REPLIES then accept
+
+set term REST then count re-dropped
+set term REST then log
+set term REST then discard
+top
+set interfaces lo0 unit 0 family inet filter input PROTECT-RE
+commit confirmed 5</code></pre></div>
+<p><code>ICMP-1M</code> policer ကို အောက်က Solution ၃ မှာ ရေးထားပါတယ်။ အဲဒါကို အရင်ထည့်ပါ။ မထည့်ရသေးရင် policer မရှိဘူးဆိုပြီး commit မအောင်ပါဘူး။</p>
+<p>စာကြောင်း သုံးကြောင်းက အရေးကြီးပါတယ်။</p>
+<ul>
+<li><strong><code>destination-port ssh</code></strong> — SSH မှာ <code>port</code> မသုံးပါ။ <code>port ssh</code> က source port 22 နဲ့ပါ ကိုက်ပါတယ်။</li>
+<li><strong><code>port bgp</code></strong> — BGP မှာတော့ <code>port</code> သုံးပါတယ်။ Session ကို ဘယ်ဘက်က စဖွင့်မယ်ဆိုတာ ကြိုမသိလို့ပါ။</li>
+<li><strong><code>apply-path</code></strong> — BGP neighbor အသစ် ထည့်ရင် prefix-list ထဲ သူ့ဘာသာ ဝင်သွားပါတယ်။ Filter ပြင်ဖို့ မေ့လို့ session မတက်တဲ့ ပြဿနာ မရှိတော့ပါဘူး။</li>
+</ul>
+<aside class="try">
+<p>⚠️ ဒါက <strong>စမှတ်</strong> ပါ။ Production အတွက် ပြီးပြည့်စုံတဲ့ filter မဟုတ်ပါဘူး။ ကိုယ့် router မှာ run ထားတာကို စာရင်းလုပ်ပြီး term ထပ်ထည့်ပါ — NTP၊ DNS၊ SNMP၊ RADIUS/TACACS+ ရဲ့ အဖြေတွေ၊ BFD၊ LDP၊ RSVP၊ VRRP၊ traceroute။ ပထမအကြိမ် တပ်ရင် <code>REST</code> ကို <code>discard</code> အစား <code>accept</code> နဲ့ ထားပြီး log ကို ရက်အနည်းငယ် ကြည့်ပါ။ ကျန်ခဲ့တာတွေ ပေါ်လာပါလိမ့်မယ်။</p>
+</aside>
+<h3 id="s4-1">Stateless ရဲ့ ဈေး</h3>
+<p>Firewall filter က packet တစ်ခုချင်းစီကို သီးခြား ကြည့်ပါတယ်။ အရင် packet ကို မမှတ်မိပါဘူး။ ဒါကြောင့် router ကနေ စဖွင့်တဲ့ connection ရဲ့ <strong>အဖြေ</strong> ကိုပါ ခွင့်ပြုရပါတယ်။ <code>tcp-established</code> က ACK ဒါမှမဟုတ် RST bit ပါတာကိုပဲ ကြည့်တာမို့ အတုလုပ်လို့ ရပါတယ်။ တကယ် session မှတ်စေချင်ရင် SRX လို stateful firewall လိုပါတယ်။</p>
+<h2 id="s5"><span class="num">05</span>အသုံးဝင်တဲ့ လှည့်ကွက်များ</h2>
+<p><strong>Filter နှစ်ခု ဆက်တပ်ခြင်း</strong> — အားလုံးသုံးတဲ့ filter တစ်ခုနဲ့ customer သီးသန့် filter တစ်ခုကို ပေါင်းနိုင်ပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set interfaces ge-0/0/0 unit 0 family inet filter input-list [ COMMON CUSTOMER-A ]</code></pre></div>
+<p>မမြင်ရတဲ့ discard က list ရဲ့ <strong>အဆုံးမှာ တစ်ခါပဲ</strong> ရှိပါတယ်။ ဒါပေမဲ့ <code>COMMON</code> ထဲမှာ <code>then accept</code> အကျယ်ကြီး ပါနေရင် ဒုတိယ filter ကို ဘယ်တော့မှ မရောက်ပါဘူး။</p>
+<p><strong>Term ရွှေ့ခြင်း</strong> — Policy အတိုင်းပါ။ <code>insert term A before term B</code>။</p>
+<p><strong>စစ်ဆေးခြင်း</strong></p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show firewall filter PROTECT-RE
+Filter: PROTECT-RE
+Counters:
+Name                                                Bytes              Packets
+re-dropped                                         184320                 2304
+Policers:
+Name                                                Bytes              Packets
+ICMP-1M-ICMP                                            0                    0
+
+user@R1&gt; show firewall log
+Time      Filter    Action Interface     Protocol        Src Addr         Dest Addr
+02:14:07  pfe       D      ge-0/0/0.0    TCP             203.0.113.45     192.0.2.1
+
+user@R1&gt; clear firewall filter PROTECT-RE</code></pre></div>
+<p><code>re-dropped</code> တိုးနေရင် ဘယ်သူလဲဆိုတာ log မှာ ကြည့်ပါ။ တိုက်ခိုက်သူ ဖြစ်နိုင်သလို ကိုယ်မေ့ကျန်ခဲ့တဲ့ monitoring server လည်း ဖြစ်နိုင်ပါတယ်။</p>
+<h2 id="s6"><span class="num">06</span>Solution ၃ — Policer၊ ခွင့်ပြုပေမဲ့ အကန့်အသတ်နဲ့</h2>
+<p>Ping ကို လုံးဝ ပိတ်ရင် ကိုယ်တိုင်လည်း troubleshoot လုပ်ရ ခက်ပါတယ်။ အကုန်ဖွင့်ရင် flood လာနိုင်ပါတယ်။ အလယ်လမ်းက "ရတယ်၊ ဒါပေမဲ့ 1 Mbps ထက် မပိုရ" ပါ။</p>
+<figure><img src="images/fig-9-3.png" width="1800" height="690" alt="Token bucket: bursts are fine, a steady flood is not" loading="lazy"><figcaption>Token bucket: bursts are fine, a steady flood is not</figcaption></figure>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set firewall policer ICMP-1M if-exceeding bandwidth-limit 1m
+set firewall policer ICMP-1M if-exceeding burst-size-limit 15k
+set firewall policer ICMP-1M then discard</code></pre></div>
+<p>ယူနစ် နှစ်ခု မတူတာကို သတိထားပါ။</p>
+<ul>
+<li><code>bandwidth-limit</code> — <strong>bits</strong> per second</li>
+<li><code>burst-size-limit</code> — <strong>bytes</strong></li>
+</ul>
+<h3 id="s6-1">Burst ကို ဘယ်လောက် ထားမလဲ</h3>
+<p>Speed မြင့်တဲ့ interface အတွက် စမှတ်က <strong>interface speed × 5 ms</strong> ပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>1 Gbps × 0.005 s = 5,000,000 bits = 625,000 bytes</code></pre></div>
+<p>အနည်းဆုံးကတော့ MTU ရဲ့ ၁၀ ဆ ပါ။ 1500 byte ဆိုရင် 15,000 byte။</p>
+<p><strong>သေးလွန်းရင် ဘာဖြစ်လဲ။</strong> Customer က 100 Mbps ဝယ်ထားတယ်၊ speed test မှာ 40 ပဲ ရတယ်။ Policer က မှန်တယ်၊ burst က သေးလွန်းတယ်။ TCP က packet တွေကို အစုလိုက် ပို့တတ်တော့ အစုရဲ့ အနောက်ပိုင်းတွေ ပြုတ်ပြီး TCP က အရှိန်လျှော့နေတာပါ။ ISP ticket တွေမှာ မကြာမကြာ တွေ့ရတဲ့ ပြဿနာပါ။</p>
+<p>Policer ကို နှစ်နေရာမှာ တပ်နိုင်ပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code># Interface တစ်ခုလုံးရဲ့ IPv4 traffic
+set interfaces ge-0/0/1 unit 0 family inet policer input CUST-100M
+
+# Filter term တစ်ခုထဲက traffic ပဲ
+set firewall family inet filter CUST-A term WEB then policer WEB-20M</code></pre></div>
+<p>Policer က ပိုတာကို <strong>ပစ်</strong> ပါတယ်။ တန်းစီပြီး စောင့်ခိုင်းတာက shaping ပါ။ ဒီနှစ်ခု မတူပါဘူး။</p>
+<h2 id="s7"><span class="num">07</span>ပြဿနာအသစ် — source IP အတု</h2>
+<p>Filter က “10.10.10.0/24 က လာရင် ခွင့်ပြု” လို့ ဆိုပါတယ်။ တစ်ယောက်ယောက်က အပြင်ကနေ source IP ကို <code>10.10.10.10</code> လို့ အတုရေးပြီး ပို့ရင်ကော။ Packet ပေါ်က ပို့သူလိပ်စာကို ဘယ်သူမှ မစစ်ပါဘူး။ စာအိတ်ပေါ်မှာ ကြိုက်တဲ့ လိပ်စာ ရေးလို့ရသလိုပါ။ DDoS တိုက်ခိုက်မှု အများအပြားက ဒီအားနည်းချက်ကို သုံးပါတယ်။</p>
+<h2 id="s8"><span class="num">08</span>Solution ၄ — uRPF</h2>
+<p>uRPF (unicast Reverse Path Forwarding) က မေးခွန်းတစ်ခုပဲ မေးပါတယ်။ <strong>"ဒီ source ဆီ ငါ ပြန်ပို့ရမယ်ဆိုရင် packet ဝင်လာတဲ့ ဒီ interface ကနေပဲ ပို့မှာလား။"</strong></p>
+<figure><img src="images/fig-9-4.png" width="1800" height="705" alt="uRPF asks: would I send replies back this way?" loading="lazy"><figcaption>uRPF asks: would I send replies back this way?</figcaption></figure>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set interfaces ge-0/0/1 unit 0 family inet rpf-check
+
+user@R1&gt; show interfaces ge-0/0/1.0 extensive | match RPF
+      RPF Failures: Packets: 1204, Bytes: 101136</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>စစ်ပုံ</th>
+<th>ဘယ်မှာ သုံးမလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Strict</strong> (default)</td>
+<td>Route ရှိရမယ်၊ interface လည်း တူရမယ်</td>
+<td>လမ်းတစ်ကြောင်းပဲ ရှိတဲ့ customer port</td>
+</tr>
+<tr class="even">
+<td><strong>Loose</strong></td>
+<td>Route ရှိရင် ရ၊ interface မစစ်</td>
+<td>လမ်းများတဲ့ edge</td>
+</tr>
+<tr class="odd">
+<td><strong>Strict + feasible-paths</strong></td>
+<td>Backup route ရဲ့ interface ပါ လက်ခံ</td>
+<td>Multihomed customer</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set interfaces ge-0/0/0 unit 0 family inet rpf-check mode loose
+set routing-options forwarding-table unicast-reverse-path feasible-paths</code></pre></div>
+<h3 id="s8-1">uRPF က ဖန်တီးတဲ့ ပြဿနာ သုံးခု</h3>
+<p><strong>၁။ Asymmetric routing</strong> — အသွားနဲ့ အပြန် လမ်းမတူရင် strict က တကယ့် traffic ကို ပစ်ပါတယ်။ ISP မှာ ဒါက ပုံမှန်ပါ။ Customer ဆီက BGP နဲ့ backup route ရထားရင် <code>feasible-paths</code> က ဖြေရှင်းပေးပါတယ်။</p>
+<p><strong>၂။ DHCP</strong> — Client မှာ IP မရှိသေးလို့ source က <code>0.0.0.0</code> ပါ။ Route မရှိတော့ uRPF က ပစ်ပါတယ်။ <code>fail-filter</code> က "ကျရင်တောင် ဒါကိုတော့ လွှတ်ပါ" လို့ ပြောတာပါ။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set firewall family inet filter RPF-DHCP term DHCP from source-address 0.0.0.0/32
+set firewall family inet filter RPF-DHCP term DHCP from destination-address 255.255.255.255/32
+set firewall family inet filter RPF-DHCP term DHCP then accept
+set firewall family inet filter RPF-DHCP term REST then discard
+set interfaces ge-0/0/1 unit 0 family inet rpf-check fail-filter RPF-DHCP</code></pre></div>
+<p><strong>၃။ Default route နဲ့ loose mode</strong> — MX80 နဲ့ MPC line card တွေမှာ default route ရှိနေရင် loose mode က source အားလုံးကို “route ရှိတယ်” လို့ ယူဆပါတယ်။ ဖွင့်ထားပေမဲ့ ဘာမှ မစစ်တော့တဲ့ သဘောပါ။ Full table ရထားတဲ့ router မှာတောင် static default တစ်ကြောင်း ကျန်နေမလား စစ်ပါ။</p>
+<h2 id="s9"><span class="num">09</span>ဘယ်မှာ ဘာတပ်မလဲ</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>နေရာ</th>
+<th>တပ်ရမယ့်အရာ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Router တိုင်းရဲ့ lo0</td>
+<td>PROTECT-RE (inet နဲ့ inet6 နှစ်ခုလုံး)</td>
+</tr>
+<tr class="even">
+<td>Customer port (single-homed)</td>
+<td>uRPF strict၊ policer</td>
+</tr>
+<tr class="odd">
+<td>Customer port (multihomed)</td>
+<td>uRPF strict + feasible-paths၊ ဒါမှမဟုတ် source prefix filter</td>
+</tr>
+<tr class="even">
+<td>Upstream / IX</td>
+<td>ကိုယ့် prefix ကို source လုပ်ပြီး ဝင်လာတာကို ပိတ်တဲ့ filter</td>
+</tr>
+</tbody>
+</table></div>
+<details class="book"><summary>Day One စာအုပ်နဲ့ တွဲဖတ်သူများအတွက် — မတူတဲ့ အချက်များ</summary>
+<ul>
+<li>စာအုပ်ရဲ့ RE filter က <code>port ssh</code> သုံးပါတယ်။ အဲဒီ term က router ကနေ တခြားစက်ကို SSH ထွက်တဲ့အခါ ပြန်လာတဲ့ အဖြေကိုပါ ထိပါတယ်။ ဒီမှာ <code>destination-port ssh</code> ပြောင်းထားပါတယ်။</li>
+<li>Filter ကို "တစ်ခုပဲ ခွင့်ပြု၊ ကျန်တာ ပိတ်" ပုံစံ ပြင်ရေးထားပြီး BGP၊ OSPF၊ ICMP term တွေ ထည့်ထားပါတယ်။</li>
+<li><code>apply-path</code>၊ <code>family inet6</code> သတိပေးချက်၊ burst သေးလွန်းတဲ့ customer ပြဿနာ၊ shaping နဲ့ ကွာပုံ၊ policy/filter နှိုင်းယှဉ်ဇယားနဲ့ "ဘယ်မှာ ဘာတပ်မလဲ" ဇယားက ထပ်ဖြည့်ထားတာပါ။</li>
+</ul>
+</details><h2 id="s10"><span class="num">10</span>Recap</h2>
+<p>Firewall filter က packet ကို အပေါ်ကနေ အောက် စစ်ပြီး ပထမဆုံး ကိုက်တဲ့ term မှာ ဆုံးဖြတ်ပါတယ်။ ဘာမှ မကိုက်ရင် တိတ်တိတ်လေး ပစ်ပါတယ်။ lo0 မှာ တပ်ရင် RE ကို ကာကွယ်ပြီး ဖြတ်သွားတဲ့ traffic ကို မထိပါဘူး။ Policer က ခွင့်ပြုထားတာကို နှုန်းကန့်သတ်ပါတယ်။ uRPF က source IP အတုကို ဖမ်းပါတယ်။ သုံးခုလုံးက တကယ့် traffic ကိုပါ ပစ်မိနိုင်လို့ <code>commit confirmed</code> နဲ့ပဲ တပ်ပါ။</p>
+<h2 id="s11"><span class="num">11</span>Exam essentials</h2>
+<ul>
+<li>Firewall filter = <strong>stateless</strong>။ အဆုံးမှာ implicit <strong>discard</strong>။</li>
+<li><code>then</code> မပါ ဒါမှမဟုတ် modifier ပဲ ပါ = accept။ ဆက်စစ်ချင်ရင် <code>next term</code>။</li>
+<li><code>discard</code> = တိတ်၊ <code>reject</code> = ICMP ပြန်ပို့။</li>
+<li>RE ကာကွယ်ရေး = <code>lo0 unit 0 family inet filter input</code>။</li>
+<li>Policer: bandwidth = bits/s၊ burst = bytes။ စမှတ် = speed × 5 ms၊ အနည်းဆုံး ၁၀ × MTU။</li>
+<li>uRPF strict = route + interface၊ loose = route ပဲ။</li>
+<li>DHCP အတွက် fail-filter၊ asymmetric အတွက် feasible-paths။</li>
+</ul>
+<h2 id="s12"><span class="num">12</span>Self-check</h2>
+<ol class="quiz">
+<li><p>Filter မှာ <code>term 1 from protocol icmp then discard</code> ပဲ ရှိတယ်။ HTTP ဖြတ်လို့ ရမလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မရပါ။ Implicit discard ထဲ ကျပါတယ်။</p></details></li>
+<li><p><code>term A then count X</code> ပဲ ရေးထားတယ်။ Packet ဘာဖြစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ရေတွက်ပြီး accept ဖြစ်ပါတယ်။</p></details></li>
+<li><p><code>discard</code> နဲ့ <code>reject</code> ဘာကွာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>discard က တိတ်တိတ်ပစ်တယ်။ reject က ICMP ပြန်ပို့တယ်။</p></details></li>
+<li><p>SSH ကို MGMT ကပဲ ခွင့်ပြုချင်တယ်။ Interface ၅၀ ရှိတယ်။ ဘယ်နှနေရာ တပ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>တစ်နေရာပဲ။ lo0 input။</p></details></li>
+<li><p>lo0 filter က customer ရဲ့ YouTube traffic ကို ထိမလား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မထိပါ။ Transit traffic က PFE ပေါ်မှာပဲ သွားလို့။</p></details></li>
+<li><p>RE filter တပ်ပြီး စက္ကန့် ၄၀ လောက်မှာ OSPF ကျတယ်။ ဘာမေ့ခဲ့တာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>OSPF term။ Hello မရတော့လို့ dead timer (default 40 စက္ကန့်) ကုန်သွားတာပါ။</p></details></li>
+<li><p>10 Gbps interface အတွက် 5 ms burst က ဘယ်လောက်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>6,250,000 bytes။</p></details></li>
+<li><p>Customer က 100M ဝယ်ပြီး TCP 40M ပဲ ရတယ်။ Policer ရဲ့ ဘာကို အရင်စစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>burst-size-limit</code>။</p></details></li>
+<li><p>Strict uRPF ဖွင့်ပြီး multihomed customer ရဲ့ traffic တချို့ ပျောက်တယ်။ ဘာကြောင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Asymmetric routing။ <code>feasible-paths</code> စဉ်းစားပါ။</p></details></li>
+<li><p>DHCP client တွေ IP မရတော့ဘူး။ uRPF ကို ပိတ်စရာမလိုဘဲ ဘာလုပ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>fail-filter</code> နဲ့ 0.0.0.0 → 255.255.255.255 ကို ခွင့်ပြုပါ။</p></details></li>
+<li><p>Filter မှာ <code>prefix-list 10.0.0.0/8</code> က 10.5.5.5 ကို ကိုက်လား။ Routing policy မှာ 10.5.5.0/24 ကို ကိုက်လား။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Filter မှာ ကိုက်ပါတယ်။ Policy ရဲ့ <code>from prefix-list</code> မှာ မကိုက်ပါ (exact)။</p></details></li>
+<li><p>IPv4 filter ပဲ lo0 မှာ တပ်ထားတယ်။ IPv6 SSH ဘာဖြစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ပွင့်နေပါတယ်။ <code>family inet6</code> filter လိုပါတယ်။</p></details></li>
+<li><p>ဒီ lesson က config အားလုံးကို ဘယ် commit နဲ့ တပ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>commit confirmed</code>။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Chapter 8။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/8.Troubleshooting-Routing-Policy/"><span>← Lesson 8</span>Troubleshooting Routing Policy</a><a class="next" href="/training/JNCIA-Exam-Preparation/10.Virtual-Lab/"><span>Lesson 10 →</span>Virtual Lab</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 9 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(9);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(9)?d.filter(n=>n!==9):[...d,9];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>

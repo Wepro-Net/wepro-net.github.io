@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>Lesson 5 – Operational Monitoring and Maintenance — JNCIA-Junos (မြန်မာ)</title>
+<meta name="description" content="“Internet နှေးတယ်” ဆိုတဲ့ ဖုန်းတစ်ကောလ်ကို မေးခွန်း ၅ ခုနဲ့ အဖြေရှာပြီး upgrade လုပ်တဲ့ညအထိ။">
+<meta property="og:title" content="Lesson 5 – Operational Monitoring and Maintenance">
+<meta property="og:description" content="“Internet နှေးတယ်” ဆိုတဲ့ ဖုန်းတစ်ကောလ်ကို မေးခွန်း ၅ ခုနဲ့ အဖြေရှာပြီး upgrade လုပ်တဲ့ညအထိ။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+
+article a{color:var(--accent)}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.pre{position:relative}.pre button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;line-height:1.5;padding:4px 12px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.pre button:focus-visible,.fin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pre pre{padding-top:46px}
+aside.try p{margin:0}
+details.book{border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:2.2em 0}details.book summary{cursor:pointer;font-weight:700;color:var(--navy)}details.book ul{margin-top:12px}
+ul.task-list,ul.contains-task-list{list-style:none;padding-left:0}ul.task-list input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--accent)}
+.fin{font:inherit;font-weight:700;font-size:16px;min-height:44px;margin-top:36px;padding:6px 22px;border-radius:999px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}.fin.on{background:#1E7F55;border-color:#1E7F55;color:#fff}
+.hero .mod{display:block;font-size:15px;opacity:.8;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/JNCIA-Exam-Preparation/">← Lesson အားလုံး</a>
+<span class="pill">JNCIA-Junos · Lesson 5</span>
+<h1>Operational Monitoring and Maintenance</h1>
+<p class="lede">“Internet နှေးတယ်” ဆိုတဲ့ ဖုန်းတစ်ကောလ်ကို မေးခွန်း ၅ ခုနဲ့ အဖြေရှာပြီး upgrade လုပ်တဲ့ညအထိ။</p><span class="mod">Exam objective — Operational Monitoring and Maintenance</span>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Pain — “Internet နှေးတယ်” ဆိုတဲ့ ဖုန်းတစ်ကောလ်</a></li><li><a href="#s2">မစခင် — အချိန်တံဆိပ် အရင်ဖွင့်ပါ</a></li><li><a href="#s3">မေးခွန်း ၁ — Box ကိုယ်တိုင် ကျန်းမာရဲ့လား</a><ul><li><a href="#s3-1">Process crash ဖြစ်ခဲ့လား</a></li></ul></li><li><a href="#s4">မေးခွန်း ၂ — Link က up လား၊ သန့်လား</a><ul><li><a href="#s4-1">Fiber ဆိုရင် အလင်းကို ကြည့်ပါ</a></li></ul></li><li><a href="#s5">မေးခွန်း ၃ — အခု ဖြစ်နေတာလား၊ မနှစ်က ဖြစ်ခဲ့တာလား</a></li><li><a href="#s6">မေးခွန်း ၄ — Protocol packet တွေ ရောက်လာလား</a><ul><li><a href="#s6-1">နာမည်တူနေတဲ့ command ၄ ခု</a></li></ul></li><li><a href="#s7">မေးခွန်း ၅ — အဆုံးထိ ရောက်လား</a><ul><li><a href="#s7-1">Ping ကို ရိုးရိုး မသုံးပါနဲ့</a></li><li><a href="#s7-2">Traceroute နဲ့ telnet</a></li><li><a href="#s7-3">Customer မတိုင်ခင် သိချင်ရင် — RPM</a></li></ul></li><li><a href="#s8">ဘယ်သူ ဘာလုပ်သွားလဲ</a></li><li><a href="#s9">Maintenance — upgrade လုပ်တဲ့ည</a><ul><li><a href="#s9-1">Version နံပါတ် ဖတ်နည်း</a></li><li><a href="#s9-2">လုပ်ငန်းစဉ်</a></li><li><a href="#s9-3">ပြဿနာအသစ် — reboot လုပ်တိုင်း customer ပြတ်ရမလား</a></li><li><a href="#s9-4">ပိတ်မယ်၊ ဖွင့်မယ်</a></li><li><a href="#s9-5">Root password မေ့သွားရင်</a></li></ul></li><li><a href="#s10">Recap</a></li><li><a href="#s11">Exam essentials</a></li><li><a href="#s12">Self-check</a></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Pain — “Internet နှေးတယ်” ဆိုတဲ့ ဖုန်းတစ်ကောလ်</h2>
+<p>ကြာသပတေးနေ့ ညနေ။ Customer က "နှေးတယ်" လို့ပဲ ပြောပါတယ်။ Router ထဲ ဝင်ပြီး <code>show interfaces extensive</code> ရိုက်လိုက်တော့ စာကြောင်း ရာချီ ထွက်လာတယ်။ Drops 8,412 ဆိုတာကို တွေ့တယ်။ "ဒါပဲ တရားခံ" လို့ ထင်ပြီး SFP လဲလိုက်တယ်။ နှေးနေတုန်းပဲ။</p>
+<p>ဘာမှားသွားတာလဲ။ အဲဒီ counter က router စဖွင့်တဲ့ တစ်နှစ်လုံး စုလာတာ။ ဒီည ဖြစ်တာ မဟုတ်ဘူး။</p>
+<p>Junos မှာ command မရှိလို့ ခက်တာ မဟုတ်ပါဘူး။ <strong>ဘယ်မေးခွန်းကို ဘယ် command က ဖြေပေးလဲ</strong> မသိလို့ ခက်တာပါ။ ဒီ lesson မှာ command စာရင်း ကျက်မှာ မဟုတ်ဘဲ မေးခွန်း ၅ ခုကို အောက်ကနေ အပေါ် တက်မေးသွားပါမယ်။</p>
+<figure><img src="images/fig-5-1.png" width="1800" height="780" alt="Work upward: each step answers one question" loading="lazy"><figcaption>Work upward: each step answers one question</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>မစခင် — အချိန်တံဆိပ် အရင်ဖွင့်ပါ</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; set cli timestamp
+user@R1&gt; set cli screen-length 0
+user@R1&gt; set cli idle-timeout 30</code></pre></div>
+<p><code>set cli timestamp</code> က command output တိုင်းရဲ့ ထိပ်မှာ အချိန်ကို ပြပေးပါတယ်။ Case ဖွင့်တဲ့အခါ JTAC က ဒါကို တောင်းလေ့ရှိပါတယ်။ "ဘယ်အချိန်က ဘယ်လိုဖြစ်နေလဲ" ကို နောက်မှ ပြန်ချိတ်လို့ ရအောင်ပါ။ <code>set cli ...</code> တွေက လက်ရှိ session အတွက်ပဲ သက်ရောက်ပါတယ်။ အမြဲတမ်း လိုချင်ရင် login class ထဲမှာ ထားပါ (Lesson 4)။</p>
+<h2 id="s3"><span class="num">03</span>မေးခွန်း ၁ — Box ကိုယ်တိုင် ကျန်းမာရဲ့လား</h2>
+<p>Routing ကို စစ်မနေခင် alarm အရင်ကြည့်ပါ။ Power supply တစ်လုံး သေနေတာကို OSPF ထဲမှာ ရှာလို့ ဘယ်တော့မှ မတွေ့ပါဘူး။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show system alarms
+user@R1&gt; show chassis alarms
+user@R1&gt; show chassis environment
+user@R1&gt; show chassis routing-engine
+user@R1&gt; show chassis fpc
+user@R1&gt; show chassis hardware
+user@R1&gt; show chassis craft-interface</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>သိချင်တာ</th>
+<th>Command</th>
+<th>ဘာကို ကြည့်ရမလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>တစ်ခုခု ပျက်နေလား</td>
+<td><code>show system alarms</code></td>
+<td>Major (နီ) လား၊ Minor (ဝါ) လား</td>
+</tr>
+<tr class="even">
+<td>ပူနေလား၊ ပန်ကာ လည်လား</td>
+<td><code>show chassis environment</code></td>
+<td>Status <code>OK</code></td>
+</tr>
+<tr class="odd">
+<td>RE အလုပ်ရှုပ်နေလား</td>
+<td><code>show chassis routing-engine</code></td>
+<td>Idle %၊ memory၊ uptime၊ last reboot reason</td>
+</tr>
+<tr class="even">
+<td>Line card တက်လား</td>
+<td><code>show chassis fpc</code></td>
+<td><code>Online</code>၊ CPU၊ heap</td>
+</tr>
+<tr class="odd">
+<td>ဘယ် SFP တပ်ထားလဲ</td>
+<td><code>show chassis hardware</code></td>
+<td>Xcvr အမျိုးအစား၊ serial</td>
+</tr>
+<tr class="even">
+<td>Site ကို မသွားဘဲ LED ကြည့်ချင်</td>
+<td><code>show chassis craft-interface</code></td>
+<td>FPC၊ PS၊ fan LED</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Alarm ကို ဖျက်လို့ မရပါဘူး။</strong> အကြောင်းရင်းကို ပြင်မှ ပျောက်ပါတယ်။ “Rescue configuration is not set” ဆိုတဲ့ minor alarm ကို <code>request system configuration rescue save</code> နဲ့ ပြင်တာက အလွယ်ဆုံး ဥပမာပါ။</p>
+<p>လိုချင်ရင် link down ကိုပါ alarm တက်အောင် လုပ်လို့ရပါတယ် — <code>set chassis alarm ethernet link-down yellow</code>။ ဒါပေမဲ့ customer port တွေ အများကြီးရှိရင် alarm တွေ ရောင်စုံ ဖြစ်နေပြီး အရေးကြီးတာကို မမြင်တော့ပါဘူး။ သတိထားသုံးပါ။</p>
+<h3 id="s3-1">Process crash ဖြစ်ခဲ့လား</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show system core-dumps
+user@R1&gt; show system processes extensive | match &quot;rpd|chassisd|mgd&quot;
+user@R1&gt; show system uptime</code></pre></div>
+<p>Core file တွေ့ရင် ဖျက်မပစ်ပါနဲ့။ ဖြစ်တဲ့ အချိန်၊ အဲဒီမတိုင်ခင် ဘာလုပ်ခဲ့လဲ ဆိုတာနဲ့တကွ JTAC ကို ပေးပါ။</p>
+<h2 id="s4"><span class="num">04</span>မေးခွန်း ၂ — Link က up လား၊ သန့်လား</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show interfaces terse ge-*
+Interface       Admin Link Proto  Local            Remote
+ge-0/0/2        down  down
+ge-0/0/2.0      up    down inet   192.168.3.1/24
+ge-0/0/3        up    up
+ge-0/0/3.0      down  up   inet   192.168.4.1/24</code></pre></div>
+<p>Column နှစ်ခုက မေးခွန်းနှစ်ခုကို ဖြေပါတယ်။ <strong>Admin</strong> = လူက ပိတ်ထားလား။ <strong>Link</strong> = မီးလာလား။</p>
+<figure><img src="images/fig-5-2.png" width="1800" height="600" alt="Admin down or Link down? Read both columns" loading="lazy"><figcaption>Admin down or Link down? Read both columns</figcaption></figure>
+<p>Admin down တွေ့ရင် ကြိုးကို မစစ်ပါနဲ့။ တစ်ယောက်ယောက်က တမင် ပိတ်ထားတာပါ။ <code>show system commit</code> နဲ့ ဘယ်သူလဲ ရှာပါ။ Admin up ဖြစ်ပြီး Link down ဆိုမှ ကြိုး၊ SFP၊ တစ်ဖက်စက်ကို စစ်ပါ။</p>
+<p><code>unit 0</code> ကို disable လုပ်ထားရင် port မီးက လင်းနေတုန်းပါ။ ဒါပေမဲ့ အဲဒီ IP ရဲ့ route တွေ ပျောက်သွားပြီ။ “Link up ပဲ၊ ဘာလို့ ping မရလဲ” ဆိုတဲ့ ပြဿနာရဲ့ အဖြေ တစ်ခုပါ။</p>
+<h3 id="s4-1">Fiber ဆိုရင် အလင်းကို ကြည့်ပါ</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show interfaces diagnostics optics xe-0/0/1
+user@R1&gt; show chassis pic fpc-slot 0 pic-slot 0
+user@R1&gt; show interfaces xe-0/0/1 extensive | match &quot;error|drop|flap|CRC&quot;</code></pre></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Counter</th>
+<th>မကြာခဏ အဓိပ္ပာယ်</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CRC / framing errors</td>
+<td>ကြိုး၊ SFP၊ အလင်းအား၊ fiber ညစ်ပတ်တာ</td>
+</tr>
+<tr class="even">
+<td>Carrier transitions</td>
+<td>Link အတက်အကျ ဖြစ်ခဲ့တဲ့ အကြိမ်</td>
+</tr>
+<tr class="odd">
+<td>Output drops</td>
+<td>ထွက်တဲ့ဘက် ပြည့်ကျပ် (congestion)</td>
+</tr>
+<tr class="even">
+<td>Broadcast တဟုန်ထိုး တက်</td>
+<td>Layer 2 loop ဖြစ်နိုင်</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5"><span class="num">05</span>မေးခွန်း ၃ — အခု ဖြစ်နေတာလား၊ မနှစ်က ဖြစ်ခဲ့တာလား</h2>
+<p>အစက pain ကို ဒီနေရာမှာ ဖြေရှင်းပါမယ်။ ဂဏန်းတစ်ခုတည်းက ဇာတ်လမ်းကို မပြောပြနိုင်ပါဘူး။ <strong>ဂဏန်း တက်နေလား</strong> က ပြောပြပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; clear interfaces statistics xe-0/0/1
+user@R1&gt; show interfaces xe-0/0/1 extensive | match &quot;errors|drops&quot; | refresh 5
+user@R1&gt; monitor interface xe-0/0/1
+user@R1&gt; monitor interface traffic</code></pre></div>
+<p><code>monitor interface xe-0/0/1</code> မှာ <code>Current delta</code> column က ဖွင့်ထားတဲ့အချိန်ကစပြီး တက်လာတာကိုပဲ ပြပါတယ်။ Counter ကို မဖျက်ဘဲ အဖြေရပါတယ်။ <code>monitor interface traffic</code> က port အားလုံးကို တစ်ပြိုင်နက် ပြလို့ “traffic က ဘယ် port ကနေ ထွက်နေလဲ” ကို ၅ စက္ကန့်အတွင်း သိရပါတယ်။ <code>b</code> နှိပ်ရင် bps၊ <code>q</code> နှိပ်ရင် ထွက်ပါတယ်။</p>
+<aside class="try">
+<p>⚠️ <code>clear interfaces statistics</code> ကို interface နာမည် မထည့်ဘဲ ရိုက်ရင် port အားလုံး ပြန်စသွားပါတယ်။ NMS graph တွေ ရုတ်တရက် ထိုးကျသွားနိုင်လို့ နာမည် အမြဲထည့်ပါ။</p>
+</aside>
+<h2 id="s6"><span class="num">06</span>မေးခွန်း ၄ — Protocol packet တွေ ရောက်လာလား</h2>
+<p>Link up၊ error မရှိ။ ဒါပေမဲ့ OSPF neighbor မတက်ဘူး။ အခု ကြိုးပေါ်က packet ကို ကိုယ်တိုင် နားထောင်ပါမယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; monitor traffic interface ge-0/0/2 matching &quot;proto 89&quot; no-resolve
+In  IP 10.100.15.2 &gt; 224.0.0.5: OSPFv2, Hello, length 60
+Out IP 10.100.15.1 &gt; 224.0.0.5: OSPFv2, Hello, length 60</code></pre></div>
+<p><code>In</code> ရော <code>Out</code> ရော တွေ့ရင် packet အသွားအလာ ကောင်းပါတယ်။ Area၊ hello timer၊ MTU၊ authentication ကို <code>extensive</code> နဲ့ ဆက်ကြည့်ပါ။ <code>Out</code> ပဲ တွေ့ရင် တစ်ဖက်က မပို့တာ သို့မဟုတ် လမ်းမှာ ပျောက်တာပါ။</p>
+<figure><img src="images/fig-5-3.png" width="1800" height="645" alt="monitor traffic only sees what touches the RE" loading="lazy"><figcaption>monitor traffic only sees what touches the RE</figcaption></figure>
+<p><strong>အကြီးဆုံး နားလည်မှုလွဲတာ</strong> ဒီမှာပါ။ Customer ရဲ့ YouTube packet ကို <code>monitor traffic</code> နဲ့ ဖမ်းလို့ <strong>မမြင်ရပါဘူး</strong>။ <a href="/training/JNCIA-Exam-Preparation/2.Junos-OS-Fundamentals/">Lesson 2</a> က RE နဲ့ PFE ကို ပြန်သတိရပါ။ ဒီ tool က RE ပေါ်မှာ run ပါတယ်။ Transit packet က RE ဆီ မတက်ပါဘူး။ မမြင်ရတာက packet မရှိလို့ မဟုတ်ပါဘူး။ Transit ကို ကြည့်ချင်ရင် port mirroring၊ sampling ဒါမှမဟုတ် firewall filter ရဲ့ <code>count</code> (Lesson 9) ကို သုံးပါ။</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Filter ဥပမာ</th>
+<th>ဘာဖမ်းလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>matching "icmp"</code></td>
+<td>Ping</td>
+</tr>
+<tr class="even">
+<td><code>matching "tcp &amp;&amp; port 179"</code></td>
+<td>BGP</td>
+</tr>
+<tr class="odd">
+<td><code>matching "udp &amp;&amp; port 123"</code></td>
+<td>NTP</td>
+</tr>
+<tr class="even">
+<td><code>matching "host 10.1.1.2"</code></td>
+<td>Host တစ်ခု</td>
+</tr>
+</tbody>
+</table></div>
+<p>ဒီမှာ <code>| match</code> မဟုတ်ဘဲ <code>matching</code> ကို သုံးရပါတယ်။ စကားလုံး နှစ်ခုကျော်ရင် quote ထည့်ပါ။ Interface မထည့်ရင် management port ကိုပဲ နားထောင်ပါတယ်။ Wireshark နဲ့ ကြည့်ချင်ရင် <code>write-file bgp.pcap count 200</code> ထည့်ပါ (version အလိုက် hidden ဖြစ်နိုင်ပါတယ်)။ <code>count</code> မထည့်ရင် disk ပြည့်သွားနိုင်ပါတယ်။</p>
+<h3 id="s6-1">နာမည်တူနေတဲ့ command ၄ ခု</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>ဘာပေးလဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>show interfaces X extensive</code></td>
+<td>အခိုက်အတန့် ဓာတ်ပုံ</td>
+</tr>
+<tr class="even">
+<td><code>monitor interface X</code></td>
+<td>Port တစ်ခုရဲ့ live counter</td>
+</tr>
+<tr class="odd">
+<td><code>monitor interface traffic</code></td>
+<td>Port အားလုံးရဲ့ live counter</td>
+</tr>
+<tr class="even">
+<td><code>monitor traffic interface X</code></td>
+<td>Packet အစစ် (RE traffic သာ)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s7"><span class="num">07</span>မေးခွန်း ၅ — အဆုံးထိ ရောက်လား</h2>
+<h3 id="s7-1">Ping ကို ရိုးရိုး မသုံးပါနဲ့</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; ping 10.10.1.2 rapid count 100
+user@R1&gt; ping 10.10.1.2 source 10.255.0.1
+user@R1&gt; ping 10.10.1.2 size 1472 do-not-fragment
+user@R1&gt; ping 10.10.1.2 routing-instance CUST-A</code></pre></div>
+<ul>
+<li><strong>source</strong> — default မှာ ထွက်တဲ့ port ရဲ့ IP ကို သုံးပါတယ်။ Loopback ကနေ ping မရရင် တစ်ဖက်က သင့် loopback ဆီ ပြန်လမ်း မသိတာပါ။ iBGP မတက်တဲ့ ပြဿနာကို ဒီ ping တစ်ချက်နဲ့ ရှာတွေ့တတ်ပါတယ်။</li>
+<li><strong>size + do-not-fragment</strong> — MTU စစ်တာပါ။ 1472 + ICMP 8 + IP 20 = 1500။ အသေးက ရပြီး အကြီးက မရရင် MTU ပြဿနာပါ။</li>
+<li><strong>routing-instance</strong> — VRF ထဲက customer ကို စစ်ရင် မထည့်မဖြစ်ပါ။ မထည့်ရင် inet.0 ထဲမှာ သွားရှာပါလိမ့်မယ်။</li>
+</ul>
+<h3 id="s7-2">Traceroute နဲ့ telnet</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; traceroute 192.168.254.1 no-resolve
+user@R1&gt; traceroute monitor 192.168.254.1
+user@R1&gt; telnet 192.168.254.1 port 443</code></pre></div>
+<p><code>* * *</code> တွေ့တိုင်း ပျက်တာ မဟုတ်ပါဘူး။ အလယ်က router က ပြန်မဖြေတာ၊ firewall က ပိတ်ထားတာလည်း ဖြစ်နိုင်ပါတယ်။ နောက်က hop တွေ ဆက်ပေါ်နေရင် စိတ်မပူပါနဲ့။</p>
+<p><code>telnet X port Y</code> က port ဖွင့်မဖွင့် စစ်တဲ့ အမြန်နည်းပါ။ <code>Connected</code> = ဖွင့်ထားတယ်။ <code>Connection refused</code> = host ကို ရောက်တယ်၊ service မရှိဘူး။ Timeout = လမ်းမှာ ပျောက်တယ် (filter ဖြစ်နိုင်)။</p>
+<h3 id="s7-3">Customer မတိုင်ခင် သိချင်ရင် — RPM</h3>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set services rpm probe NOC test UPSTREAM-A probe-type icmp-ping
+set services rpm probe NOC test UPSTREAM-A target address 192.0.2.1
+set services rpm probe NOC test UPSTREAM-A probe-count 5
+set services rpm probe NOC test UPSTREAM-A probe-interval 5
+set services rpm probe NOC test UPSTREAM-A test-interval 60</code></pre></div>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show services rpm probe-results owner NOC</code></pre></div>
+<p>Router က ကိုယ်တိုင် ပုံမှန် ping ပြီး RTT၊ jitter၊ loss ကို မှတ်ထားပေးပါတယ်။ ပုံမှန်တန်ဖိုး (baseline) သိထားမှ "နှေးတယ်" ကို ဂဏန်းနဲ့ ပြောနိုင်ပါတယ်။</p>
+<h2 id="s8"><span class="num">08</span>ဘယ်သူ ဘာလုပ်သွားလဲ</h2>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>user@R1&gt; show system users
+user@R1&gt; show system commit
+user@R1&gt; show configuration | compare rollback 1
+user@R1&gt; request system logout user aung terminal pts/0</code></pre></div>
+<p>အားလုံး ကောင်းနေတာ ရုတ်တရက် ပျက်ရင် ပထမဆုံး <code>show system commit</code> ကြည့်ပါ။ ပြဿနာ အများစုက "မနေ့က ပြောင်းလိုက်တာ" နဲ့ ဆက်စပ်နေတတ်ပါတယ်။</p>
+<h2 id="s9"><span class="num">09</span>Maintenance — upgrade လုပ်တဲ့ည</h2>
+<h3 id="s9-1">Version နံပါတ် ဖတ်နည်း</h3>
+<p><code>19.4R1.10</code> ဆိုရင် 19 = 2019 ခုနှစ်၊ 4 = စတုတ္ထ quarter၊ R1 = ပထမဆုံး customer release၊ 10 = build နံပါတ်ပါ။ R2၊ R3 တွေက bug ပြင်ထားတဲ့ maintenance release တွေပါ။ Production အတွက် အသစ်ဆုံးကို မရွေးဘဲ <strong>JTAC recommended release</strong> ကို ကြည့်ပါ။</p>
+<h3 id="s9-2">လုပ်ငန်းစဉ်</h3>
+<ol type="1">
+<li><code>show system storage</code> — <code>/var/tmp</code> မှာ နေရာ လောက်လား။ မလောက်ရင် <code>request system storage cleanup dry-run</code> နဲ့ ဘာဖျက်မလဲ အရင်ကြည့်ပါ။</li>
+<li>Backup လုပ်ပါ — rescue config ကို save လုပ်ပြီး config ကို အပြင် server ဆီ ကူးပါ။</li>
+<li>Image ကို <code>/var/tmp/</code> ထဲ ကူးပြီး checksum တိုက်စစ်ပါ — <code>file checksum sha-256 /var/tmp/&lt;image&gt;</code>။</li>
+<li><code>request system software add /var/tmp/&lt;image&gt; reboot</code> (VM host ပါတဲ့ MX အသစ်တွေမှာ <code>request vmhost software add</code>)။</li>
+<li><code>show version</code>၊ <code>show system alarms</code>၊ neighbor တွေ၊ route အရေအတွက်ကို upgrade မတိုင်ခင်က ဂဏန်းနဲ့ တိုက်ပါ။</li>
+</ol>
+<h3 id="s9-3">ပြဿနာအသစ် — reboot လုပ်တိုင်း customer ပြတ်ရမလား</h3>
+<p>RE နှစ်ခုရှိရင် လမ်းရှိပါတယ်။</p>
+<div class="pre"><button type="button">Copy</button><pre tabindex="0"><code>set chassis redundancy graceful-switchover
+set routing-options nonstop-routing
+set system commit synchronize</code></pre></div>
+<p><strong>GRES</strong> က kernel နဲ့ interface အခြေအနေကို backup RE ဆီ ကူးထားပါတယ်။ <strong>NSR</strong> က routing protocol အခြေအနေကိုပါ ကူးထားလို့ neighbor တွေက RE ပြောင်းသွားတာကို မသိလိုက်ပါဘူး။ နှစ်ခုလုံးရှိရင် <strong>ISSU</strong> (<code>request system software in-service-upgrade</code>) နဲ့ traffic အနည်းဆုံး ထိပြီး upgrade လုပ်နိုင်ပါတယ်။ Platform နဲ့ version အားလုံး မရလို့ support ရှိမရှိ အရင်စစ်ပါ။ <code>show task replication</code> မှာ <code>Complete</code> ဖြစ်မှ စပါ။</p>
+<h3 id="s9-4">ပိတ်မယ်၊ ဖွင့်မယ်</h3>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>ဘာလုပ်လဲ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>request system reboot</code></td>
+<td>ပြန်ဖွင့်</td>
+</tr>
+<tr class="even">
+<td><code>request system reboot at 02:00</code></td>
+<td>အချိန်ချိန်း (<code>clear system reboot</code> နဲ့ ဖျက်)</td>
+</tr>
+<tr class="odd">
+<td><code>request system halt</code></td>
+<td>OS ရပ်၊ power ကျန်</td>
+</tr>
+<tr class="even">
+<td><code>request system power-off</code></td>
+<td>လုံးဝပိတ်။ Site ကို သွားမှ ပြန်ဖွင့်လို့ရ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Power ကြိုးကို တန်းမဆွဲပါနဲ့။ ဖွင့်ထားတဲ့ ဖိုင်တွေ ပျက်ပြီး နောက်တစ်ခါ boot တက်ရင် filesystem check နဲ့ ကြာသွားပါတယ်။</p>
+<h3 id="s9-5">Root password မေ့သွားရင်</h3>
+<p>Console ချိတ်ပြီး boot တက်နေတုန်း spacebar နှိပ်ပါ။ <code>loader&gt;</code> မှာ <code>boot -s</code>၊ ပြီးရင် <code>recovery</code> ရိုက်ပါ။ CLI ပေါ်လာရင် password အသစ် သတ်မှတ်၊ commit၊ reboot လုပ်ပါ။ အဆင့်တွေက platform အလိုက် ကွာနိုင်ပါတယ်။ ဒါက console ရနေတဲ့သူတိုင်း box ကို ပိုင်နိုင်တယ် ဆိုတဲ့ သတိပေးချက်လည်း ဖြစ်ပါတယ်။ Rack ကို သော့ခတ်ပါ။</p>
+<details class="book"><summary>Day One စာအုပ်နဲ့ တွဲဖတ်သူများအတွက် — မတူတဲ့ အချက်များ</summary>
+<ul>
+<li>စာအုပ်က RPM ကို SRX သီးသန့်လို့ ရေးထားပါတယ်။ <a href="https://www.juniper.net/documentation/us/en/software/junos/flow-monitoring/topics/concept/real-time-performance-monitoring-overview.html">Juniper documentation</a> အရ ACX၊ MX၊ PTX၊ EX၊ QFX မှာလည်း ရပါတယ်။</li>
+<li>စာအုပ်က traceroute မရတာကို ICMP ECHO_REQUEST မဖြေလို့လို့ ရှင်းထားပါတယ်။ Junos traceroute က default အနေနဲ့ UDP probe ပို့ပြီး ICMP time exceeded / port unreachable ကို စောင့်တာပါ။</li>
+<li><code>set cli width-length 0</code> ဆိုတာ မရှိပါဘူး။ <code>set cli screen-width</code> ပါ။ <code>show chassis fpc-status</code> ကလည်း <code>show chassis fpc pic-status</code> ဖြစ်ရပါမယ်။</li>
+<li>စာအုပ်က <code>monitor interface traffic</code> ရဲ့ ဥပမာမှာ <code>monitor interface ge-0/0/0</code> လို့ ပုံနှိပ်မှားထားပါတယ်။</li>
+<li>GRES ဆိုတာ traffic forwarding ကို မပြတ်စေတာပါ။ Neighbor တွေ မပြတ်ဖို့က NSR (သို့မဟုတ် graceful restart) လိုပါတယ်။</li>
+</ul>
+</details><h2 id="s10"><span class="num">10</span>Recap</h2>
+<p>Troubleshooting က အောက်ကနေ အပေါ် တက်တာပါ။ Box ကျန်းမာလား၊ link up လား၊ error က အခုဖြစ်တာလား၊ protocol packet ရောက်လား၊ အဆုံးထိ ရောက်လား။ Counter တစ်ခုတည်းကို မယုံဘဲ တက်မတက် ကြည့်ပါ။ <code>monitor traffic</code> က RE traffic ကိုပဲ မြင်တယ်ဆိုတာ မမေ့ပါနဲ့။ ရုတ်တရက် ပျက်ရင် <code>show system commit</code> ကို အရင်ကြည့်ပါ။</p>
+<h2 id="s11"><span class="num">11</span>Exam essentials</h2>
+<ul>
+<li>Admin = config နဲ့ ပိတ်မပိတ်၊ Link = physical အခြေအနေ။</li>
+<li>Alarm ကို ဖျက်လို့မရ၊ အကြောင်းရင်း ပြင်မှ ပျောက်။ Major = red၊ minor = yellow။</li>
+<li><code>monitor traffic</code> = exception traffic သာ၊ interface မထည့်ရင် management port။</li>
+<li><code>ping source / size / do-not-fragment / routing-instance</code>။</li>
+<li>Version = year.quarter R-release . build။</li>
+<li>ISSU လိုအပ်ချက် = RE ၂ ခု + GRES + NSR။</li>
+<li><code>request system halt</code> က power ကျန်၊ <code>power-off</code> က လုံးဝပိတ်။</li>
+</ul>
+<h2 id="s12"><span class="num">12</span>Self-check</h2>
+<ol class="quiz">
+<li><p>Admin up၊ Link down ဆိုရင် ဘာကို စစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ကြိုး၊ SFP၊ တစ်ဖက်စက်။</p></details></li>
+<li><p>Physical က up/up၊ logical unit 0 က Admin down။ ဘာဖြစ်နေလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Unit 0 ကို config နဲ့ disable လုပ်ထားလို့ IP နဲ့ route တွေ ပျောက်နေတာ။</p></details></li>
+<li><p>CRC error 12,000 တွေ့တယ်။ ပထမဆုံး ဘာလုပ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>တက်နေဆဲလား စစ်မယ်။ <code>monitor interface</code> ဒါမှမဟုတ် clear ပြီး refresh။</p></details></li>
+<li><p>Customer A က B ကို သွားတဲ့ HTTP packet ကို <code>monitor traffic</code> နဲ့ မမြင်ရတာ ဘာကြောင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Transit traffic က RE ဆီ မတက်လို့။</p></details></li>
+<li><p>BGP packet ပဲ ဖမ်းမယ့် command ရေးပါ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>monitor traffic interface ge-0/0/0 matching "tcp &amp;&amp; port 179" no-resolve</code>။</p></details></li>
+<li><p>Ping အသေး ရ၊ 1472 DF မရ။ ဘာဖြစ်နိုင်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>လမ်းကြောင်းပေါ်မှာ MTU ငယ်တဲ့ link ရှိနေတာ။</p></details></li>
+<li><p>iBGP loopback session မတက်ဘူး။ ဘယ် ping နဲ့ စစ်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>ping &lt;peer-lo0&gt; source &lt;own-lo0&gt;</code>။</p></details></li>
+<li><p><code>telnet X port 443</code> က <code>Connection refused</code>။ ဘာကို ပြောတာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Host ကို ရောက်တယ်၊ အဲဒီ port မှာ service မရှိဘူး။</p></details></li>
+<li><p>Alarm ကို ဘယ် command နဲ့ ဖျက်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>မရပါ။ အကြောင်းရင်းကို ပြင်ရမယ်။</p></details></li>
+<li><p>21.2R3 က R1 နဲ့ ဘာကွာလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>R3 က bug fix တွေ ပါတဲ့ နောက်ပိုင်း maintenance release။</p></details></li>
+<li><p>GRES ရှိပြီး NSR မရှိရင် RE ပြောင်းတဲ့အခါ neighbor တွေ ဘာဖြစ်နိုင်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>Forwarding ဆက်သွားနိုင်ပေမဲ့ protocol session တွေ ပြန်စရနိုင်တယ်။</p></details></li>
+<li><p>မနေ့ညက ကောင်း၊ ဒီမနက် ပျက်။ ပထမဆုံး ဘာရိုက်မလဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p><code>show system commit</code>၊ ပြီးရင် <code>show configuration | compare rollback 1</code>။</p></details></li>
+<li><p>Site မသွားနိုင်တဲ့ router ကို <code>power-off</code> ဘာကြောင့် မလုပ်သင့်လဲ။</p><details><summary>အဖြေကြည့်ရန်</summary><p>ပြန်ဖွင့်ဖို့ လူကိုယ်တိုင် သွားရလို့။</p></details></li>
+</ol>
+<button class="fin" id="fin" type="button">ဒီ lesson ပြီးပြီလို့ မှတ်မယ်</button>
+<p class="source">ကိုးကား — Day One: Beginner’s Guide to Learning Junos (Juniper Networks Books, 2020), Chapter 4။ Output တွေက နမူနာပါ။</p>
+<nav class="pn"><a class="prev" href="/training/JNCIA-Exam-Preparation/4.Configuration-Basics/"><span>← Lesson 4</span>Configuration Basics</a><a class="next" href="/training/JNCIA-Exam-Preparation/6.Routing-Fundamentals/"><span>Lesson 6 →</span>Routing Fundamentals</a></nav>
+</article>
+</div>
+<footer>JNCIA-Junos · Lesson 5 · <a href="/training/JNCIA-Exam-Preparation/">Lesson အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+
+document.querySelectorAll('.pre button').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Ctrl+C သုံးပါ'}));
+document.querySelectorAll('article li input[type=checkbox]').forEach(c=>c.disabled=false);
+const fin=document.getElementById('fin'),rd=()=>{try{return JSON.parse(localStorage.getItem('jncia-done'))||[]}catch(e){return[]}},pt=()=>{const on=rd().includes(5);fin.classList.toggle('on',on);fin.setAttribute('aria-pressed',on);fin.textContent=on?'✓ ပြီးပါပြီ':'ဒီ lesson ပြီးပြီလို့ မှတ်မယ်'};
+fin.onclick=()=>{const d=rd(),x=d.includes(5)?d.filter(n=>n!==5):[...d,5];try{localStorage.setItem('jncia-done',JSON.stringify(x))}catch(e){}pt()};pt();
+</script>
+</body>
+</html>
