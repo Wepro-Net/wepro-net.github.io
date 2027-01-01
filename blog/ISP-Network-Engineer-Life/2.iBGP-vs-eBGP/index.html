@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>iBGP vs eBGP — ဘယ်အချိန်မှာ ဘာကို သုံးမလဲ — Episode-2</title>
+<meta property="og:title" content="🌐Design Perspective: iBGP vs eBGP — ဘယ်အချိန်မှာ ဘာကို သုံးမလဲ 🌐">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7;--hero:#1F3A5F;--l1:#F3F6FA;--l2:#E3EBF4;--l3:#D0DDEB;--l4:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--hero);color:#fff;padding:72px 24px 64px}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.45;margin:18px 0 14px;font-weight:800;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,2vw,20px);line-height:1.9;max-width:860px;opacity:.94;margin:0}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.7;padding-right:6px}
+nav.toc .lbl{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on,nav.toc>ol>li>a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0;overflow-wrap:break-word}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.55;color:var(--navy);margin:2em 0 .7em;padding-top:.8em;border-top:1px solid var(--line);font-weight:800}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.6;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+article ul{margin:0 0 1.2em;padding:0;list-style:none}
+article ul li{margin:.55em 0;padding-left:18px;border-left:3px solid var(--line)}
+article ul.five{display:grid;gap:10px;margin:0}
+article ul.five li{margin:0;padding:0;border:0}
+.five a{display:block;padding:10px 18px;border-radius:12px;background:var(--soft);color:var(--navy);font-weight:700;text-decoration:none}
+.five a:hover{color:var(--accent)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+figure{margin:28px 0 32px;padding:20px 14px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;max-width:600px;margin:0 auto;height:auto}
+svg text{font-size:16px;fill:var(--ink)}svg .b{font-weight:700;fill:var(--navy)}svg .s{font-size:14px}svg .ac{fill:var(--accent)}svg .inv{fill:var(--paper);font-weight:700}
+svg .l1{fill:var(--l1)}svg .l2{fill:var(--l2)}svg .l3{fill:var(--l3)}svg .l4{fill:var(--l4)}svg .dv{fill:var(--soft);stroke:var(--navy)}
+svg .rt{fill:var(--navy)}svg .rr,svg .ah{fill:var(--accent)}
+svg .ib{stroke:var(--navy);stroke-width:2.5}svg .eb{stroke:var(--accent);stroke-width:3.5}svg .dvd{stroke:var(--line);stroke-width:2}
+ol.quiz{padding:0;margin:20px 0;list-style:none}
+ol.quiz li{padding:14px 20px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+ol.quiz p{margin:0}ol.quiz li>p{font-weight:700;color:var(--navy)}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none;padding:6px 0}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:12px 16px;background:var(--soft);border-radius:10px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 12px 60px}
+.hero{padding:44px 20px 40px}
+nav.toc{display:none}
+article{border-radius:16px;padding:28px 18px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+.hero .home{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:15px;margin-bottom:18px}.hero .home:hover{opacity:1}.hero .pill{display:table}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}footer a{color:inherit}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.7}
+nav.pn a span{display:block;font-size:14px;color:var(--accent)}
+nav.pn a.next{text-align:right;grid-column:2}
+nav.pn a:hover{background:var(--soft)}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left;grid-column:1}}
+.pic{padding:0;background:#fff;overflow:hidden}
+.pic button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto}
+#lb{position:fixed;inset:0;z-index:30;background:#fff;overflow:auto;display:none;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{margin:auto;width:max(100%,1100px);max-width:1700px;height:auto;flex:none}
+#lb button{position:fixed;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:#1F3A5F;color:#fff;font-size:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/ISP-Network-Engineer-Life/">← ဆောင်းပါးအားလုံး</a>
+<span class="pill">Episode-2</span>
+<h1>🌐Design Perspective: iBGP vs eBGP — ဘယ်အချိန်မှာ ဘာကို သုံးမလဲ 🌐</h1>
+<p class="lede">BGP ကို လေ့လာတော့မယ်ဆိုရင် BGP အမျိုးအစား နှစ်ခုဖြစ်တဲ့ iBGP နဲ့ eBGP ရဲ့ အလုပ်လုပ်ပုံ ကွာခြားချက်၊ ဘယ်အခြေအနေမှာ iBGP ကို ဘာကြောင့် သုံးဖို့လိုပြီး ဘယ်အခြေအနေမှာ eBGP ကို သုံးဖို့လိုလဲ ဆိုတာကို ကွဲကွဲပြားပြား နားလည်ထားဖို့ လိုပါတယ်။ အရင်ဆုံး နှစ်ခုရဲ့ ကွာခြားချက်ကို ဇယားလေးနဲ့ ခွဲကြည့်လိုက်ရအောင် 👇</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">iBGP vs eBGP — Feature Comparison</a></li><li><a href="#s2">Stage 1 — Border Router တစ်လုံးတည်း: iBGP မလိုသေးဘူး</a></li><li><a href="#s3">Stage 2 — POP သုံးခု၊ Border Router တစ်လုံး: iBGP မဖြစ်မနေ မလိုသေးဘူး</a></li><li><a href="#s4">Stage 3 — Border Router နှစ်လုံး: iBGP မဖြစ်မနေ လိုလာပြီ</a></li><li><a href="#s4b">Failover ဘယ်လို ဖြစ်မလဲ ကြည့်ရအောင် 🛡️</a></li><li><a href="#s5">ဒါဆို eBGP ကို ဘယ်အချိန်မှာ သုံးမလဲ</a></li><li><a href="#s6">Key Takeaways 📝</a></li></ol></nav>
+<article>
+<h2 id="s1" style="margin-top:0;border-top:0;padding-top:0">iBGP vs eBGP — Feature Comparison</h2>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-2-1.png" width="2000" height="1854" alt="iBGP vs eBGP — Feature Comparison"></button></figure>
+<aside class="try">💡 Default TTL 64 ဆိုတာ Junos ရဲ့ iBGP default ပါ။ Cisco IOS မှာတော့ iBGP session ရဲ့ TTL က 255 ဖြစ်ပါတယ်။ eBGP ကတော့ vendor နှစ်ခုလုံး TTL 1 ပါ။</aside>
+<p>Comparison chart ကို ကြည့်ပြီးပြီဆိုတော့ ဘယ်အချိန်မှာ ဘာအတွက် ဘယ်လို သုံးရလဲ ဆိုတာကို ISP တစ်ခု ကြီးထွားလာပုံ ဇာတ်လမ်းလေးနဲ့ ခွဲကြည့်ရအောင် 🚀</p>
+<h2 id="s2">Stage 1 — Border Router တစ်လုံးတည်း: iBGP မလိုသေးဘူး</h2>
+<p>ISP-A ဟာ AS 65001 ကို ပိုင်တဲ့ အခုမှ စတည်ထောင်ခါစ ISP တစ်ခုပါ။ Yangon POP မှာ core router တစ်လုံးတည်း (R1) ပဲ ရှိပြီး customer prefix တွေ အားလုံးကလည်း R1 ဆီမှာပဲ လာချိတ်ထားပါတယ်။ တစ်နည်းအားဖြင့် တခြား AS နဲ့ eBGP ပြောမယ့် router (border router / eBGP speaker) က R1 တစ်လုံးတည်းပါ။</p>
+<p>ဒီလို အခြေအနေမှာ iBGP မလိုပါဘူး ✅ R1 က upstream ISP-B (AS 65002) နဲ့ eBGP session တစ်ခု ဖွင့်ပြီး ကိုယ့် customer prefix တွေကို advertise လုပ်၊ ISP-B က advertise လုပ်ပေးတဲ့ Internet route တွေကို လက်ခံရုံပါပဲ။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-2-2.png" width="2000" height="760" alt="Stage 1: R1 (AS 65001) eBGP session to ISP-B (AS 65002)"></button></figure>
+<aside class="try">💡 Customer subnet တွေက /26 ဖြစ်နေပေမယ့် upstream ဆီကို aggregate 203.0.113.0/24 အနေနဲ့ ကြေညာသင့်ပါတယ်။ Internet ပေါ်က network အများစုက IPv4 /24 ထက် သေးတဲ့ prefix တွေကို filter လုပ်လို့ /26 ကို ကြေညာရင် ကမ္ဘာအနှံ့ မရောက်နိုင်ပါဘူး။ ဒါ့အပြင် ဒီဆောင်းပါးက AS 65001–65003 တွေက private ASN (64512–65534) ဥပမာတွေ ဖြစ်ပြီး တကယ့် Internet ပေါ်မှာ ISP တစ်ခုအနေနဲ့ APNIC ဆီက public ASN လိုပါတယ်။</aside>
+<h2 id="s3">Stage 2 — POP သုံးခု၊ Border Router တစ်လုံး: iBGP မဖြစ်မနေ မလိုသေးဘူး</h2>
+<p>ISP-A က တဖြည်းဖြည်း အောင်မြင်လာပြီး Mandalay နဲ့ Naypyitaw မှာပါ service ရောင်းလာတယ်၊ မြို့တစ်မြို့စီမှာ core router တစ်လုံးစီ ထပ်ထားလိုက်တယ် — အခု core router သုံးလုံး (R1၊ R2၊ R3) ရှိလာပါပြီ 🏙️ ဒါပေမယ့် upstream နဲ့ eBGP ပြောတဲ့ router က Yangon ရဲ့ R1 တစ်လုံးတည်းပဲ ရှိသေးပါတယ်။</p>
+<p>ဒီအခြေအနေမှာ iBGP ကို စဉ်းစားသင့်ပေမယ့် မဖြစ်မနေ မလိုသေးပါဘူး။ ဘာလို့လဲဆိုတော့ —</p>
+<ul>
+<li><strong>IGP underlay</strong> — core router သုံးလုံးကြားမှာ IGP (OSPF ဒါမှမဟုတ် IS-IS) ကို သုံးပြီး loopback နဲ့ customer prefix တွေကို ဖလှယ်နိုင်ပါတယ်။</li>
+<li><strong>Default route</strong> — R1 က upstream ဆီက Internet route တွေကို IGP ထဲ redistribute မလုပ်ဘဲ default route (0.0.0.0/0) တစ်ခုတည်းကိုပဲ OSPF ထဲ inject လုပ်ပေးပါတယ်။ ဒါဆို R2၊ R3 က Internet ကို R1 ကနေ ထွက်ပါလိမ့်မယ်။</li>
+<li><strong>Aggregate</strong> — R1 က customer prefix တွေကို aggregate 203.0.113.0/24 အနေနဲ့ ISP-B ဆီ ကြေညာပါတယ်။</li>
+</ul>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-2-3.png" width="2000" height="990" alt="Stage 2: R1, R2, R3 with IGP underlay, R1 eBGP session to ISP-B"></button></figure>
+<aside class="try">💡 Upstream ဆီက Internet full table (IPv4 route ~1 သန်းနီးပါး) ကို IGP ထဲ ဘယ်တော့မှ redistribute မလုပ်ပါနဲ့ ⚠️ OSPF/IS-IS က ဒီလောက် route အများကြီး ကိုင်ဖို့ ဒီဇိုင်းမထားလို့ router တွေ CPU/memory ပြည့်ပြီး network တစ်ခုလုံး ပျက်နိုင်ပါတယ်။ Customer prefix တွေကို IGP ထဲ ထည့်တာက network သေးသေးမှာ အဆင်ပြေပေမယ့် ကြီးလာရင် IGP ကို loopback နဲ့ infrastructure link တွေအတွက်ပဲ ထားပြီး customer route တွေကို iBGP နဲ့ သယ်တာက best practice ပါ။</aside>
+<h2 id="s4">Stage 3 — Border Router နှစ်လုံး: iBGP မဖြစ်မနေ လိုလာပြီ</h2>
+<p>Performance၊ redundancy ဒါမှမဟုတ် capacity အကြောင်းရင်းတွေကြောင့် Mandalay POP မှာ ISP-C (AS 65003) နဲ့ ထပ်ချိတ်တော့မယ် ဆိုပါစို့ 🔗 ဒီအချိန်မှာ iBGP ကို မဖြစ်မနေ သုံးရပါပြီ — AS 65001 တစ်ခုတည်းမှာ eBGP speaker နှစ်လုံး ဖြစ်လာလို့ပါ။</p>
+<p>Yangon R1 မှာ ISP-B နဲ့ eBGP session တစ်ခု၊ Mandalay R2 မှာ ISP-C နဲ့ eBGP session တစ်ခု ရှိလာပါပြီ။ R1 က ISP-B ဆီက ရတဲ့ route တွေကို iBGP နဲ့ R2၊ R3 ဆီ ပို့ပြီး R2 ကလည်း ISP-C ဆီက ရတဲ့ route တွေကို R1၊ R3 ဆီ ပို့ပါတယ်။ Router တိုင်းက exit point နှစ်ခုလုံးကို BGP attribute (LOCAL_PREF၊ AS_PATH စသည်) နဲ့ မြင်ရလို့ ဘယ်ကနေ ထွက်မလဲ ဆုံးဖြတ်နိုင်ပါတယ်။ ဒါကို IGP ထဲ default route နှစ်ခု ထည့်ရုံနဲ့ မလုပ်နိုင်ပါဘူး။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-2-4.png" width="2000" height="990" alt="Stage 3: iBGP full mesh, R1 eBGP to ISP-B, R2 eBGP to ISP-C"></button></figure>
+<h2 id="s4b">Failover ဘယ်လို ဖြစ်မလဲ ကြည့်ရအောင် 🛡️</h2>
+<ul>
+<li><strong>Yangon upstream ကျရင်</strong> — R1 နဲ့ ISP-B ကြား link ဒါမှမဟုတ် BGP session ကျရင် ISP-B route တွေ withdraw ဖြစ်ပြီး customer အားလုံး Mandalay R2 → ISP-C ကနေ Internet ကို ဆက်ရောက်ပါတယ်။</li>
+<li><strong>Mandalay upstream ကျရင်</strong> — အလားတူ R2 နဲ့ ISP-C ကြား ကျရင် Yangon R1 → ISP-B ကနေ ဆက်ရောက်ပါတယ်။</li>
+<li><strong>Yangon–Mandalay link တစ်ခုတည်း ကျရင်</strong> — Core က triangle ပုံ ချိတ်ထားလို့ IGP က Naypyitaw ကနေ ပတ်ပြီး loopback reachability ကို ပြန်ရှာပေးပါတယ်။ iBGP session တွေ loopback ပေါ်မှာ peer ထားလို့ session မကျဘဲ customer တွေ ဘာမှ မသိလိုက်ပါဘူး — loopback peering ရဲ့ အားသာချက်ပါ။</li>
+<li><strong>Core link နှစ်ခုလုံး ကျရင်</strong> — Network နှစ်ခြမ်း ကွဲသွားမှသာ Yangon ဘက်က customer တွေ ISP-B ကနေ၊ Mandalay/Naypyitaw ဘက်က ISP-C ကနေ ကိုယ့်ဘက်ခြမ်းရဲ့ upstream ကို သုံးပါလိမ့်မယ်။</li>
+</ul>
+<aside class="try">💡 Core link နှစ်ခုလုံး ကျတဲ့အခါ အဝင် traffic ကို သတိထားရပါမယ် ⚠️ အပေါ်က ပြောတာက အထွက် traffic အတွက်ပါ။ R1 နဲ့ R2 နှစ်လုံးလုံးက 203.0.113.0/24 ကို ဆက်ကြေညာနေတဲ့အတွက် Internet က ပြန်လာတဲ့ traffic က ဘယ်ဘက်ခြမ်းကိုမဆို ရောက်သွားနိုင်ပါတယ်။ ဥပမာ Yangon customer ဆီ သွားမယ့် packet က ISP-C ကနေ Mandalay R2 ဆီ ရောက်သွားရင် R2 မှာ Yangon ကို သွားစရာ လမ်းမရှိတော့လို့ drop ဖြစ်ပါတယ်။ ကိုယ့်ဘက်ခြမ်းရဲ့ /26 ကို သီးသန့် ကြေညာပြီး ဖြေရှင်းလို့လည်း မရပါဘူး — /24 ထက် သေးလို့ network အများစုက filter လုပ်ပါတယ်။ ဒါကြောင့် core link နှစ်ခုလုံး တစ်ပြိုင်တည်း မကျအောင် fiber လမ်းကြောင်း မတူတာကို သုံးပြီး POP တွေကြား backup link ထားသင့်ပါတယ်။</aside>
+<aside class="try">💡 iBGP က NEXT_HOP ကို မပြောင်းလို့ R2၊ R3 က ISP-B ရဲ့ link IP (192.0.2.2) ကို next hop အဖြစ် မြင်ပါတယ်။ ဒါကြောင့် R1 နဲ့ R2 မှာ next-hop-self သုံးတာ ဒါမှမဟုတ် eBGP link subnet တွေကို IGP ထဲ ထည့်တာ လုပ်ရပါမယ်။ မဟုတ်ရင် route ရှိပေမယ့် next hop ကို မရောက်လို့ traffic မသွားပါဘူး။ ဒါ့အပြင် router သုံးလုံးအတွက် full mesh က session ၃ ခုပဲ လိုပေမယ့် router များလာရင် route reflector ကို သုံးကြပါတယ်။</aside>
+<p>ဒီလိုနဲ့ ISP-A ဟာ reliable နဲ့ robust ဖြစ်တဲ့ core network infrastructure တစ်ခု ဖြစ်လာပါပြီ 💪</p>
+<h2 id="s5">ဒါဆို eBGP ကို ဘယ်အချိန်မှာ သုံးမလဲ</h2>
+<p>eBGP ကတော့ ရိုးရှင်းပါတယ် — ကိုယ့် AS နဲ့ မတူတဲ့ ASN ရှိတဲ့ network တွေ (upstream ISP၊ IXP peer၊ ကိုယ့်ဆီ BGP နဲ့ ချိတ်တဲ့ customer) နဲ့ route ဖလှယ်တဲ့အခါ သုံးပါတယ်။</p>
+<h2 id="s6">Key Takeaways 📝</h2>
+<ul>
+<li>Border router တစ်လုံးတည်း ရှိရင် iBGP မလို — eBGP + IGP + default route နဲ့ လုံလောက်တယ်။</li>
+<li>Internet full table ကို IGP ထဲ ဘယ်တော့မှ redistribute မလုပ်နဲ့ — default route ကို inject လုပ်ပါ။</li>
+<li>Border router နှစ်လုံးနဲ့အထက် (multihoming) ဖြစ်လာရင် iBGP မဖြစ်မနေ လိုတယ်။</li>
+<li>iBGP ကို loopback ပေါ်မှာ peer ပြီး next-hop-self ကို မမေ့နဲ့။</li>
+<li>Upstream ဆီ /24 aggregate ကို ကြေညာပြီး public ASN ကို APNIC ဆီက ယူပါ။</li>
+</ul>
+<p>ခုဆိုရင် ISP တစ်ခုရဲ့ core network ကို အခြေခံအားဖြင့် ဘယ်လို ဆောက်သင့်လဲ၊ ဘယ်အချိန်မှာ iBGP ကို သုံးဖို့ လိုပြီး ဘယ်အချိန်မှာ eBGP ကို သုံးသင့်လဲ ဆိုတာ နားလည်သွားလောက်ပြီ ထင်ပါတယ် 🙌</p>
+<p>အစအဆုံး စိတ်ဝင်တစား ဖတ်ပေးကြတဲ့အတွက် ကျေးဇူးအများကြီး တင်ပါတယ်ဗျာ 🙏</p>
+<nav class="pn" aria-label="Episode"><a class="prev" href="/blog/ISP-Network-Engineer-Life/1.A-Day-Without-BGP/"><span>← Episode 1</span>🌐 BGP မရှိတဲ့ တစ်နေ့ — Internet ကြီး ဘာဖြစ်သွားမလဲ?🌐</a></nav>
+</article>
+</div>
+<footer>© 2027 Wepro Network Solution and Training · <a href="/blog/ISP-Network-Engineer-Life/">ဆောင်းပါးအားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""><button type="button" aria-label="ပိတ်ရန်">✕</button></div>
+<script>{
+const bar=document.getElementById('progress'),up=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';up.classList.toggle('show',h.scrollTop>600)},{passive:true});
+up.onclick=()=>scrollTo({top:0});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));map.get(e.target.id)?.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+}</script>
+<script>{
+const lb=document.getElementById('lb'),im=lb.querySelector('img'),x=lb.querySelector('button');let from;
+const shut=()=>{lb.classList.remove('open');from?.focus()};
+document.querySelectorAll('.pic button').forEach(b=>b.onclick=()=>{from=b;const i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');x.focus()});
+lb.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))shut()});
+}</script>
+</body>
+</html>

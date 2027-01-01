@@ -69,6 +69,12 @@ article{border-radius:16px;padding:28px 18px}body{font-size:17px}}
 @media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
 .hero .home{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:15px;margin-bottom:18px}.hero .home:hover{opacity:1}.hero .pill{display:table}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}footer a{color:inherit}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.7}
+nav.pn a span{display:block;font-size:14px;color:var(--accent)}
+nav.pn a.next{text-align:right;grid-column:2}
+nav.pn a:hover{background:var(--soft)}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left;grid-column:1}}
 </style>
 </head>
 <body>
@@ -146,6 +152,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}f
 <li><p>၃) BGP ဆိုတာ ဘာလဲ? 👑</p> <details><summary>အဖြေကြည့်ရန်</summary><p>AS တွေကြား routing information ကို ဖလှယ်ပေးတဲ့ path-vector routing protocol (BGP-4, RFC 4271) ဖြစ်ပြီး TCP port 179 ပေါ်မှာ အလုပ်လုပ်ပါတယ်။</p></details></li>
 <li><p>၄) iBGP နဲ့ eBGP ဘာကွာလဲ? 🔄</p> <details><summary>အဖြေကြည့်ရန်</summary><p>AS တစ်ခုတည်းအတွင်း router တွေကြား သုံးရင် iBGP၊ မတူညီတဲ့ AS တွေကြား သုံးရင် eBGP ပါ။</p></details></li>
 </ol>
+<nav class="pn" aria-label="Episode"><a class="next" href="/blog/ISP-Network-Engineer-Life/2.iBGP-vs-eBGP/"><span>Episode 2 →</span>🌐Design Perspective: iBGP vs eBGP — ဘယ်အချိန်မှာ ဘာကို သုံးမလဲ 🌐</a></nav>
 </article>
 </div>
 <footer>© 2027 Wepro Network Solution and Training · <a href="/blog/ISP-Network-Engineer-Life/">ဆောင်းပါးအားလုံး</a></footer>
