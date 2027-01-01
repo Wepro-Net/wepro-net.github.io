@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10 – Routing Protocols — Network+ (မြန်မာ)</title>
+<meta name="description" content="Router တွေ အချင်းချင်း လမ်းကြောင်းသတင်း ဘယ်လိုဖလှယ်ကြလဲ — RIP ရဲ့ ရိုးရှင်းမှုကနေ BGP ရဲ့ Internet အရွယ်အထိ၊ ပြောင်းလဲလာပုံ ပုံပြင်ကို ဖတ်ကြည့်ရအောင်။">
+<meta property="og:title" content="Chapter 10 – Routing Protocols">
+<meta property="og:description" content="Router တွေ အချင်းချင်း လမ်းကြောင်းသတင်း ဘယ်လိုဖလှယ်ကြလဲ — RIP ရဲ့ ရိုးရှင်းမှုကနေ BGP ရဲ့ Internet အရွယ်အထိ၊ ပြောင်းလဲလာပုံ ပုံပြင်ကို ဖတ်ကြည့်ရအောင်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 10</span>
+<h1>Chapter 10 – Routing Protocols</h1>
+<p class="lede">Router တွေ အချင်းချင်း လမ်းကြောင်းသတင်း ဘယ်လိုဖလှယ်ကြလဲ — RIP ရဲ့ ရိုးရှင်းမှုကနေ BGP ရဲ့ Internet အရွယ်အထိ၊ ပြောင်းလဲလာပုံ ပုံပြင်ကို ဖတ်ကြည့်ရအောင်။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Router တွေကို လက်နဲ့မသင်ပေးချင်ရင်</a><ul><li><a href="#s1-1">ဘယ်သူ့ကို ပိုယုံလဲ — Administrative Distance</a></li><li><a href="#s1-2">Protocol မျိုးရိုး သုံးမျိုး</a></li></ul></li><li><a href="#s2">ကြားသိတာကို ယုံတဲ့ router — Distance Vector နဲ့ RIP</a><ul><li><a href="#s2-1">Routing loop — ကောလာဟလ ပတ်လည်နေတဲ့အခါ</a></li><li><a href="#s2-2">VLSM နဲ့ discontiguous network</a></li></ul></li><li><a href="#s3">မြေပုံတစ်ခုလုံးကို မြင်တဲ့ router တွေ — EIGRP၊ OSPF၊ IS-IS</a><ul><li><a href="#s3-1">EIGRP — နှစ်မျိုးပေါင်း</a></li><li><a href="#s3-2">OSPF — Open standard link state</a></li><li><a href="#s3-3">IS-IS — ISP တွေ ကြိုက်တဲ့ link state</a></li></ul></li><li><a href="#s4">Internet ကို ချိတ်ဆက်ထားတဲ့ ကော်ကြိုး — BGP</a></li><li><a href="#s5">Gateway တစ်လုံး ပျက်သွားရင် — FHRP</a></li><li><a href="#s6">IPv6 ကမ္ဘာထဲက routing</a></li><li><a href="#s7">Protocol တွေကို ဘေးချင်းယှဉ်ကြည့်ရင်</a></li><li><a href="#s8">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s8-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Router တွေကို လက်နဲ့မသင်ပေးချင်ရင်</h2>
+<p>Chapter 9 မှာ static route တွေဟာ network ကြီးလာရင် မနိုင်တော့ဘူး ဆိုတာ မြင်ခဲ့ပါတယ်။ Dynamic routing protocol တွေက အဲဒါကိုဖြေပေးပေမဲ့ အခက်အသစ်ပေါ်လာပြန်တယ် — router တွေ အချင်းချင်း update ပို့တာက bandwidth နဲ့ CPU ကို စားသလို၊ protocol တစ်ခုထက်ပိုပြီး run ရင် ဘယ်သူ့ကို ယုံရမလဲဆိုတာလည်း ဆုံးဖြတ်ရပါတယ်။ Consultant တွေ လက်တွေ့တွေ့ရတတ်တာက — ကုမ္ပဏီတစ်ခုမှာ router တိုင်းမှာ protocol သုံးမျိုး run ထားလို့ network နှေးနေတာ၊ တစ်မျိုးတည်းပဲ ချန်ထားလိုက်တာနဲ့ user complaint တွေ ပျောက်သွားတာမျိုးပါ။</p>
+<h3 id="s1-1">ဘယ်သူ့ကို ပိုယုံလဲ — Administrative Distance</h3>
+<p><strong>AD</strong> က route source တစ်ခုရဲ့ ယုံကြည်ထိုက်မှုကို 0–255 နဲ့ သတ်မှတ်ပါတယ် — နည်းလေ ယုံလေ။ Router တစ်လုံးက တူညီတဲ့ network အတွက် source နှစ်ခုကနေ update ရရင် AD နည်းတဲ့ဟာကိုပဲ routing table ထဲထည့်ပါတယ်။ Connected = 0၊ static = 1၊ eBGP = 20၊ internal EIGRP = 90၊ OSPF = 110၊ RIP = 120၊ external EIGRP = 170၊ iBGP = 200၊ unknown = 255 (ဘယ်တော့မှ မသုံး)။ ဥပမာ — static default route နဲ့ RIP ကရတဲ့ default route ရှိရင် static (AD 1) ကိုယူပါတယ်။ AD တူမှ metric ကို ကြည့်တယ်။</p>
+<h3 id="s1-2">Protocol မျိုးရိုး သုံးမျိုး</h3>
+<ul>
+<li><strong>Distance vector</strong> — &quot;ဘယ်လောက်ဝေးလဲ (distance) နဲ့ ဘယ်ဘက်လဲ (vector)&quot; ကိုပဲ သိတယ်၊ neighbor ပြောတာကို ခါးခါးထိုင်ယုံတယ် — RIP။</li>
+<li><strong>Link state</strong> — network တစ်ခုလုံးရဲ့ topology မြေပုံကို ကိုယ်တိုင်ဆွဲပြီး အတိုဆုံးလမ်း တွက်တယ် — OSPF၊ IS-IS။</li>
+<li><strong>Hybrid (advanced distance vector)</strong> — နှစ်မျိုးရဲ့ အားသာချက် — EIGRP။</li>
+<li><strong>Path vector</strong> — AS တွေဖြတ်သွားတဲ့ လမ်းကြောင်းတစ်ခုလုံးကို သယ်ပေးတယ် — BGP။</li>
+</ul>
+<figure><img src="images/slide-113.jpg" width="1280" height="720" alt="Slide 113 — Administrative distance and protocol classes" loading="lazy"><figcaption>Slide 113 — Administrative distance and protocol classes</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>ကြားသိတာကို ယုံတဲ့ router — Distance Vector နဲ့ RIP</h2>
+<p>Distance-vector router တစ်လုံးဟာ ကိုယ့် routing table တစ်ခုလုံးကို neighbor တွေဆီ အချိန်မှန်မှန်ပို့ပါတယ်။ လက်ခံတဲ့ router က &quot;neighbor ပြောတာ မှန်တယ်&quot; လို့ယုံပြီး hop count ကို တစ်ပေါင်းကာ ကိုယ့် table ထဲ ထည့်ပါတယ် — &quot;rumor routing&quot; လို့ ခေါ်ကြတယ်။ ရိုးရှင်းလို့ configure လုပ်ရ လွယ်ပေမဲ့ network တစ်ခုလုံးရဲ့ ပုံကို ဘယ်တော့မှ မမြင်ရပါဘူး (topology table မရှိ)။</p>
+<p><strong>RIP (Routing Information Protocol)</strong> က ဒီအမျိုးအစားရဲ့ ကိုယ်စားလှယ်ပါ။</p>
+<ul>
+<li>Metric = <strong>hop count</strong> သက်သက်။ Max <strong>15 hops</strong>၊ 16 ဆိုရင် unreachable။</li>
+<li>Routing table တစ်ခုလုံးကို <strong>30 စက္ကန့်</strong> တိုင်း ပို့။</li>
+<li>AD <strong>120</strong>။</li>
+<li>Hop count တူတဲ့ link နှစ်ခုရှိရင် equal-cost load balance လုပ်တယ် — 1 Gbps link နဲ့ 56 Kbps link ကိုတောင် တူတူ ခွဲပို့တာ (<strong>pinhole congestion</strong>) က ပြဿနာပါ။</li>
+</ul>
+<div class="tbl"><table><thead><tr><th></th><th>RIPv1</th><th>RIPv2</th></tr></thead><tbody><tr><td>Routing</td><td>Classful</td><td>Classless</td></tr><tr><td>Update</td><td>Broadcast</td><td>Multicast <strong>224.0.0.9</strong></td></tr><tr><td>VLSM / discontiguous</td><td>မရ</td><td>ရ</td></tr><tr><td>Authentication</td><td>မရှိ</td><td>ရှိ</td></tr></tbody></table></div>
+<h3 id="s2-1">Routing loop — ကောလာဟလ ပတ်လည်နေတဲ့အခါ</h3>
+<p>Update တွေက နှေးနှေးမှ ပျံ့သွားလို့ (slow convergence) network တစ်ခု down သွားတဲ့အခါ router တစ်လုံးက &quot;down ပြီ&quot; လို့သိပေမဲ့ နောက်တစ်လုံးက ဟောင်းနေတဲ့ &quot;ငါ့ဆီကရောက်တယ်&quot; ဆိုတဲ့ update ကို ပြန်ပို့လိုက်တာနဲ့ packet တွေ router နှစ်လုံးကြား TTL ကုန်တဲ့အထိ လှည့်ပတ်သွားပါတယ် — <strong>routing loop</strong>။ ဒါကြောင့် RIP မှာ max hop 15 (count to infinity ကို ကန့်သတ်)၊ split horizon၊ route poisoning၊ hold-down timer လိုမျိုး loop ကာကွယ်ရေး နည်းတွေ ထည့်ထားရတာပါ။</p>
+<h3 id="s2-2">VLSM နဲ့ discontiguous network</h3>
+<p>RIPv1 က classful ဖြစ်လို့ update ထဲမှာ mask မပါပါဘူး — VLSM သုံးထားတဲ့ network၊ ဒါမှမဟုတ် 172.16.10.0 နဲ့ 172.16.20.0 ကို တခြား network (10.3.1.0) က ကြားခံထားတဲ့ <strong>discontiguous network</strong> မှာ မှားပါတယ်။ RIPv2၊ EIGRP၊ OSPF လို classless protocol တွေကတော့ mask ပါပို့လို့ အဆင်ပြေပါတယ်။ Subnet တွေကို တစ်ခုတည်းအဖြစ် ပေါင်းကြေညာတဲ့ <strong>route aggregation (summarization)</strong> ကလည်း routing table သေးအောင် လုပ်ပေးပါတယ်။</p>
+<figure><img src="images/slide-114.jpg" width="1280" height="720" alt="Slide 114 — Distance vector and RIP" loading="lazy"><figcaption>Slide 114 — Distance vector and RIP</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>မြေပုံတစ်ခုလုံးကို မြင်တဲ့ router တွေ — EIGRP၊ OSPF၊ IS-IS</h2>
+<h3 id="s3-1">EIGRP — နှစ်မျိုးပေါင်း</h3>
+<p><strong>EIGRP</strong> ကို Cisco က တီထွင်ခဲ့ပြီး (နောက်ပိုင်း RFC 7868 နဲ့ ထုတ်ပြန်) distance vector အခြေခံပေမဲ့ link-state လက္ခဏာတွေ ပါလို့ <strong>hybrid / advanced distance vector</strong> လို့ ခေါ်ပါတယ်။ Hello packet နဲ့ neighbor ဖွဲ့၊ စတင်ချိန်မှာ table တစ်ခုလုံးဖလှယ်ပြီး နောက်ပိုင်း <strong>ပြောင်းလဲမှုရှိမှ</strong> partial update ပဲ ပို့ပါတယ်။ <strong>DUAL</strong> algorithm နဲ့ အကောင်းဆုံးလမ်း (<strong>successor</strong>) ကိုရွေးပြီး backup လမ်း (<strong>feasible successor</strong>) ကို topology table ထဲ အသင့်ထားလို့ link ပြတ်ရင် ချက်ချင်း ပြောင်းနိုင်ပါတယ်။ Metric က bandwidth + delay (reliability၊ load ကိုလည်း K values နဲ့ ထည့်နိုင်)။ AD 90၊ multicast 224.0.0.10၊ AS number တူမှ neighbor ဖြစ်ပါတယ်။</p>
+<h3 id="s3-2">OSPF — Open standard link state</h3>
+<p><strong>OSPF</strong> က vendor မရွေး သုံးလို့ရတဲ့ open standard ပါ။ Router တိုင်းက <strong>LSA</strong> တွေ flood လုပ်ပြီး topology database တူတူရယူကာ <strong>Dijkstra (SPF)</strong> algorithm နဲ့ shortest-path tree တည်ဆောက်ပါတယ်။</p>
+<ul>
+<li>Metric = <strong>cost</strong> (reference bandwidth 100 Mbps ÷ interface bandwidth)</li>
+<li>Hop count ကန့်သတ်ချက် မရှိ၊ VLSM/CIDR ရ၊ ပြောင်းလဲမှုရှိမှ update (event-triggered)</li>
+<li>Convergence မြန်</li>
+<li>Hello multicast 224.0.0.5၊ DR/BDR အတွက် 224.0.0.6</li>
+<li>AD 110</li>
+</ul>
+<p>OSPF ရဲ့ ထူးခြားချက်က <strong>area</strong> တွေနဲ့ hierarchical ဒီဇိုင်းပါ။ မဖြစ်မနေ <strong>area 0 (backbone)</strong> ရှိရပြီး တခြား area တွေက area 0 နဲ့ ချိတ်ရပါတယ်။ Area တွေကို ချိတ်တဲ့ router က <strong>ABR</strong>၊ တခြား AS နဲ့ ချိတ်တဲ့ router က <strong>ASBR</strong>။ Area ခွဲလိုက်တာနဲ့ update overhead လျော့၊ convergence မြန်၊ ပြဿနာတစ်ခုကို area တစ်ခုထဲမှာပဲ ကန့်သတ်ထားနိုင်ပါတယ်။ ဒါပေမဲ့ configure လုပ်ရတာ RIP ထက် ရှုပ်ပါတယ်။</p>
+<h3 id="s3-3">IS-IS — ISP တွေ ကြိုက်တဲ့ link state</h3>
+<p><strong>IS-IS</strong> ကလည်း Dijkstra သုံးတဲ့ link-state IGP ပါ။ Router တွေကို <strong>Level 1</strong> (area အတွင်း) နဲ့ <strong>Level 2</strong> (area ကြား) ခွဲထားပြီး OSPF လို area 0 မလိုပါဘူး။ IP ပေါ်မှာ မဟုတ်ဘဲ <strong>CLNS</strong> ပေါ်မှာ run လို့ IPv4 နဲ့ IPv6 ကို database တစ်ခုတည်းနဲ့ ကိုင်နိုင်ပါတယ် (OSPF က OSPFv2/OSPFv3 သီးခြားစီ လိုတယ်)။ ဒါကြောင့် ISP backbone ကြီးတွေမှာ IS-IS ကို ပိုသုံးကြပါတယ်။</p>
+<figure><img src="images/slide-115.jpg" width="1280" height="720" alt="Slide 115 — EIGRP, OSPF and IS-IS" loading="lazy"><figcaption>Slide 115 — EIGRP, OSPF and IS-IS</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>Internet ကို ချိတ်ဆက်ထားတဲ့ ကော်ကြိုး — BGP</h2>
+<p>OSPF၊ EIGRP တို့က ကုမ္ပဏီတစ်ခု (AS တစ်ခု) အတွင်းမှာ ကောင်းပေမဲ့ Internet တစ်ခုလုံးမှာ route သိန်းနဲ့ချီ ရှိတာကို သူတို့နဲ့ မကိုင်နိုင်ပါဘူး — topology database ကြီးလွန်း၊ policy ထိန်းချုပ်လို့လည်း မရ။</p>
+<p><strong>Autonomous system (AS)</strong> ဆိုတာ admin တစ်ဦးတည်း ထိန်းချုပ်ပြီး routing policy တစ်ခုတည်းသုံးတဲ့ network အစုအဝေးပါ — ISP တစ်ခု၊ ကုမ္ပဏီကြီးတစ်ခု၊ Myanmar မှာဆိုရင် operator တစ်ခုချင်းစီ ကိုယ်ပိုင် <strong>ASN</strong> ရှိကြပါတယ်။ AS တွေအချင်းချင်း route ဖလှယ်ဖို့ <strong>BGP (Border Gateway Protocol)</strong> ကို သုံးပါတယ် — Internet ရဲ့ EGP တစ်ခုတည်းပါ။</p>
+<ul>
+<li><strong>Path vector</strong> — network တစ်ခုချင်းစီအတွက် ဖြတ်သွားရမယ့် AS path တစ်ခုလုံး (ဥပမာ <code>65010 9988 13335</code>) ကို ပို့ပေးတာမို့ loop ကို ကိုယ့် ASN path ထဲပါလား ကြည့်ပြီး ကာကွယ်တယ်။</li>
+<li>TCP <strong>179</strong> ပေါ်မှာ neighbor (peer) တွေကို ကိုယ်တိုင် configure လုပ်ရတယ်။</li>
+<li>Metric မဟုတ်ဘဲ <strong>attribute/policy</strong> နဲ့ ရွေးတယ် — AS path အတို၊ local preference စသဖြင့် admin က လမ်းကြောင်းကို ဆွဲပြောင်းနိုင်တယ်။</li>
+<li><strong>eBGP</strong> (AS ကြား၊ AD 20) နဲ့ <strong>iBGP</strong> (AS အတွင်း၊ AD 200)။</li>
+</ul>
+<p>ISP နှစ်ခုနဲ့ ချိတ်ထားတဲ့ <strong>multi-homing</strong> လိုမျိုး redundancy နဲ့ traffic engineering လိုတဲ့နေရာမှာ ကုမ္ပဏီတွေလည်း BGP သုံးပါတယ်။ ISP တစ်ခုတည်းဆိုရင်တော့ default route တစ်ခုနဲ့ လုံလောက်ပါတယ်။ BGP misconfiguration တစ်ခုက Internet ကြီးတစ်ခုလုံးကို ထိခိုက်နိုင်လို့ (route leak/hijack) RPKI လို security ထပ်ဖြည့်လာကြပါတယ်။</p>
+<figure><img src="images/slide-116.jpg" width="1280" height="720" alt="Slide 116 — BGP and autonomous systems" loading="lazy"><figcaption>Slide 116 — BGP and autonomous systems</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>Gateway တစ်လုံး ပျက်သွားရင် — FHRP</h2>
+<p>Routing protocol တွေက router အချင်းချင်းကြား လမ်းအသစ်ရှာပေးနိုင်ပေမဲ့ host တွေမှာ default gateway IP <strong>တစ်ခုတည်း</strong> ပဲ ရိုက်ထားပါတယ်။ အဲ့ router ပျက်သွားရင် host တွေ အပြင်မထွက်နိုင်တော့ဘူး — web ကြည့်တာ ခဏစောင့်လို့ရပေမဲ့ VoIP call တွေ ပြတ်ကုန်ပါပြီ။</p>
+<p>အဖြေက <strong>FHRP (First Hop Redundancy Protocol)</strong> — router နှစ်လုံး (သို့ အများ) က <strong>virtual IP</strong> နဲ့ <strong>virtual MAC</strong> တစ်ခုကို မျှဝေထားပြီး host တွေက virtual IP ကို gateway အဖြစ်သုံးပါတယ်။ Active router က ARP ကိုဖြေပြီး traffic ကိုင်၊ ပျက်သွားရင် standby က ချက်ချင်း active ဖြစ်လာတာမို့ host တွေ ဘာမှပြောင်းစရာမလိုပါဘူး။</p>
+<ul>
+<li><strong>VRRP</strong> — open standard၊ active/passive။</li>
+<li><strong>HSRP</strong> — Cisco proprietary၊ လုပ်ပုံ အတူတူ။</li>
+</ul>
+<p>Firewall နှစ်လုံးကိုလည်း ဒီနည်းနဲ့ HA လုပ်နိုင်ပေမဲ့ inbound redundancy အတွက် ISP ဘက်ကပါ support ရမယ်၊ firewall နှစ်လုံး config တူအောင်ထားရမယ် (အသေးစိတ်ကို Chapter 16 မှာ)။</p>
+<h2 id="s6"><span class="num">06</span>IPv6 ကမ္ဘာထဲက routing</h2>
+<p>IPv6 မှာ broadcast မရှိလို့ ARP လည်း မရှိတော့ပါဘူး။ အစားထိုးတာက <strong>NDP (Neighbor Discovery Protocol)</strong> — ICMPv6 message တွေနဲ့ အလုပ်လုပ်ပါတယ်။</p>
+<ul>
+<li><strong>Neighbor solicitation (type 135)</strong> — &quot;မင်းရဲ့ link-layer address ဘာလဲ&quot; ကို solicited-node multicast ဆီ ပို့ (ARP request အစား)။</li>
+<li><strong>Neighbor advertisement (type 136)</strong> — ပြန်ဖြေ။</li>
+<li><strong>Router solicitation / advertisement (133/134)</strong> — router နဲ့ prefix ရှာ (SLAAC)။</li>
+<li>Duplicate address detection (DAD) လည်း NDP ပေါ်မှာပဲ။</li>
+</ul>
+<p>Routing protocol တွေကလည်း IPv6 ဗားရှင်းတွေ ထွက်လာပြီး IPv4 multicast ရဲ့ &quot;နောက်ဆုံးဂဏန်း&quot; ကို ထိန်းထားကြပါတယ် — ပြီးတော့ next hop ကို <strong>link-local address</strong> နဲ့ မှတ်ကြပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>IPv4</th><th>IPv6</th><th>IPv6 multicast</th></tr></thead><tbody><tr><td>RIPv2 (224.0.0.9)</td><td><strong>RIPng</strong> — UDP 521</td><td>FF02::9</td></tr><tr><td>EIGRP (224.0.0.10)</td><td><strong>EIGRPv6</strong></td><td>FF02::A</td></tr><tr><td>OSPFv2 (224.0.0.5/6)</td><td><strong>OSPFv3</strong></td><td>FF02::5 / FF02::6</td></tr></tbody></table></div>
+<figure><img src="images/slide-117.jpg" width="1280" height="720" alt="Slide 117 — FHRP and IPv6 routing protocols" loading="lazy"><figcaption>Slide 117 — FHRP and IPv6 routing protocols</figcaption></figure>
+<h2 id="s7"><span class="num">07</span>Protocol တွေကို ဘေးချင်းယှဉ်ကြည့်ရင်</h2>
+<div class="tbl"><table><thead><tr><th></th><th>RIPv2</th><th>EIGRP</th><th>OSPF</th><th>IS-IS</th><th>BGP</th></tr></thead><tbody><tr><td>Type</td><td>Distance vector</td><td>Hybrid</td><td>Link state</td><td>Link state</td><td>Path vector</td></tr><tr><td>Metric</td><td>Hop count</td><td>Bandwidth + delay</td><td>Cost</td><td>Cost</td><td>Attributes</td></tr><tr><td>AD</td><td>120</td><td>90</td><td>110</td><td>115</td><td>20 / 200</td></tr><tr><td>Scope</td><td>IGP (small)</td><td>IGP</td><td>IGP</td><td>IGP (ISP)</td><td>EGP</td></tr><tr><td>Convergence</td><td>Slow</td><td>Very fast</td><td>Fast</td><td>Fast</td><td>Slow (by design)</td></tr></tbody></table></div>
+<figure><img src="images/slide-118.jpg" width="1280" height="720" alt="Slide 118 — Routing protocols compared" loading="lazy"><figcaption>Slide 118 — Routing protocols compared</figcaption></figure>
+<h2 id="s8"><span class="num">08</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Static route ကို လက်နဲ့ မနိုင်တော့လို့ RIP လို distance vector ပေါ်လာတယ်၊ ကောလာဟလ ယုံရတဲ့ loop နဲ့ နှေးတဲ့ convergence ကြောင့် link state (OSPF၊ IS-IS) နဲ့ hybrid (EIGRP) ဆီ တိုးတက်လာတယ်။ AS ကြား Internet အရွယ်အတွက် policy ထိန်းနိုင်တဲ့ BGP လိုလာတယ်။ Gateway တစ်လုံးတည်းအပေါ် မှီခိုရတဲ့ ပြဿနာကို FHRP ကဖြေတယ်၊ IPv6 မှာ NDP နဲ့ RIPng/EIGRPv6/OSPFv3 က ဆက်ခံတယ်။</p>
+<figure><img src="images/slide-119.jpg" width="1280" height="720" alt="Slide 119 — Chapter 10 exam essentials" loading="lazy"><figcaption>Slide 119 — Chapter 10 exam essentials</figcaption></figure>
+<h3 id="s8-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Default gateway ကို HA လုပ်ပေးတဲ့ open standard protocol?</p><details><summary>အဖြေကြည့်ရန်</summary><p>VRRP</p></details></li>
+<li><p>RIP ရဲ့ max hop count?</p><details><summary>အဖြေကြည့်ရန်</summary><p>15 (16 = unreachable)</p></details></li>
+<li><p>RIPv2 က update ကို ဘယ်လိုပို့လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Routing table အပြည့်ကို 30 စက္ကန့်တိုင်း multicast 224.0.0.9 နဲ့</p></details></li>
+<li><p>Topology table မရှိတဲ့ protocol?</p><details><summary>အဖြေကြည့်ရန်</summary><p>RIP</p></details></li>
+<li><p>Static route နဲ့ connected route ရဲ့ default AD?</p><details><summary>အဖြေကြည့်ရန်</summary><p>1 နဲ့ 0</p></details></li>
+<li><p>Static default route နဲ့ RIP ကရတဲ့ default route ရှိရင် ဘယ်ဟာသုံးလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Static (AD နည်းလို့)</p></details></li>
+<li><p>OSPF ရဲ့ metric?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Cost — 100 Mbps reference ÷ interface bandwidth</p></details></li>
+<li><p>Distance vector၊ link state၊ hybrid၊ path vector ကို protocol နဲ့ တွဲပါ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>RIP၊ OSPF/IS-IS၊ EIGRP၊ BGP</p></details></li>
+<li><p>Routing loop ရဲ့ လက္ခဏာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Packet တွေ router တွေကြား TTL ကုန်တဲ့အထိ လှည့်ပတ်</p></details></li>
+<li><p>OSPF မှာ မဖြစ်မနေရှိရမယ့် area?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Area 0 (backbone)</p></details></li>
+<li><p>ISP တွေ IS-IS ကို ပိုကြိုက်တဲ့ အကြောင်းရင်း?</p><details><summary>အဖြေကြည့်ရန်</summary><p>IPv4/IPv6 ကို database တစ်ခုတည်းနဲ့ ကိုင်နိုင်လို့</p></details></li>
+<li><p>BGP သုံးတဲ့ port နဲ့ protocol အမျိုးအစား?</p><details><summary>အဖြေကြည့်ရန်</summary><p>TCP 179၊ path vector</p></details></li>
+<li><p>IPv6 မှာ ARP အစားထိုးတဲ့ protocol?</p><details><summary>အဖြေကြည့်ရန်</summary><p>NDP (neighbor solicitation/advertisement)</p></details></li>
+</ol>
+<p class="source"> </p>
+<nav class="pn"><a class="prev" href="/training/Network-101/9.Introduction-to-IP-Routing/"><span>← Chapter 9</span>Introduction to IP Routing</a><a class="next" href="/training/Network-101/11.Switching-and-Virtual-LANs/"><span>Chapter 11 →</span>Switching and Virtual LANs</a></nav>
+</article>
+</div>
+<footer>Network+ · Chapter 10 · <a href="/training/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>

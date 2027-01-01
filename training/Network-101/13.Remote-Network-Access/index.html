@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13 – Remote Network Access — Network+ (မြန်မာ)</title>
+<meta name="description" content="ရုံးမှာမရှိဘဲ ရုံး network ထဲဝင်ရမယ် — အိမ်က ဝန်ထမ်း၊ ခရီးသွားနေတဲ့ sales၊ data center က router ကို ညသန်းခေါင်း ပြင်ရမယ့် engineer။ Remote access ရဲ့ ပုံစံမျိုးစုံကို လေ့လာကြည့်ရအောင်။">
+<meta property="og:title" content="Chapter 13 – Remote Network Access">
+<meta property="og:description" content="ရုံးမှာမရှိဘဲ ရုံး network ထဲဝင်ရမယ် — အိမ်က ဝန်ထမ်း၊ ခရီးသွားနေတဲ့ sales၊ data center က router ကို ညသန်းခေါင်း ပြင်ရမယ့် engineer။ Remote access ရဲ့ ပုံစံမျိုးစုံကို လေ့လာကြည့်ရအောင်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 13</span>
+<h1>Chapter 13 – Remote Network Access</h1>
+<p class="lede">ရုံးမှာမရှိဘဲ ရုံး network ထဲဝင်ရမယ် — အိမ်က ဝန်ထမ်း၊ ခရီးသွားနေတဲ့ sales၊ data center က router ကို ညသန်းခေါင်း ပြင်ရမယ့် engineer။ Remote access ရဲ့ ပုံစံမျိုးစုံကို လေ့လာကြည့်ရအောင်။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Internet ပေါ်မှာ ပုဂ္ဂလိကလမ်း — VPN</a><ul><li><a href="#s1-1">VPN ပုံစံ သုံးမျိုး</a></li></ul></li><li><a href="#s2">အကုန်လုံး tunnel ထဲ ပို့မလား — Split Tunnel vs Full Tunnel</a></li><li><a href="#s3">ရုံးက ကွန်ပျူတာကို အဝေးကနေ ထိုင်သုံး — Remote Desktop</a><ul><li><a href="#s3-1">RDP — TCP 3389</a></li><li><a href="#s3-2">VNC — TCP 5900</a></li><li><a href="#s3-3">Virtual desktop (VDI)</a></li></ul></li><li><a href="#s4">Network device တွေကို ဘယ်လိုဝင်ပြင်မလဲ — Connection Methods</a><ul><li><a href="#s4-1">Telnet ကနေ SSH ဆီ</a></li><li><a href="#s4-2">GUI၊ API၊ console</a></li></ul></li><li><a href="#s5">စီမံရေးလမ်းကို ဘယ်လိုကာကွယ်မလဲ — Jump Box နဲ့ Out-of-Band</a><ul><li><a href="#s5-1">Jump box / jump host</a></li><li><a href="#s5-2">In-band vs out-of-band management</a></li></ul></li><li><a href="#s6">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Internet ပေါ်မှာ ပုဂ္ဂလိကလမ်း — VPN</h2>
+<p>ရုံးခွဲတွေကို ချိတ်ဖို့ အရင်က leased line ငှားရပါတယ် — ဈေးကြီးတယ်၊ ငှားရတာ ခက်တယ်။ Internet ကတော့ နေရာတိုင်းရှိပြီး ဈေးသက်သာပေမဲ့ လူတိုင်း မြင်နိုင်တဲ့နေရာပါ။ Remote access connection တစ်ခုကို ကာကွယ်မှုမရှိဘဲ ဖွင့်ထားရင် လူဆိုးတွေအတွက် တံခါးဖွင့်ထားပေးသလိုပဲ။</p>
+<p><strong>VPN (Virtual Private Network)</strong> က public Internet ပေါ်မှာ encrypted <strong>tunnel</strong> တစ်ခုတည်ဆောက်ပြီး private network လိုမျိုး သုံးခွင့်ပေးပါတယ်။</p>
+<figure><img src="images/slide-143.jpg" width="1280" height="720" alt="Slide 143 — Why we need secure remote access" loading="lazy"><figcaption>Slide 143 — Why we need secure remote access</figcaption></figure>
+<h3 id="s1-1">VPN ပုံစံ သုံးမျိုး</h3>
+<ul>
+<li><strong>Site-to-site VPN</strong> — ရုံးခွဲနှစ်ခုရဲ့ router/firewall ချင်း tunnel ဖွဲ့ထားတာ (အများအားဖြင့် IPsec)။ User တွေ ဘာမှလုပ်စရာမလိုဘဲ traffic အားလုံး အလိုအလျောက် encrypt ဖြစ်ပါတယ်။ Leased line အစား အများဆုံးသုံးတယ်။</li>
+<li><strong>Client-to-site (remote access) VPN</strong> — ခရီးသွား/အိမ်က user တစ်ယောက်ချင်းသီ device မှာ VPN client တင်ပြီး ရုံးရဲ့ VPN concentrator/firewall ဆီ ချိတ်တာ။ ပြဿနာဖြစ်ရင် client software ကို အရင်စစ်ရပါတယ်။</li>
+<li><strong>Clientless VPN</strong> — client မလိုဘဲ web browser ထဲက <strong>SSL/TLS (HTTPS)</strong> နဲ့ ရုံးထဲက web app၊ remote desktop တွေဆီ ဝင်တာ။ Contractor၊ ကိုယ်ပိုင် device သုံးသူတွေအတွက် အဆင်ပြေပေမဲ့ web-based app တွေပဲ ရတာမျိုး ကန့်သတ်ချက်ရှိပါတယ်။</li>
+</ul>
+<figure><img src="images/slide-144.jpg" width="1280" height="720" alt="Slide 144 — Site-to-site, client-to-site and clientless VPN" loading="lazy"><figcaption>Slide 144 — Site-to-site, client-to-site and clientless VPN</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>အကုန်လုံး tunnel ထဲ ပို့မလား — Split Tunnel vs Full Tunnel</h2>
+<p>Client VPN ချိတ်ထားတဲ့ user တစ်ယောက် YouTube ကြည့်ရင် အဲဒီ traffic ကိုလည်း ရုံးဆီ ပို့ပြီးမှ Internet ထွက်ရမလား? ဒီမေးခွန်းမှာ အဖြေနှစ်ခုရှိပါတယ်။</p>
+<ul>
+<li><strong>Split tunnel</strong> — ရုံး network ဆီသွားတဲ့ traffic ပဲ tunnel ထဲဝင်၊ Internet traffic က user ရဲ့ local connection ကနေ တိုက်ရိုက်ထွက်။ ရုံး bandwidth ချွေတာ၊ မြန်တာ ကောင်းပေမဲ့ user က ရုံးနဲ့ရော လုံခြုံမှုမရှိတဲ့ Internet နဲ့ရော တပြိုင်နက်ချိတ်ထားလို့ ရုံး security policy က မစစ်နိုင်ပါဘူး။</li>
+<li><strong>Full tunnel</strong> — traffic အားလုံး tunnel ထဲဝင်ပြီး ရုံးရဲ့ firewall/proxy ကိုဖြတ်မှ Internet ထွက်။ Security အကောင်းဆုံး၊ ဒါပေမဲ့ ရုံး Internet link ပေါ် load တိုးပြီး user experience နှေးနိုင်တယ်။</li>
+</ul>
+<p>Remote work များလာတဲ့ခေတ်မှာ ဒီ trade-off ကပဲ SASE/zero trust လို cloud-based security ဆီ တွန်းပို့ခဲ့ပါတယ် — user ဘယ်မှာပဲရှိရှိ policy က လိုက်ပါလာပါတယ်။</p>
+<figure><img src="images/slide-145.jpg" width="1280" height="720" alt="Slide 145 — Split tunnel vs full tunnel" loading="lazy"><figcaption>Slide 145 — Split tunnel vs full tunnel</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>ရုံးက ကွန်ပျူတာကို အဝေးကနေ ထိုင်သုံး — Remote Desktop</h2>
+<p>VPN က network ထဲဝင်ခွင့်ပေးပေမဲ့ တခါတလေ user က ရုံးက ကွန်ပျူတာပေါ်က desktop တစ်ခုလုံး (သို့ app တစ်ခု) ကို သုံးချင်တာ၊ admin က server ကို GUI နဲ့ ပြင်ချင်တာပါ။</p>
+<h3 id="s3-1">RDP — TCP 3389</h3>
+<p>Microsoft ရဲ့ <strong>RDP (Remote Desktop Protocol)</strong> က Windows မှာ built-in ပါပြီး graphic primitive တွေပို့လို့ bandwidth ချွေပါတယ်။ Server OS မှာ administrative session နှစ်ခုအထိ အလိုအလျောက်ရပြီး ပိုလိုရင် Remote Desktop Services (RDS) license လိုပါတယ်။ ပြဿနာကတော့ — port 3389 ကို Internet ပေါ် တိုက်ရိုက်ဖွင့်ထားရင် brute-force နဲ့ ransomware ရဲ့ အဓိက ပစ်မှတ်ဖြစ်လာပါတယ်။</p>
+<p><strong>RD Gateway</strong> က ဒီပြဿနာကိုဖြေပါတယ် — Internet ဘက်ကို <strong>TCP 443 (TLS)</strong> ပဲဖွင့်ပြီး အတွင်း RDP host တွေဆီ tunnel လုပ်ပေးတယ်၊ VPN မလိုဘူး။ Policy နှစ်ခုနဲ့ ထိန်းချုပ်ပါတယ် — <strong>CAP (Connection Authorization Policy)</strong> က ဘယ် user group ဝင်ခွင့်ရှိလဲ၊ <strong>RAP (Resource Authorization Policy)</strong> က အဲဒီ group က ဘယ် server တွေဆီ ရောက်ခွင့်ရှိလဲ။</p>
+<h3 id="s3-2">VNC — TCP 5900</h3>
+<p><strong>VNC</strong> က open-source ဖြစ်ပြီး OS မရွေးအလုပ်လုပ်ပါတယ်။ VNC server (screen share လုပ်မယ့်စက်)၊ VNC client/viewer၊ VNC protocol သုံးခုပါဝင်ပါတယ်။ RDP နဲ့မတူတာက raw pixel ပို့လို့ bandwidth ပိုစားပြီး default အရ <strong>encrypt မလုပ်ပါဘူး</strong> (plug-in သို့ SSH/VPN tunnel ထဲထည့်သုံးရမယ်)။ Windows မှာ console session တစ်ခုပဲရပါတယ်။</p>
+<h3 id="s3-3">Virtual desktop (VDI)</h3>
+<p>Desktop တစ်ခုလုံးကို data center/cloud ထဲက VM မှာ run ပြီး user ဘက်ကို ပုံရိပ်ပဲ ပို့တာပါ။ User device မှာ computing power နည်းနည်းပဲ လိုတယ်၊ desktop/app တွေ တစ်ရပ်တည်းဖြစ်လို့ support လုပ်ရလွယ်တယ်၊ data က user စက်ပေါ်မှာ မကျန်လို့ security လည်းကောင်းပါတယ်။</p>
+<figure><img src="images/slide-146.jpg" width="1280" height="720" alt="Slide 146 — RDP, RD Gateway, VNC and VDI" loading="lazy"><figcaption>Slide 146 — RDP, RD Gateway, VNC and VDI</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>Network device တွေကို ဘယ်လိုဝင်ပြင်မလဲ — Connection Methods</h2>
+<h3 id="s4-1">Telnet ကနေ SSH ဆီ</h3>
+<p>Router/switch တွေကို အဝေးကနေ CLI နဲ့ဝင်ဖို့ အရင်က <strong>Telnet (TCP 23)</strong> ကိုသုံးခဲ့ပါတယ်။ ပြဿနာက username/password အပါအဝင် အားလုံးကို <strong>clear text</strong> နဲ့ပို့လို့ Wireshark ရှိတဲ့သူတိုင်း ဖတ်လို့ရတယ်။</p>
+<p><strong>SSH (TCP 22)</strong> က အစားထိုးပါတယ် — encrypted channel နဲ့ confidentiality နဲ့ integrity ပေးပြီး public-key cryptography နဲ့ server ကိုရော user ကိုပါ authenticate လုပ်နိုင်တယ်။ Private key က network ပေါ် ဘယ်တော့မှ မသွားပါဘူး။ လက်တွေ့မှာ device တိုင်းမှာ Telnet ပိတ်ပြီး SSH ပဲသုံးရပါမယ်။</p>
+<pre><code>Router(config)#ip domain-name lab.local
+Router(config)#crypto key generate rsa modulus 2048
+Router(config)#line vty 0 4
+Router(config-line)#transport input ssh
+Router(config-line)#login local</code></pre>
+<h3 id="s4-2">GUI၊ API၊ console</h3>
+<ul>
+<li><strong>GUI</strong> — web interface၊ RDP စသဖြင့် ပုံရိပ်နဲ့ စီမံတာ။ လွယ်ပေမဲ့ device များလာရင် တစ်လုံးချင်း click ရတာ မနိုင်တော့ဘူး။</li>
+<li><strong>API</strong> — ပရိုဂရမ်က device/service ကို တိုက်ရိုက် ခိုင်းတာ။ အများဆုံးက <strong>REST</strong> — resource တစ်ခုချင်းစီမှာ URI (နာမ်ခံ၊ ကြိယာမဟုတ်) ရှိပြီး HTTP GET/POST/PUT/DELETE နဲ့ JSON/XML ပြန်ရတာ။ REST ရဲ့ constraint တွေ — client-server၊ <strong>stateless</strong> (request တစ်ခုချင်းမှာ လိုသမျှ အချက်အလက်ပါ)၊ cacheable၊ uniform interface၊ layered system၊ code on demand (optional)။ Automation နဲ့ SDN ရဲ့ အခြေခံပါ။</li>
+<li><strong>Console</strong> — network မရှိလည်း device ကို တိုက်ရိုက်ဝင်တဲ့ နောက်ဆုံးတံခါး။ <strong>Rollover (rolled) cable</strong> နဲ့ PC ရဲ့ serial/USB ကနေ router ရဲ့ console port ဆီ ချိတ်ပြီး terminal software (PuTTY) နဲ့ ဝင်ပါတယ်။ Device အသစ် configure လုပ်တာ၊ password မေ့သွားတာ၊ network ပျက်နေတာမျိုးမှာ သုံးပါတယ်။</li>
+</ul>
+<figure><img src="images/slide-147.jpg" width="1280" height="720" alt="Slide 147 — SSH, GUI, API and console" loading="lazy"><figcaption>Slide 147 — SSH, GUI, API and console</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>စီမံရေးလမ်းကို ဘယ်လိုကာကွယ်မလဲ — Jump Box နဲ့ Out-of-Band</h2>
+<h3 id="s5-1">Jump box / jump host</h3>
+<p>Admin တိုင်းရဲ့ laptop ကနေ server တိုင်း၊ device တိုင်းဆီ တိုက်ရိုက် SSH/RDP ဝင်ခွင့်ပေးရင် firewall rule တွေ ရှုပ်ပြီး laptop တစ်လုံး malware ပိုးဝင်တာနဲ့ network တစ်ခုလုံး အန္တရာယ်ရောက်ပါတယ်။ <strong>Jump box</strong> က hardened လုပ်ထားတဲ့ server တစ်လုံး — admin တွေက အဲဒီကိုအရင်ဝင် (MFA၊ logging နဲ့)၊ အဲဒီကနေမှ management network ထဲက device တွေဆီ ဆက်ဝင်ပါတယ်။ ဝင်ပေါက်တစ်ခုတည်းမို့ ထိန်းရလွယ်၊ audit လုပ်ရလွယ်ပါတယ်။</p>
+<h3 id="s5-2">In-band vs out-of-band management</h3>
+<ul>
+<li><strong>In-band</strong> — user traffic သွားတဲ့ production network ပေါ်ကနေပဲ SSH/HTTPS နဲ့ စီမံတာ။ လွယ်ပေမဲ့ network ပျက်သွားရင် ပြင်ဖို့လမ်းပါ ပျက်သွားတယ်။</li>
+<li><strong>Out-of-band (OOB)</strong> — production network နဲ့ သီးခြား လမ်းကြောင်း — console server၊ dedicated management network၊ 4G/LTE modem၊ (အရင်က) dial-up modem။ Router config မှားလို့ ကိုယ့်ကိုယ်ကို lock out ဖြစ်သွားရင်လည်း အောက်က ရောက်စရာမလိုဘဲ ပြန်ပြင်နိုင်ပါတယ်။ Data center နဲ့ အဝေးရောက် branch တွေအတွက် မရှိမဖြစ်ပါ။</li>
+</ul>
+<figure><img src="images/slide-148.jpg" width="1280" height="720" alt="Slide 148 — Jump box and out-of-band management" loading="lazy"><figcaption>Slide 148 — Jump box and out-of-band management</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Leased line ဈေးကြီးလို့ Internet ပေါ်မှာ VPN tunnel တည်ဆောက်လာတယ် — site-to-site၊ client-to-site၊ clientless။ Traffic ဘယ်လောက် tunnel ထဲပို့မလဲဆိုတာ split/full tunnel ကဆုံးဖြတ်တယ်။ Desktop တစ်ခုလုံးလိုရင် RDP/VNC/VDI၊ RDP ကိုတိုက်ရိုက်ဖွင့်ရတာ အန္တရာယ်ရှိလို့ RD Gateway။ Device စီမံဖို့ Telnet ကနေ SSH၊ လက်နဲ့မနိုင်လို့ API၊ admin access ကို စုစည်းဖို့ jump box၊ network ပျက်လည်း ဝင်လို့ရဖို့ out-of-band။</p>
+<figure><img src="images/slide-149.jpg" width="1280" height="720" alt="Slide 149 — Chapter 13 exam essentials" loading="lazy"><figcaption>Slide 149 — Chapter 13 exam essentials</figcaption></figure>
+<h3 id="s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Switch ကို console port ကနေ ဝင်ပြင်တာ ဘာ management အမျိုးအစားလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Out-of-band</p></details></li>
+<li><p>Browser တစ်ခုတည်းနဲ့ ရုံး web app ဆီ secure ဝင်တာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Clientless VPN (SSL/TLS)</p></details></li>
+<li><p>ရုံးခွဲနှစ်ခုကို router ချင်း အမြဲချိတ်ထားတဲ့ VPN?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Site-to-site</p></details></li>
+<li><p>ရုံး network traffic ပဲ tunnel ထဲဝင်ပြီး Internet က တိုက်ရိုက်ထွက်တာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Split tunnel</p></details></li>
+<li><p>RDP ရဲ့ port?</p><details><summary>အဖြေကြည့်ရန်</summary><p>TCP 3389</p></details></li>
+<li><p>RD Gateway ရဲ့ port နဲ့ policy နှစ်ခု?</p><details><summary>အဖြေကြည့်ရန်</summary><p>TCP 443၊ CAP နဲ့ RAP</p></details></li>
+<li><p>VNC ရဲ့ port နဲ့ အစိတ်အပိုင်းသုံးခု?</p><details><summary>အဖြေကြည့်ရန်</summary><p>TCP 5900၊ server၊ client/viewer၊ protocol</p></details></li>
+<li><p>User device မှာ computing power အနည်းဆုံးလိုတဲ့ နည်း?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Virtual desktop (VDI)</p></details></li>
+<li><p>Telnet ကို ဘာကြောင့် မသုံးရတာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Credential အပါအဝင် clear text နဲ့ပို့လို့</p></details></li>
+<li><p>SSH ရဲ့ port?</p><details><summary>အဖြေကြည့်ရန်</summary><p>TCP 22</p></details></li>
+<li><p>REST API ရဲ့ &quot;stateless&quot; ဆိုတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Server က ယခင် request တွေကို မမှတ်၊ request တိုင်း အချက်အလက်ပြည့်ပါ</p></details></li>
+<li><p>Router console ဆီ ချိတ်တဲ့ ကြိုး?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Rollover (rolled) cable</p></details></li>
+<li><p>Admin တွေ management network ထဲဝင်ဖို့ ဖြတ်ရတဲ့ hardened server?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Jump box</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 13 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/training/Network-101/12.Wireless-Networking/"><span>← Chapter 12</span>Wireless Networking</a><a class="next" href="/training/Network-101/14.Using-Statistics-and-Sensors-to-Ensure-Network-Availability/"><span>Chapter 14 →</span>Using Statistics and Sensors to Ensure Network Availability</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 13 · <a href="/training/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>

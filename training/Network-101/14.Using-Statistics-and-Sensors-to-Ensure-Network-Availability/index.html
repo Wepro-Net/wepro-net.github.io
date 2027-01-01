@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14 – Statistics နဲ့ Sensors ဖြင့် Network Availability — Network+ (မြန်မာ)</title>
+<meta name="description" content="Network ပျက်မှ သိရတာနဲ့ ပျက်ခင် သိရတာ ကွာခြားမှုက ငွေနဲ့သားနေရပါတယ်။ Device တွေ ဘာပြောနေလဲ နားထောင်တတ်ဖို့ — metric၊ SNMP၊ flow၊ log တွေကို ခရီးစဉ်လိုက်ကြည့်ရအောင်။">
+<meta property="og:title" content="Chapter 14 – Statistics နဲ့ Sensors ဖြင့် Network Availability">
+<meta property="og:description" content="Network ပျက်မှ သိရတာနဲ့ ပျက်ခင် သိရတာ ကွာခြားမှုက ငွေနဲ့သားနေရပါတယ်။ Device တွေ ဘာပြောနေလဲ နားထောင်တတ်ဖို့ — metric၊ SNMP၊ flow၊ log တွေကို ခရီးစဉ်လိုက်ကြည့်ရအောင်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 14</span>
+<h1>Chapter 14 – Statistics နဲ့ Sensors ဖြင့် Network Availability</h1>
+<p class="lede">Network ပျက်မှ သိရတာနဲ့ ပျက်ခင် သိရတာ ကွာခြားမှုက ငွေနဲ့သားနေရပါတယ်။ Device တွေ ဘာပြောနေလဲ နားထောင်တတ်ဖို့ — metric၊ SNMP၊ flow၊ log တွေကို ခရီးစဉ်လိုက်ကြည့်ရအောင်။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">&quot;သုံးလို့မရဘူး&quot; ဆိုတဲ့ ဖုန်းကောက်မလာခင်</a><ul><li><a href="#s1-1">Device/chassis ရဲ့ ကျန်းမာရေး</a></li></ul></li><li><a href="#s2">Network ရဲ့ သွေးခုန်နှုန်း — Network Metrics</a><ul><li><a href="#s2-1">Baseline — &quot;ပုံမှန်&quot; ကို အရင်သိရမယ်</a></li></ul></li><li><a href="#s3">Device တိုင်းကို သွားမကြည့်ဘဲ မေးခွန်းမေးခြင်း — SNMP</a><ul><li><a href="#s3-1">OID နဲ့ MIB</a></li><li><a href="#s3-2">Version သုံးခု — လုံခြုံရေး ခရီးစဉ်</a></li></ul></li><li><a href="#s4">Counter တွေထက် ပိုနက်နက်သိချင်ရင် — Flow, Capture နဲ့ Interface Stats</a><ul><li><a href="#s4-1">Interface တစ်ခုချင်းရဲ့ ကျန်းမာရေး</a></li></ul></li><li><a href="#s5">Device တွေ ပြောတဲ့စကားကို တစ်နေရာတည်းမှာ စု — Syslog နဲ့ SIEM</a><ul><li><a href="#s5-1">Monitoring solution တွေ</a></li></ul></li><li><a href="#s6">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>&quot;သုံးလို့မရဘူး&quot; ဆိုတဲ့ ဖုန်းကောက်မလာခင်</h2>
+<p>Downtime တစ်ခါဖြစ်ရင် ငွေဆုံးရုံးတင်မကလို့ ကုမ္ပဏီရဲ့ နာမည်ပါ ထိခိုက်ပါတယ်။ တကယ်တော့ device အများစုဟာ မပျက်ခင် &quot;လက္ခဏာ&quot; တွေပြပါတယ် — အပူချိန်တက်လာတာ၊ memory တဖြည်းဖြည်း ပြည့်လာတာ၊ interface error တိုးလာတာ။ ကား dashboard ကို နားမလည်ရင် ဘာမှအသုံးမဝင်သလို device metric တွေကိုလည်း နားလည်မှ အပျက်မတိုင်ခင် သိနိုင်ပါတယ်။</p>
+<h3 id="s1-1">Device/chassis ရဲ့ ကျန်းမာရေး</h3>
+<ul>
+<li><strong>Temperature</strong> — ဖုန်ပိတ်နေတဲ့ vent၊ ပျက်နေတဲ့ fan၊ ပူတဲ့ server room ကြောင့် အပူတက်လာရင် component တွေ သက်တမ်းတိုးပြီး device က ကိုယ်တိုင် shutdown လုပ်သွားနိုင်တယ်။</li>
+<li><strong>CPU usage</strong> — အမြဲ မြင့်နေရင် routing loop၊ broadcast storm၊ တိုက်ခိုက်မှု၊ သို့ device သေးလွန်းလို့။</li>
+<li><strong>Memory</strong> — ရက်တွေကြာလာတာနဲ့အမျှ တဖြည်းဖြည်း တိုးနေရင် (reboot မှသာ ပြန်ကျရင်) <strong>memory leak</strong> လက္ခဏာ။</li>
+</ul>
+<figure><img src="images/slide-152.jpg" width="1280" height="720" alt="Slide 152 — Why we monitor: listen before it breaks" loading="lazy"><figcaption>Slide 152 — Why we monitor: listen before it breaks</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>Network ရဲ့ သွေးခုန်နှုန်း — Network Metrics</h2>
+<ul>
+<li><strong>Bandwidth</strong> — link တစ်ခုရဲ့ အမြင့်ဆုံး ပမာဏ (ဥပမာ 1 Gbps)။ <strong>Throughput / utilization</strong> က လက်တွေ့ သွားနေတဲ့ ပမာဏ။ Utilization အမြဲ 70–80% ကျော်နေရင် upgrade စဉ်းစားချိန်။</li>
+<li><strong>Latency</strong> — source ကနေ destination အထိ ကြာချိန် (ms)။</li>
+<li><strong>Jitter</strong> — packet တစ်ခုနဲ့တစ်ခုကြား latency ကွာခြားမှု။ VoIP/video အတွက် အရေးကြီးဆုံး — အသံကျိုးတတ်လာပါတယ်။</li>
+<li><strong>Loss</strong> — လမ်းမှာ ပျောက်သွားတဲ့ packet ရာခိုင်နှုန်း။</li>
+</ul>
+<h3 id="s2-1">Baseline — &quot;ပုံမှန်&quot; ကို အရင်သိရမယ်</h3>
+<p>CPU 60% ဆိုတာ ကောင်းလား ဆိုးလား? အဲဒီ device ရဲ့ ပုံမှန်အခြေအနေကို မသိရင် မဖြေနိုင်ပါဘူး။ <strong>Baseline</strong> ဆိုတာ device သို့ network ရဲ့ ပုံမှန် performance ကို အချိန်ကာလတစ်ခု (အနည်းဆုံး တစ်လပတ်၊ peak/off-peak ပါ) မှတ်တမ်းတင်ထားတာပါ။ Baseline ရှိမှ —</p>
+<ul>
+<li><strong>Anomaly alerting / notification</strong> — baseline ထက် သိသိသာသာ ကွဲလာရင် (threshold ကျော်ရင်) email/SMS/dashboard နဲ့ ချက်ချင်းသတိပေး။</li>
+<li><strong>Capacity planning</strong> — trend ကိုကြည့်ပြီး ဘယ်အချိန် upgrade လိုမလဲ ခန့်မှန်း။</li>
+</ul>
+<figure><img src="images/slide-155.jpg" width="1280" height="720" alt="Slide 155 — Bandwidth, latency, jitter, loss and baselines" loading="lazy"><figcaption>Slide 155 — Bandwidth, latency, jitter, loss and baselines</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>Device တိုင်းကို သွားမကြည့်ဘဲ မေးခွန်းမေးခြင်း — SNMP</h2>
+<p>Router 200 လုံးရဲ့ CPU ကို တစ်လုံးချင်း SSH ဝင်ကြည့်လို့ မဖြစ်ပါဘူး။ <strong>SNMP (Simple Network Management Protocol)</strong> က ဗဟို စီမံခွင့်ပေးပါတယ်။</p>
+<ul>
+<li><strong>NMS (manager)</strong> — ဗဟို monitoring server (SolarWinds၊ Zabbix၊ PRTG၊ LibreNMS စသည်)။</li>
+<li><strong>Agent</strong> — device ပေါ်မှာ run နေတဲ့ software၊ counter တွေကို သိမ်းထားတယ်။</li>
+<li><strong>Get</strong> — NMS က agent ဆီ တန်ဖိုးမေး (polling, UDP <strong>161</strong>)။ <strong>GetBulk</strong> က တစ်ခါတည်း များများယူ။</li>
+<li><strong>Set</strong> — NMS က config တန်ဖိုး ပြောင်း။</li>
+<li><strong>Trap</strong> — threshold ကျော်တာနဲ့ agent က ကိုယ်တိုင် NMS ဆီ သတိပေး (UDP <strong>162</strong>)။ Polling မစောင့်ရဘဲ ချက်ချင်းသိရတယ်။</li>
+</ul>
+<h3 id="s3-1">OID နဲ့ MIB</h3>
+<p>Device ပေါ်က counter တစ်ခုချင်းစီမှာ <strong>OID (object identifier)</strong> တစ်ခုစီရှိပြီး hierarchical tree ပုံ dotted decimal နဲ့ ရေးပါတယ် — ဥပမာ <code>.1.3.6.1.2.1.2.2</code> = iso.org.dod.internet.mgmt.mib-2.interfaces.ifTable။ ဒီဂဏန်းတွေဟာ ဘာအဓိပ္ပာယ်လဲ ဆိုတာကို vendor ထုတ်ပေးတဲ့ <strong>MIB (Management Information Base)</strong> ထဲမှာ ရှိပါတယ်။ NMS မှာ MIB မထည့်ထားရင် counter တွေ ယူလို့ရပေမဲ့ အဓိပ္ပာယ်မဲ့ ဂဏန်းသက်သက်ပဲ။</p>
+<h3 id="s3-2">Version သုံးခု — လုံခြုံရေး ခရီးစဉ်</h3>
+<ul>
+<li><strong>SNMPv1</strong> — အဟောင်းဆုံး၊ <strong>community string</strong> (password လိုမျိုး) ကို clear text နဲ့ပို့။ မသုံးသင့်တော့ပါဘူး။</li>
+<li><strong>SNMPv2c</strong> — 64-bit counter နဲ့ GetBulk ထည့်ပေးပေမဲ့ security က v1 နဲ့အတူတူ — community string clear text၊ encryption မရှိ။ Default community <code>public</code> (read-only) / <code>private</code> (read-write) ကို မဖြစ်မနေ ပြောင်းရမယ်။</li>
+<li><strong>SNMPv3</strong> — user-based <strong>authentication</strong> (SHA) + <strong>encryption</strong> (AES) + message integrity။ SNMP view နဲ့ OID တွေကို ကန့်သတ်ပေးနိုင်တယ်။ Setup ရှုပ်ပေမဲ့ ယနေ့သုံးသင့်တဲ့ version ပါ။ (စာအုပ်မှာ v3 က TCP သုံးတယ်လို့ဆိုထားပေမဲ့ version အားလုံးဟာ ပုံမှန်အားဖြင့် UDP 161/162 ပဲ သုံးပါတယ်။)</li>
+</ul>
+<figure><img src="images/slide-153.jpg" width="1280" height="720" alt="Slide 153 — SNMP manager, agent, MIB and versions" loading="lazy"><figcaption>Slide 153 — SNMP manager, agent, MIB and versions</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>Counter တွေထက် ပိုနက်နက်သိချင်ရင် — Flow, Capture နဲ့ Interface Stats</h2>
+<p>SNMP က &quot;interface မှာ 900 Mbps သွားနေတယ်&quot; လို့ပြောပေမဲ့ <strong>ဘယ်သူက</strong> ဘာလုပ်နေလို့လဲ ဆိုတာကို မပြောနိုင်ပါဘူး။</p>
+<ul>
+<li><strong>Flow data (NetFlow / IPFIX / sFlow)</strong> — router/switch က conversation တွေကို source/destination IP၊ port၊ protocol စတဲ့ key နဲ့ မှတ်ပြီး <strong>flow collector</strong> ဆီ export လုပ်ပါတယ်။ <strong>Top talkers</strong>၊ top protocol၊ ဘယ် app က bandwidth စားနေလဲ ဆိုတာကို မြင်ရတယ်၊ payload တော့ မပါဘူး။</li>
+<li><strong>Packet capture / protocol analyzer</strong> — Wireshark၊ tcpdump လို tool နဲ့ packet တစ်ခုလုံးကို header + payload အထိ ဖမ်းပြီး decode လုပ်တာ။ အနက်ရှိုင်းဆုံး ဒါပေမဲ့ data အရမ်းများလို့ ပြဿနာတစ်ခုချင်းအတွက်သာပဲ။</li>
+<li><strong>Port mirroring (SPAN)</strong> — switch မှာ port တစ်ခုရဲ့ traffic ကို analyzer ချိတ်ထားတဲ့ port ဆီ copy ပို့လို့ capture လုပ်လို့ရအောင် လုပ်ပေးတာ။ (Switch က unicast ကို port တစ်ခုတည်းဆီပဲ ပို့လို့ ဒါမရှိရင် မြင်ရမှာ မဟုတ်ဘူး။)</li>
+<li><strong>API integration</strong> — monitoring tool တွေ၊ ticketing၊ chat တွေကို API နဲ့ ချိတ်ပြီး alert ပေါ်တာနဲ့ ticket အလိုအလျောက်ဖွင့်၊ data အမျိုးမျိုးကို တစ်နေရာတည်းမှာ ပေါင်းကြည့်တာ။</li>
+</ul>
+<figure><img src="images/slide-154.jpg" width="1280" height="720" alt="Slide 154 — Flow data, packet capture, port mirroring and APIs" loading="lazy"><figcaption>Slide 154 — Flow data, packet capture, port mirroring and APIs</figcaption></figure>
+<h3 id="s4-1">Interface တစ်ခုချင်းရဲ့ ကျန်းမာရေး</h3>
+<p><code>show interfaces</code> ရဲ့ counter တွေက ပြဿနာအများစုကို ဖော်ပြပါတယ်။</p>
+<ul>
+<li><strong>Link state</strong> (up/down၊ flapping)၊ <strong>speed/duplex</strong> — duplex mismatch ဆိုရင် late collision တွေ တိုးလာတယ်။</li>
+<li><strong>CRC errors</strong> — frame ပျက်စီးနေ → ကြိုး၊ connector၊ EMI ပြဿနာ။</li>
+<li><strong>Runts</strong> (64 byte အောက်) နဲ့ <strong>giants</strong> (1518 byte အထက်၊ jumbo မဖွင့်ထားရင်)။</li>
+<li><strong>Discards / drops</strong> — buffer ပြည့်လို့ ပစ်လိုက်ရတာ → congestion။</li>
+<li><strong>Utilization</strong> — link ရဲ့ ရာခိုင်နှုန်းသုံးစွဲမှု။</li>
+</ul>
+<figure><img src="images/slide-156.jpg" width="1280" height="720" alt="Slide 156 — Interface counters: CRC, runts, giants, discards" loading="lazy"><figcaption>Slide 156 — Interface counters: CRC, runts, giants, discards</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>Device တွေ ပြောတဲ့စကားကို တစ်နေရာတည်းမှာ စု — Syslog နဲ့ SIEM</h2>
+<p>Device တိုင်းရဲ့ log က ကိုယ့် buffer ထဲမှာပဲ ရှိရင် reboot တာနဲ့ ပျောက်တယ်၊ device 100 ကို တစ်လုံးချင်းဝင်ဖတ်ရတာလည်း မဖြစ်နိုင်ပါဘူး။</p>
+<p><strong>Syslog</strong> က client-server protocol — device တွေက log message တွေကို ဗဟို <strong>Syslog collector</strong> (UDP 514) ဆီ ပို့ပါတယ် (<strong>log aggregation</strong>)။ Message တစ်ခုမှာ timestamp (သို့ sequence number)၊ device-id၊ facility၊ severity၊ mnemonic၊ message text ပါပါတယ်။</p>
+<pre><code>*Dec 2 04:22:57: %LINK-3-UPDOWN: Interface GigabitEthernet0/7, changed state to down</code></pre>
+<p><strong>Severity level</strong> 8 ဆင့် — နည်းလေ ပိုအရေးကြီးလေ၊ level တစ်ခုရွေးလိုက်ရင် အဲဒီ level နဲ့ အောက် (နံပါတ်နည်းတာ) အားလုံးပါလာပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>Level</th><th>Name</th><th>Level</th><th>Name</th></tr></thead><tbody><tr><td>0</td><td>Emergency</td><td>4</td><td>Warning</td></tr><tr><td>1</td><td>Alert</td><td>5</td><td>Notice</td></tr><tr><td>2</td><td>Critical</td><td>6</td><td>Informational</td></tr><tr><td>3</td><td>Error</td><td>7</td><td>Debug</td></tr></tbody></table></div>
+<p>မှတ်နည်း — &quot;<strong>E</strong>very <strong>A</strong>wesome <strong>C</strong>isco <strong>E</strong>ngineer <strong>W</strong>ill <strong>N</strong>eed <strong>I</strong>ce-cream <strong>D</strong>aily&quot;။ Debug (7) က ဆူညံသံများလို့ troubleshoot လုပ်တုန်းသာ ဖွင့်သင့်ပါတယ်။</p>
+<p><strong>SIEM</strong> က Syslog ရဲ့ နောက်အဆင့်ပါ — log တွေကို စုသိမ်းရုံသာမက source အမျိုးမျိုးက event တွေကို <strong>correlation</strong> လုပ်ပြီး (ဥပမာ firewall deny + မှားယွင်းလော့ဂ်အင် 50 ကြိမ် + ညသန်းခေါင်း login အောင်) real-time alert၊ dashboard၊ compliance report၊ retention၊ forensic analysis ပေးပါတယ်။</p>
+<h3 id="s5-1">Monitoring solution တွေ</h3>
+<ul>
+<li><strong>Network discovery</strong> — network ထဲမှာ ဘာ device တွေရှိလဲ ရှာ၊ <strong>ad hoc</strong> (လိုမှ) သို့ <strong>scheduled</strong> (ပုံမှန်) နဲ့ မသိတဲ့ device ပေါ်လာရင် သိနိုင်တယ်။</li>
+<li><strong>Traffic analysis</strong> — flow/capture နဲ့ bottleneck၊ မသင့်လျော်တဲ့ traffic ရှာ။</li>
+<li><strong>Performance monitoring</strong> — metric တွေကို baseline နဲ့ယှဉ်။</li>
+<li><strong>Availability monitoring</strong> — uptime/downtime တွက်၊ SLA ပြည့်မပြည့်။</li>
+<li><strong>Configuration monitoring</strong> — config ပြောင်းလဲမှုတွေကို သိမ်း၊ ခွင့်မပြုတဲ့ ပြောင်းလဲမှု (drift) ရှိရင် alert။</li>
+</ul>
+<figure><img src="images/slide-157.jpg" width="1280" height="720" alt="Slide 157 — Syslog, SIEM and monitoring solutions" loading="lazy"><figcaption>Slide 157 — Syslog, SIEM and monitoring solutions</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Downtime မဖြစ်ခင်သိဖို့ device ရဲ့ temperature၊ CPU၊ memory နဲ့ network ရဲ့ bandwidth၊ latency၊ jitter၊ loss ကို နားလည်ရမယ်၊ baseline နဲ့ ယှဉ်ရမယ်။ Device များလာလို့ SNMP (v1/v2c ရဲ့ clear-text ပြဿနာကြောင့် v3)၊ ဘယ်သူက bandwidth စားလဲသိဖို့ NetFlow၊ အနက်ရှိုင်းသိဖို့ packet capture + port mirroring၊ log တွေ ပျောက်မသွားဖို့ Syslog၊ event တွေကို ချိတ်ဆက်ကြည့်ဖို့ SIEM ပေါ်လာတယ်။</p>
+<figure><img src="images/slide-158.jpg" width="1280" height="720" alt="Slide 158 — Chapter 14 exam essentials" loading="lazy"><figcaption>Slide 158 — Chapter 14 exam essentials</figcaption></figure>
+<h3 id="s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Source ကနေ destination အထိ ကြာချိန်?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Latency</p></details></li>
+<li><p>Latency ရဲ့ ကွာခြားမှု၊ VoIP အသံကျိုးစေတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Jitter</p></details></li>
+<li><p>NMS က SNMP statistics မစုခင် load လုပ်ရမယ့်ဟာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Vendor ရဲ့ MIB</p></details></li>
+<li><p>Threshold ကျော်တာနဲ့ agent က NMS ဆီ ကိုယ်တိုင်ပို့တာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Trap (UDP 162)</p></details></li>
+<li><p>Authentication + encryption ပါတဲ့ SNMP version?</p><details><summary>အဖြေကြည့်ရန်</summary><p>SNMPv3</p></details></li>
+<li><p>Top talkers၊ top protocol ကို ပြတဲ့ data?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Flow data (NetFlow)</p></details></li>
+<li><p>Network ရဲ့ ပုံမှန် performance မှတ်တမ်း?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Baseline</p></details></li>
+<li><p>Switch မှာ analyzer ဆီ traffic copy ပို့တဲ့ feature?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Port mirroring (SPAN)</p></details></li>
+<li><p>Syslog severity 0 နဲ့ 7?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Emergency နဲ့ Debug</p></details></li>
+<li><p>Severity 4 ရွေးရင် ဘာတွေရလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>0–4 (Emergency မှ Warning အထိ)</p></details></li>
+<li><p>Event တွေကို correlate လုပ်ပြီး real-time security alert ပေးတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>SIEM</p></details></li>
+<li><p>CRC error တွေ တိုးနေရင် ဘာကို အရင်စစ်မလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>ကြိုး၊ connector၊ interference (layer 1)</p></details></li>
+<li><p>SNMP polling နဲ့ trap ရဲ့ port?</p><details><summary>အဖြေကြည့်ရန်</summary><p>UDP 161 နဲ့ 162</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 14 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/training/Network-101/13.Remote-Network-Access/"><span>← Chapter 13</span>Remote Network Access</a><a class="next" href="/training/Network-101/15.Organizational-Documents-and-Policies/"><span>Chapter 15 →</span>Organizational Documents and Policies</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 14 · <a href="/training/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
