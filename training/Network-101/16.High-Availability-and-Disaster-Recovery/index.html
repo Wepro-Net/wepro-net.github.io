@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16 – High Availability နဲ့ Disaster Recovery — Network+ (မြန်မာ)</title>
+<meta name="description" content="ဆေးရုံဆီ အေရးပေါ်ပြေးလာပါမှ &amp;quot;system down ဖြစ်နေလို့&amp;quot; ဆိုရင် ဘယ်လိုခံစားရမလဲ? တစ်ခုပျက်လည်း ဆက်အလုပ်လုပ်နိုင်ဖို့ (HA) နဲ့ အကုန်ပျက်ရင်လည်း ပြန်ထနိုင်ဖို့ (DR) ပြင်ဆင်ပုံကို ကြည့်ရအောင်။">
+<meta property="og:title" content="Chapter 16 – High Availability နဲ့ Disaster Recovery">
+<meta property="og:description" content="ဆေးရုံဆီ အေရးပေါ်ပြေးလာပါမှ &amp;quot;system down ဖြစ်နေလို့&amp;quot; ဆိုရင် ဘယ်လိုခံစားရမလဲ? တစ်ခုပျက်လည်း ဆက်အလုပ်လုပ်နိုင်ဖို့ (HA) နဲ့ အကုန်ပျက်ရင်လည်း ပြန်ထနိုင်ဖို့ (DR) ပြင်ဆင်ပုံကို ကြည့်ရအောင်။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 16</span>
+<h1>Chapter 16 – High Availability နဲ့ Disaster Recovery</h1>
+<p class="lede">ဆေးရုံဆီ အေရးပေါ်ပြေးလာပါမှ &quot;system down ဖြစ်နေလို့&quot; ဆိုရင် ဘယ်လိုခံစားရမလဲ? တစ်ခုပျက်လည်း ဆက်အလုပ်လုပ်နိုင်ဖို့ (HA) နဲ့ အကုန်ပျက်ရင်လည်း ပြန်ထနိုင်ဖို့ (DR) ပြင်ဆင်ပုံကို ကြည့်ရအောင်။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Single point of failure ကို ရှာဖျက်ခြင်း — HA ရဲ့ အခြေခံအဆောက်အဦးများ</a></li><li><a href="#s2">Default gateway ပျက်ရင် — FHRP အနက်</a><ul><li><a href="#s2-1">HSRP (Cisco proprietary)</a></li><li><a href="#s2-2">VRRP (open standard)</a></li></ul></li><li><a href="#s3">&quot;ဘယ်လောက်မြန်မြန်ပြန်ထရမလဲ&quot; ကို ဂဏန်းနဲ့ပြောခြင်း — DR Metrics</a></li><li><a href="#s4">Data center တစ်ခုလုံး ပျက်ရင် — DR Sites</a><ul><li><a href="#s4-1">Backup နဲ့ စမ်းသပ်ခြင်း</a></li></ul></li><li><a href="#s5">မီး၊ အပူ၊ စိုထိုင်းဆမ်း၊ မီးလောင် — Power နဲ့ Environment</a><ul><li><a href="#s5-1">Power</a></li><li><a href="#s5-2">Environment</a></li></ul></li><li><a href="#s6">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Single point of failure ကို ရှာဖျက်ခြင်း — HA ရဲ့ အခြေခံအဆောက်အဦးများ</h2>
+<p><strong>High availability</strong> ဆိုတာ အချိန်ကာလတစ်ခုအတွင်း သတ်မှတ်ထားတဲ့ uptime ကို အာမခံနိုင်အောင် ဒီဇိုင်းလုပ်တာပါ။ နည်းလမ်းက ရိုးရိုးလေး — တစ်ခုတည်းရှိလို့ ပျက်ရင်အကုန်ရပ်တဲ့ <strong>single point of failure</strong> တိုင်းကို နှစ်ခုသို့သို့ လုပ်လိုက်တာပါ။</p>
+<ul>
+<li><strong>Load balancing</strong> — server အများကြား request တွေကို ခွဲဝေ၊ တစ်လုံးပျက်ရင် ကျန်တဲ့သူတွေဆီပဲ ပို့။</li>
+<li><strong>Multipathing</strong> — server နဲ့ SAN storage ကြား HBA၊ SAN switch၊ storage processor လမ်းကြောင်း အများကြီး။</li>
+<li><strong>NIC teaming</strong> — NIC နှစ်ခုကို logical NIC တစ်ခုအဖြစ် ပေါင်း၊ bandwidth + failover။</li>
+<li><strong>Switch stacking / clustering</strong> — switch အများကို တစ်လုံးတည်းလို စီမံ၊ member တစ်လုံးပျက်လည်း stack ဆက်အလုပ်လုပ်။</li>
+<li><strong>Redundant power supply</strong> — PSU နှစ်ခု၊ တစ်ခုစီကို မတူတဲ့ circuit/PDU နဲ့ချိတ်။</li>
+<li><strong>Storage redundancy (RAID)</strong> — RAID 1 (mirror)၊ RAID 5 (parity၊ disk တစ်လုံးပျက်ခံ)၊ RAID 10 (mirror + stripe)။ RAID 0 က speed သက်သက်၊ redundancy မရှိ။</li>
+<li><strong>Clusters</strong> — server အမျိုးမျိုးက service တစ်ခုတည်းကို ပူးတွဲပေးပြီး node တစ်ခုပျက်ရင် နောက်တစ်ခုက ယူ။</li>
+</ul>
+<figure><img src="images/slide-169.jpg" width="1280" height="720" alt="Slide 169 — Removing single points of failure" loading="lazy"><figcaption>Slide 169 — Removing single points of failure</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>Default gateway ပျက်ရင် — FHRP အနက်</h2>
+<p>Host တိုင်းမှာ gateway IP တစ်ခုပဲ ရိုက်ထားလို့ router နှစ်လုံး ရှိနေရင်တောင် ပထမတစ်လုံးပျက်ရင် host တွေ အပြင်မထွက်နိုင်ပါဘူး။ <strong>FHRP</strong> က router တွေကြား <strong>virtual IP + virtual MAC</strong> တစ်ခုကို မျှဝေပြီး active router ပျက်တာနဲ့ standby က ချက်ချင်း လွှဲယူပေးပါတယ် — host ဘက်က ဘာမှမပြောင်းရဘူး။</p>
+<h3 id="s2-1">HSRP (Cisco proprietary)</h3>
+<ul>
+<li>Group ထဲက router တွေက multicast <strong>Hello</strong> တွေဖလှယ်ပြီး <strong>priority</strong> (default 100၊ မြင့်လေနိုင်လေ) နဲ့ <strong>active</strong> နဲ့ <strong>standby</strong> ရွေးတယ်။</li>
+<li><strong>Hello timer</strong> default 3 စက္ကန့်၊ <strong>hold timer</strong> 10 စက္ကန့် (အနည်းဆုံး hello ရဲ့ သုံးဆ) — hold time အတွင်း Hello မရရင် standby က active ဖြစ်လာတယ်။ Network ကြီးတွေမှာ sub-second timer (hello 200 ms) သုံးတတ်ပေမဲ့ group များရင် CPU load သတိထားရမယ်။</li>
+<li>Virtual MAC ပုံစံ <strong>0000.0c07.acXX</strong> (XX = group number၊ ဥပမာ group 10 = 0000.0c07.ac0a)။</li>
+<li><strong>Preempt</strong> မဖွင့်ထားရင် priority မြင့်တဲ့ router ပြန်လာလည်း active ပြန်မယူပါဘူး။</li>
+</ul>
+<h3 id="s2-2">VRRP (open standard)</h3>
+<p>HSRP နဲ့ လုပ်ပုံအတူတူပဲ — <strong>master</strong> နဲ့ <strong>backup</strong> လို့ခေါ်ပြီး vendor မရွေးသုံးလို့ရတယ်။ Virtual MAC က <strong>0000.5e00.01XX</strong>၊ router ရဲ့ interface IP ကိုပဲ virtual IP အဖြစ်သုံးလို့ရပြီး preempt က default ဖွင့်ထားပါတယ်။</p>
+<p>Firewall နှစ်လုံး HA လုပ်လည်း ဒီသဘောပဲ၊ ဒါပေမဲ့ inbound အတွက် ISP ဘက်ကပါ support ရမယ်။</p>
+<figure><img src="images/slide-170.jpg" width="1280" height="720" alt="Slide 170 — HSRP vs VRRP" loading="lazy"><figcaption>Slide 170 — HSRP vs VRRP</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>&quot;ဘယ်လောက်မြန်မြန်ပြန်ထရမလဲ&quot; ကို ဂဏန်းနဲ့ပြောခြင်း — DR Metrics</h2>
+<p>&quot;မြန်မြန်ပြန်ထမယ်&quot; ဆိုတာ ပါးစပ်ကတိသက်သက်ပါ။ Business နဲ့ IT သဘောတူဖို့ ဂဏန်းလိုပါတယ်။</p>
+<ul>
+<li><strong>MTBF (Mean Time Between Failures)</strong> — ပျက်မှုတစ်ခုနဲ့တစ်ခုကြား ပျမ်းမျှအချိန်။ မြင့်လေ ယုံကြည်ရလေ။ Hardware ဝယ်တဲ့အခါ နှိုင်းယှဉ်ရေး။</li>
+<li><strong>MTTR (Mean Time To Repair)</strong> — ပျက်ပြီးကနေ ပြန်ကောင်းသည်အထိ ပျမ်းမျှအချိန်။ နည်းလေ ကောင်းလေ — spare part သိုလှောင်ထားတာ၊ support contract တွေက MTTR ကို လျှော့ပေးတယ်။</li>
+<li><strong>RPO (Recovery Point Objective)</strong> — data ဘယ်လောက်အထိ ဆုံးရှုံးခံနိုင်လဲ (အချိန်နဲ့တိုင်း)။ RPO 4 နာရီ ဆိုရင် အနည်းဆုံး 4 နာရီတစ်ခါ backup လုပ်ရမယ်။</li>
+<li><strong>RTO (Recovery Time Objective)</strong> — service ကို ဘယ်လောက်အချိန်အတွင်း ပြန်ထရမလဲ။ RTO တိုလေ DR site ဈေးကြီးလေ။</li>
+</ul>
+<p>မှတ်နည်း — RPO က &quot;နောက်ပြန်ကြည့်&quot; (data ဘယ်လောက်ပျောက်မလဲ)၊ RTO က &quot;ရှေ့ကိုကြည့်&quot; (ဘယ်တော့ပြန်ထမလဲ)။ ပြင်ဆင်ထားတဲ့ maintenance (planned downtime) ကိုတော့ ဒီတွက်ချက်ထဲ ပုံမှန်အားဖြင့် မထည့်ပါဘူး။</p>
+<figure><img src="images/slide-171.jpg" width="1280" height="720" alt="Slide 171 — MTBF, MTTR, RPO and RTO" loading="lazy"><figcaption>Slide 171 — MTBF, MTTR, RPO and RTO</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>Data center တစ်ခုလုံး ပျက်ရင် — DR Sites</h2>
+<p>မီးလောင်၊ ရေကြီး၊ လျှပ်စစ်ပျက်တာ ရက်ပေါင်းများစွာဆိုရင် HA တစ်ခုတည်းနဲ့ မလုံလောက်တော့ပါဘူး — အခြားနေရာတစ်ခုမှာ ပြန်ထဖို့ <strong>DR site</strong> လိုပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>Site</th><th>ပါရှိတာ</th><th>Recovery time</th><th>ကုန်ကျစရိတ်</th></tr></thead><tbody><tr><td><strong>Cold</strong></td><td>နေရာ၊ လျှပ်စစ်၊ အေးပေးစက် — equipment မရှိ</td><td>ရက်/ပတ်ပေါင်းများစွာ</td><td>အနည်းဆုံး</td></tr><tr><td><strong>Warm</strong></td><td>Equipment တချို့ရှိ၊ data မနေ့ပိုင်း backup</td><td>နာရီပိုင်း–ရက်ပိုင်း</td><td>အလယ်အလတ်</td></tr><tr><td><strong>Hot</strong></td><td>Production နဲ့အတူတူ၊ data real-time sync</td><td>မိနစ်ပိုင်း</td><td>အများဆုံး</td></tr><tr><td><strong>Cloud</strong></td><td>Cloud provider ပေါ် VM/replica (DRaaS)</td><td>ဒီဇိုင်းအပေါ်မူတည်</td><td>သုံးသလောက်ပေး</td></tr></tbody></table></div>
+<p><strong>Active-passive</strong> မှာ site/device တစ်ခုပဲ traffic ကိုင်ပြီး နောက်တစ်ခုက စောင့်နေတယ် — ရိုးရှင်းပေမဲ့ standby resource အလကားရှိ။ <strong>Active-active</strong> မှာ နှစ်ခုလုံး traffic ကိုင်လို့ resource အပြည့်သုံးပေမဲ့ တစ်ခုပျက်ရင် ကျန်တစ်ခုက load အကုန်ဆောင်နိုင်ဖို့ capacity ပိုထားရမယ် (ဥပမာ နှစ်လုံးစလုံး 50% အောက်)။ <strong>Multiple ISP / diverse path</strong> — ISP နှစ်ခု၊ ကြိုးလမ်းကြောင်းလည်း မတူရမယ် (တူးဖော်စက်တစ်လုံးက နှစ်ခုလုံးကို ဖြတ်သွားတတ်လို့)။</p>
+<figure><img src="images/slide-172.jpg" width="1280" height="720" alt="Slide 172 — Cold, warm, hot and cloud sites" loading="lazy"><figcaption>Slide 172 — Cold, warm, hot and cloud sites</figcaption></figure>
+<h3 id="s4-1">Backup နဲ့ စမ်းသပ်ခြင်း</h3>
+<ul>
+<li><strong>Full</strong> — အကုန်။ Restore မြန်၊ backup နှေးပြီး storage စား။</li>
+<li><strong>Incremental</strong> — နောက်ဆုံး backup (ဘယ်အမျိုးမဆို) ကတည်းက ပြောင်းတာပဲ။ Backup မြန်၊ restore မှာ full + incremental အားလုံးလို။</li>
+<li><strong>Differential</strong> — နောက်ဆုံး full ကတည်းက ပြောင်းသမျှ။ Restore မှာ full + နောက်ဆုံး differential ပဲလို။</li>
+<li><strong>Snapshot</strong> — VM/storage ရဲ့ အချိန်တစ်ခုမှာရှိတဲ့ အခြေအနေ။</li>
+<li><strong>Network device config</strong> — running config ကို TFTP/SFTP server ဆီ ပုံမှန် backup။ Device အစားထိုးရင် config ပြန်ထည့်ရုံပဲ။</li>
+</ul>
+<p>Backup ရှိတိုင်း restore ရတာမဟုတ်ပါဘူး — စမ်းသပ်ရပါမယ်။ <strong>Tabletop exercise</strong> က လူတွေစားပွဲဝိုင်းထိုင်ပြီး scenario တစ်ခုကို အဆင့်လိုက် ဆွေးနွေးပြီး plan ထဲက အပေါက်တွေကို ရှာတာ — ဈေးသက်သာပါတယ်။ <strong>Validation test</strong> က တကယ် restore၊ failover လုပ်ကြည့်ပြီး RTO/RPO ပြည့်မပြည့် အတည်ပြုတာ။</p>
+<figure><img src="images/slide-173.jpg" width="1280" height="720" alt="Slide 173 — Backup types and DR testing" loading="lazy"><figcaption>Slide 173 — Backup types and DR testing</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>မီး၊ အပူ၊ စိုထိုင်းဆမ်း၊ မီးလောင် — Power နဲ့ Environment</h2>
+<p>Redundant router တွေရှိနေလည်း မီးပျက်ရင် အကုန်ပျက်ပါတယ်။ မြန်မာနိုင်ငံလို မီးမမှန်တဲ့နေရာမှာ ဒီအပိုင်းက အရေးအကြီးဆုံးပါ။</p>
+<h3 id="s5-1">Power</h3>
+<ul>
+<li><strong>UPS</strong> — မီးပျက်တာနဲ့ battery ကနေ ချက်ချင်း ပေးပါတယ် — generator စက်နိုးချိန်သို့ device တွေကို ပုံမှန် shutdown လုပ်ချိန်ရအောင်။ Standby (offline)၊ line-interactive၊ online (double-conversion — အကောင်းဆုံး မီးအေးအပူ၊ voltage အတက်အကျကို သန့်စင်ပေး) သုံးမျိုးရှိပါတယ်။</li>
+<li><strong>Generator</strong> — ကြာကြာ မီးပျက်ရင်။ UPS က generator စက်နိုးချိန်ကိုပဲ ဖုံးပေးတာ။</li>
+<li><strong>PDU</strong> — rack ထဲမှာ မီးဖြန့်ဖေးနိုင်တဲ့ ပလပ်စီး။ Managed PDU တွေက outlet တစ်ခုချင်းစီကို အဝေးကနေ power cycle၊ load တိုင်း၊ temperature/humidity sensor ချိတ်လို့ရတယ်။</li>
+<li><strong>Power load နဲ့ voltage</strong> — circuit တစ်ခုပေါ် load အများကြီး မတင်ရ (ပုံမှန် 80% အောက်)၊ equipment ရဲ့ voltage (110/220V) နဲ့ ကိုက်ရမယ်၊ redundant PSU နှစ်ခုကို circuit မတူတဲ့ PDU နှစ်ခုနဲ့ ချိတ်။</li>
+</ul>
+<h3 id="s5-2">Environment</h3>
+<ul>
+<li><strong>Temperature / HVAC</strong> — အပူက component သက်တမ်းကို တိုက်ရိုက်ဖြတ်တဲ့ရန်သူ၊ hot/cold aisle နဲ့ လေစီးကို စီမံ။</li>
+<li><strong>Humidity</strong> — များရင် connection တွေ သံခေးတက် (corrosion)၊ နည်းရင် static electricity (ESD)။ သင့်တော်တဲ့ relative humidity ကို sensor နဲ့ စောင့်ကြည့်။</li>
+<li><strong>Fire suppression</strong> — <strong>wet pipe</strong> (ပိုက်ထဲ ရေအမြဲရှိ)၊ <strong>dry pipe</strong> (ပိုက်ထဲ လေဖိအားသာ၊ ဖွင့်မှ ရေဝင် — အေးခဲနိုင်တဲ့နေရာ)၊ <strong>pre-action</strong> (dry pipe ပါပဲ detector နှစ်ဆင့်တပ်ဆင်လို့ မတော်တဆမ်းမပန်း — data center အတွက် ရေစနစ်ထဲမှာ အကောင်းဆုံး)၊ <strong>deluge</strong> (ခေါင်းကုန်ဖွင့်၊ စက်ရုံမျိုး)၊ <strong>clean agent</strong> (FM-200၊ Novec 1230၊ argon/inert gas — ရေမသုံးလို့ equipment မပျက်)။</li>
+</ul>
+<figure><img src="images/slide-174.jpg" width="1280" height="720" alt="Slide 174 — UPS, PDU, generator, HVAC and fire suppression" loading="lazy"><figcaption>Slide 174 — UPS, PDU, generator, HVAC and fire suppression</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Device တစ်လုံးပျက်လည်း ဆက်အလုပ်လုပ်ဖို့ load balancing၊ NIC teaming၊ stacking၊ RAID၊ cluster၊ FHRP (HSRP/VRRP)။ Site တစ်ခုလုံးပျက်ရင် cold/warm/hot/cloud DR site၊ RPO/RTO နဲ့ ဘယ်လောက်ပြင်ဆင်ရမလဲ ဆုံးဖြတ်ပြီး backup နဲ့ tabletop/validation test နဲ့ စမ်းသပ်။ အားလုံးရဲ့ အောက်ခံမှာ UPS၊ generator၊ PDU၊ HVAC၊ fire suppression ရှိရမယ်။</p>
+<figure><img src="images/slide-175.jpg" width="1280" height="720" alt="Slide 175 — Chapter 16 exam essentials" loading="lazy"><figcaption>Slide 175 — Chapter 16 exam essentials</figcaption></figure>
+<h3 id="s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Data ဘယ်လောက်အထိ ဆုံးရှုံးခံနိုင်လဲ သတ်မှတ်တာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>RPO</p></details></li>
+<li><p>Service ကို ဘယ်လောက်အချိန်အတွင်း ပြန်ထရမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>RTO</p></details></li>
+<li><p>Hardware ဝယ်ရာမှာ မြင့်လေကောင်းလေ metric?</p><details><summary>အဖြေကြည့်ရန်</summary><p>MTBF</p></details></li>
+<li><p>HSRP ရဲ့ default hello နဲ့ hold timer?</p><details><summary>အဖြေကြည့်ရန်</summary><p>3 စက္ကန့်၊ 10 စက္ကန့်</p></details></li>
+<li><p>HSRP group 10 ရဲ့ virtual MAC?</p><details><summary>အဖြေကြည့်ရန်</summary><p>0000.0c07.ac0a</p></details></li>
+<li><p>Vendor မရွေးသုံးလို့ရတဲ့ FHRP?</p><details><summary>အဖြေကြည့်ရန်</summary><p>VRRP</p></details></li>
+<li><p>Equipment မရှိတဲ့ အခန်းနဲ့ လျှပ်စစ်သာရှိတဲ့ DR site?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Cold site</p></details></li>
+<li><p>မိနစ်ပိုင်းအတွင်း ပြန်ထနိုင်တဲ့ DR site?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Hot site</p></details></li>
+<li><p>Server နှစ်လုံးစလုံး တပြိုင်နက် traffic ကိုင်တဲ့ HA ပုံစံ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Active-active</p></details></li>
+<li><p>Restore မှာ full + နောက်ဆုံး တစ်ခုပဲ လိုတဲ့ backup?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Differential</p></details></li>
+<li><p>လူတွေစားပွဲဝိုင်းထိုင်ပြီး DR plan ကို scenario နဲ့ ဆွေးနွေးစမ်းသပ်တာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Tabletop exercise</p></details></li>
+<li><p>ရေမသုံးဘဲ မီးငြိမ်းတဲ့ system?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Clean agent (FM-200 စသည်)</p></details></li>
+<li><p>Rack ထဲမှာ outlet တစ်ခုချင်းကို အဝေးကနေ power cycle လုပ်လို့ရတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Managed PDU</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 16 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/training/Network-101/15.Organizational-Documents-and-Policies/"><span>← Chapter 15</span>Organizational Documents and Policies</a><a class="next" href="/training/Network-101/17.Data-Center-Architecture-and-Cloud-Concepts/"><span>Chapter 17 →</span>Data Center Architecture and Cloud Concepts</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 16 · <a href="/training/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>

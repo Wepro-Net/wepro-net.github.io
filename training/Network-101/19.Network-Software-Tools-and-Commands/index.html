@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19 – Network Software Tools နဲ့ Commands — Network+ (မြန်မာ)</title>
+<meta name="description" content="Chapter 18 မှာ &amp;quot;ဘယ်လိုတွေးရမလဲ&amp;quot; ကိုသင်ခဲ့ရင် ဒီ chapter က &amp;quot;ဘာနဲ့စစ်ရမလဲ&amp;quot; ပါ။ Tool တစ်ခုချင်းသိရုံနဲ့မပြီး ဘယ်ပြဿနာမှာ ဘယ် tool ကိုကောက်ရမလဲ ဆိုတာက အဓိကပါ။">
+<meta property="og:title" content="Chapter 19 – Network Software Tools နဲ့ Commands">
+<meta property="og:description" content="Chapter 18 မှာ &amp;quot;ဘယ်လိုတွေးရမလဲ&amp;quot; ကိုသင်ခဲ့ရင် ဒီ chapter က &amp;quot;ဘာနဲ့စစ်ရမလဲ&amp;quot; ပါ။ Tool တစ်ခုချင်းသိရုံနဲ့မပြီး ဘယ်ပြဿနာမှာ ဘယ် tool ကိုကောက်ရမလဲ ဆိုတာက အဓိကပါ။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 19</span>
+<h1>Chapter 19 – Network Software Tools နဲ့ Commands</h1>
+<p class="lede">Chapter 18 မှာ &quot;ဘယ်လိုတွေးရမလဲ&quot; ကိုသင်ခဲ့ရင် ဒီ chapter က &quot;ဘာနဲ့စစ်ရမလဲ&quot; ပါ။ Tool တစ်ခုချင်းသိရုံနဲ့မပြီး ဘယ်ပြဿနာမှာ ဘယ် tool ကိုကောက်ရမလဲ ဆိုတာက အဓိကပါ။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">&quot;ရောက်လား၊ ဘယ်မှာပြတ်လဲ&quot; — Connectivity Commands</a><ul><li><a href="#s1-1">ip / ifconfig / ipconfig — ကိုယ့်ကိုယ်အရင်စစ်</a></li><li><a href="#s1-2">ping — အသက်ရှိလား</a></li><li><a href="#s1-3">traceroute / tracert / mtr — ဘယ် hop မှာပြတ်လဲ</a></li><li><a href="#s1-4">arp — IP နဲ့ MAC</a></li><li><a href="#s1-5">route — ကိုယ့်စက်ရဲ့ routing table</a></li></ul></li><li><a href="#s2">Name နဲ့ traffic ကို အနီးကပ်ကြည့် — DNS နဲ့ Analysis Tools</a><ul><li><a href="#s2-1">nslookup နဲ့ dig</a></li><li><a href="#s2-2">netstat — ကိုယ့်စက်မှာ ဘာ connection တွေရှိလဲ</a></li><li><a href="#s2-3">Protocol analyzer နဲ့ tcpdump</a></li><li><a href="#s2-4">Nmap — ဘယ်သူရှိလဲ၊ ဘာဖွင့်ထားလဲ</a></li><li><a href="#s2-5">Speed tester နဲ့ Wi-Fi analyzer (software)</a></li></ul></li><li><a href="#s3">Device ကိုယ်တိုင်ကို မေးကြည့် — Basic Device Commands နဲ့ LLDP/CDP</a><ul><li><a href="#s3-1">LLDP / CDP — အိမ်နီးချင်းက ဘယ်သူလဲ</a></li></ul></li><li><a href="#s4">Software နဲ့မရတဲ့ ပြဿနာ — Hardware Tools</a></li><li><a href="#s5">ဘယ်ပြဿနာ၊ ဘယ် tool — Scenario နဲ့ တွဲကြည့်</a></li><li><a href="#s6">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>&quot;ရောက်လား၊ ဘယ်မှာပြတ်လဲ&quot; — Connectivity Commands</h2>
+<h3 id="s1-1">ip / ifconfig / ipconfig — ကိုယ့်ကိုယ်အရင်စစ်</h3>
+<p>ဘာပြဿနာမဆို ပထမဆုံးမေးရမယ့်မေးခွန်းက &quot;ကိုယ့်မှာ IP ဘာရနေလဲ&quot; ပါ။</p>
+<pre><code>C:\&gt; ipconfig /all          # Windows — IP၊ mask၊ gateway၊ DNS၊ DHCP server၊ MAC
+C:\&gt; ipconfig /release &amp;&amp; ipconfig /renew
+C:\&gt; ipconfig /flushdns
+$ ip addr show              # Linux (ifconfig ကို အစားထိုး)
+$ ip route show</code></pre>
+<p>169.254.x.x တွေ့ရင် DHCP ပြဿနာ၊ gateway မရှိရင် remote မရောက်။</p>
+<h3 id="s1-2">ping — အသက်ရှိလား</h3>
+<p>ICMP echo request/reply နဲ့ host ရောက်မရောက်၊ latency၊ loss စစ်ပါတယ်။ <code>ping -t</code> (Windows မှာ ဆက်တိုက်)၊ <code>-n</code> (အကြိမ်ရေ)၊ <code>-l</code> (size)၊ <code>-f</code> (don&#x27;t fragment — MTU စစ်)။ Firewall က ICMP ပိတ်ထားရင် ping မရပေမဲ့ service ရနေနိုင်တယ်ဆိုတာ သတိထားပါ။</p>
+<h3 id="s1-3">traceroute / tracert / mtr — ဘယ် hop မှာပြတ်လဲ</h3>
+<p>TTL ကို 1၊ 2၊ 3... တိုးပို့ပြီး router တစ်လုံးချင်းက ICMP time exceeded ပြန်ပို့လို့ လမ်းကြောင်းတစ်ခုလုံးကို မြင်ရပါတယ်။ <strong>tracert</strong> က Windows၊ <strong>traceroute</strong> က Linux/macOS/router။ <strong>mtr</strong> (Windows မှာ <strong>pathping</strong>) က ping + traceroute ပေါင်းပြီး hop တစ်ခုချင်းရဲ့ loss/latency statistics ပေးပါတယ်။</p>
+<h3 id="s1-4">arp — IP နဲ့ MAC</h3>
+<p><code>arp -a</code> နဲ့ ARP cache ကြည့်။ Gateway ရဲ့ MAC မှားနေရင် (သို့ မတူတဲ့ IP တွေမှာ MAC တူနေရင်) ARP spoofing သံသယ။ <code>arp -d</code> နဲ့ ဖျက်။</p>
+<h3 id="s1-5">route — ကိုယ့်စက်ရဲ့ routing table</h3>
+<p><code>route print</code> (Windows) / <code>ip route</code> (Linux) နဲ့ default route၊ VPN ကထည့်ထားတဲ့ route တွေကို ကြည့်နိုင်ပါတယ်။ Linux မှာ host firewall ကို <strong>iptables</strong> နဲ့ စစ်/ပြင်။</p>
+<figure><img src="images/slide-195.jpg" width="1280" height="720" alt="Slide 195 — ipconfig, ping, traceroute, arp" loading="lazy"><figcaption>Slide 195 — ipconfig, ping, traceroute, arp</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>Name နဲ့ traffic ကို အနီးကပ်ကြည့် — DNS နဲ့ Analysis Tools</h2>
+<h3 id="s2-1">nslookup နဲ့ dig</h3>
+<p>IP နဲ့ ping ရပေမဲ့ name နဲ့မရရင် DNS ပါ။</p>
+<pre><code>C:\&gt; nslookup www.example.com
+C:\&gt; nslookup -type=mx example.com 8.8.8.8
+$ dig example.com A
+$ dig +short example.com MX
+$ dig @1.1.1.1 example.com</code></pre>
+<p><strong>nslookup</strong> က Windows/Linux နှစ်မျိုးလုံးမှာရှိ၊ <strong>dig</strong> က output အသေးစိတ်ပိုပြပြီး Linux admin တွေ ပိုကြိုက်ပါတယ်။ Server တစ်ခုချင်းကို သတ်မှတ်မေးနိုင်လို့ &quot;ကိုယ့် DNS server ပြဿနာလား၊ record ကိုယ်တိုင်မှားနေတာလား&quot; ခွဲခြားနိုင်ပါတယ်။</p>
+<h3 id="s2-2">netstat — ကိုယ့်စက်မှာ ဘာ connection တွေရှိလဲ</h3>
+<p><code>netstat -an</code> နဲ့ listening port နဲ့ established connection တွေ၊ <code>-b</code> (Windows) နဲ့ ဘယ် program က ဖွင့်ထားလဲ၊ <code>-r</code> နဲ့ routing table။ မသိတဲ့ port တစ်ခု LISTENING ဖြစ်နေရင် malware သံသယ။ Linux မှာ <code>ss</code> က အသစ်။</p>
+<h3 id="s2-3">Protocol analyzer နဲ့ tcpdump</h3>
+<p><strong>Protocol analyzer (Wireshark)</strong> က packet တွေကို capture လုပ်ပြီး layer တိုင်း decode လုပ်ပြပါတယ် — TCP handshake မပြီးတာ၊ retransmission၊ DHCP offer မရတာ စတာတွေကို မျက်စိနဲ့မြင်ရတယ်။ <strong>tcpdump</strong> က GUI မရှိတဲ့ Linux server/router မှာ command line နဲ့ capture လုပ်ပြီး <code>.pcap</code> file ကို Wireshark နဲ့ ပြန်ဖွင့်လို့ရပါတယ်။</p>
+<pre><code>$ sudo tcpdump -i eth0 host 10.1.1.5 and port 53 -w dns.pcap</code></pre>
+<h3 id="s2-4">Nmap — ဘယ်သူရှိလဲ၊ ဘာဖွင့်ထားလဲ</h3>
+<p><strong>Nmap</strong> က network scanner — host discovery၊ open port၊ service version၊ OS fingerprint။ Admin အတွက် inventory နဲ့ audit၊ attacker အတွက် reconnaissance — ဒါကြောင့် <strong>ခွင့်ပြုချက်ရှိမှ</strong> scan လုပ်ရပါမယ်။ <code>nmap -sn 192.168.1.0/24</code> (ping sweep)၊ <code>nmap -sV 10.1.1.5</code> (service version)။ ရိုးရှင်းတဲ့ <strong>IP scanner</strong> tool တွေလည်း ရှိပါတယ်။</p>
+<h3 id="s2-5">Speed tester နဲ့ Wi-Fi analyzer (software)</h3>
+<p><strong>Speed tester</strong> (iPerf၊ web speed test) က throughput တကယ်ရလား တိုင်းတာ — ISP က ကတိပေးထားတဲ့ speed ရလား စစ်ဖို့။ <strong>Wi-Fi analyzer</strong> app က နီးကပ်က SSID၊ channel၊ signal (dBm) တွေကိုပြလို့ channel overlap၊ coverage hole ရှာဖို့။ <strong>NetFlow analyzer</strong> က top talker တွေကိုပြ။</p>
+<figure><img src="images/slide-196.jpg" width="1280" height="720" alt="Slide 196 — nslookup/dig, netstat, Wireshark/tcpdump, Nmap" loading="lazy"><figcaption>Slide 196 — nslookup/dig, netstat, Wireshark/tcpdump, Nmap</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>Device ကိုယ်တိုင်ကို မေးကြည့် — Basic Device Commands နဲ့ LLDP/CDP</h2>
+<p>Switch/router ပေါ်မှာ အသုံးအများဆုံး show command တွေ (Cisco syntax) —</p>
+<div class="tbl"><table><thead><tr><th>Command</th><th>ဘာကြည့်ဖို့</th></tr></thead><tbody><tr><td><code>show interface</code></td><td>Link status၊ speed/duplex၊ CRC/runts/giants/drops counter</td></tr><tr><td><code>show ip route</code></td><td>Routing table၊ default route၊ route source (C/S/O)</td></tr><tr><td><code>show mac address-table</code></td><td>ဘယ် MAC က ဘယ် port နဲ့ VLAN မှာရှိလဲ</td></tr><tr><td><code>show arp</code> / <code>show ip arp</code></td><td>IP-to-MAC mapping</td></tr><tr><td><code>show vlan</code></td><td>VLAN တွေနဲ့ port assignment</td></tr><tr><td><code>show running-config</code></td><td>လက်ရှိ config (မပြောင်းခင်နဲ့ ပြောင်းပြီး နှိုင်းယှဉ်)</td></tr><tr><td><code>show power inline</code></td><td>PoE port တစ်ခုချင်းရဲ့ watt နဲ့ ကျန် budget</td></tr></tbody></table></div>
+<p>ဥပမာ — user တစ်ယောက်ရဲ့ PC ဘယ် port မှာချိတ်ထားလဲ သိချင်ရင် PC ရဲ့ MAC ကို <code>ipconfig /all</code> နဲ့ယူ၊ switch မှာ <code>show mac address-table address &lt;mac&gt;</code> ရိုက်ရုံပဲ။</p>
+<h3 id="s3-1">LLDP / CDP — အိမ်နီးချင်းက ဘယ်သူလဲ</h3>
+<p>Diagram မရှိတဲ့ network မှာ port တစ်ခုနဲ့ ဘယ် device ချိတ်ထားလဲ သိဖို့ <strong>CDP (Cisco Discovery Protocol — Cisco သီးသန့်)</strong> နဲ့ <strong>LLDP (Link Layer Discovery Protocol — IEEE 802.1AB၊ vendor မရွေး)</strong> ကိုသုံးပါတယ်။ Layer 2 မှာသာ အလုပ်လုပ်လို့ IP မရလည်း neighbor ရဲ့ hostname၊ model၊ port၊ IP၊ VLAN တွေကို မြင်ရပါတယ်။</p>
+<pre><code>Switch#show cdp neighbors detail
+Switch#show lldp neighbors</code></pre>
+<p>IP phone တွေက LLDP-MED/CDP နဲ့ voice VLAN ကို လေ့လာတတ်ပါတယ်။ ဒါပေမဲ့ အပြင်ဘက်/user ဘက် port တွေမှာ attacker ကို အချက်အလက်ပေးသလိုဖြစ်လို့ ပိတ်ထားသင့်ပါတယ်။</p>
+<h2 id="s4"><span class="num">04</span>Software နဲ့မရတဲ့ ပြဿနာ — Hardware Tools</h2>
+<ul>
+<li><strong>Toner probe (tone generator)</strong> — patch panel မှာ ကြိုးအများကြီးထဲက ဘယ်ကြိုးက ဘယ် wall jack လဲ ရှာဖို့ — တစ်ဖက်မှာ tone ထိုး၊ တစ်ဖက်မှာ probe နဲ့ နားထောင်။</li>
+<li><strong>Cable tester</strong> — open၊ short၊ miswire၊ split pair စစ်။ <strong>Cable certifier</strong> က ထပ်ဆင့် — Cat6 ရဲ့ bandwidth၊ crosstalk၊ attenuation ပြည့်မပြည့် အတည်ပြု။</li>
+<li><strong>TDR / OTDR</strong> — copper/fiber မှာ ကြိုးပြတ်တဲ့နေရာ၊ အရှည်ကို တိုင်း။</li>
+<li><strong>Visual fault locator (VFL)</strong> — fiber ထဲ အနီရောင် laser ထိုးပြီး ကွေးလွန်းတဲ့နေရာ၊ ကျိုးနေတဲ့နေရာ မှာ အလင်းပေါက်ထွက်လို့ မျက်စိနဲ့မြင်ရ။ တိုတောင်းကြိုးအတွက်။</li>
+<li><strong>Optical power meter / light meter</strong> — fiber ရဲ့ signal strength (dBm)။</li>
+<li><strong>Network tap</strong> — link ပေါ်မှာ တပ်ပြီး traffic အကုန်ကို copy လုပ်ပေးတဲ့ hardware — port mirroring ထက် ပိုယုံကြည်ရ၊ error frame တွေပါ မြင်ရ။</li>
+<li><strong>Wi-Fi analyzer (hardware/spectrum analyzer)</strong> — 802.11 မဟုတ်တဲ့ interference (microwave၊ Bluetooth) တွေပါ မြင်ရ။</li>
+<li><strong>Loopback plug၊ punch-down tool၊ crimper၊ multimeter</strong> တို့လည်း အိတ်ထဲမှာရှိသင့်ပါတယ်။</li>
+</ul>
+<figure><img src="images/slide-197.jpg" width="1280" height="720" alt="Slide 197 — Toner, cable tester, VFL, tap and Wi-Fi analyzer" loading="lazy"><figcaption>Slide 197 — Toner, cable tester, VFL, tap and Wi-Fi analyzer</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>ဘယ်ပြဿနာ၊ ဘယ် tool — Scenario နဲ့ တွဲကြည့်</h2>
+<div class="tbl"><table><thead><tr><th>လက္ခဏာ</th><th>ပထမဆုံး ကိုင်ရမယ့် tool</th></tr></thead><tbody><tr><td>User တစ်ယောက် ဘာမှမရောက်</td><td><code>ipconfig /all</code> → <code>ping</code> gateway</td></tr><tr><td>တချို့ site တွေပဲ နှေးတယ်</td><td><code>tracert</code> / <code>mtr</code></td></tr><tr><td>IP နဲ့ရပေမဲ့ name နဲ့မရ</td><td><code>nslookup</code> / <code>dig</code></td></tr><tr><td>PC ဘယ် switch port မှာလဲ</td><td><code>show mac address-table</code>၊ LLDP/CDP</td></tr><tr><td>မသိတဲ့ port ဖွင့်ထားသလား</td><td><code>netstat</code> (local)၊ Nmap (remote)</td></tr><tr><td>Application တစ်ခု ဘာကြောင့်ပြတ်လဲ</td><td>Wireshark / tcpdump</td></tr><tr><td>Patch panel မှာ ဘယ်ကြိုးလဲ</td><td>Toner probe</td></tr><tr><td>Fiber ကွေးခါး/ကျိုးလား</td><td>VFL၊ OTDR၊ light meter</td></tr><tr><td>Wi-Fi ခဏခဏပြတ်</td><td>Wi-Fi analyzer</td></tr><tr><td>ISP က bandwidth ပြည့်မပေး</td><td>Speed tester</td></tr></tbody></table></div>
+<figure><img src="images/slide-198.jpg" width="1280" height="720" alt="Slide 198 — Matching the tool to the symptom" loading="lazy"><figcaption>Slide 198 — Matching the tool to the symptom</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Troubleshooting နည်းလမ်းရှိရုံနဲ့ မလုံလောက်ပါဘူး — ကိုယ့် config (ipconfig/ip)၊ reachability (ping)၊ path (traceroute/mtr)၊ name (nslookup/dig)၊ connection (netstat)၊ packet (Wireshark/tcpdump)၊ network (Nmap၊ LLDP/CDP၊ show command) တို့ကို layer အလိုက် သုံးရပါမယ်။ Software နဲ့မမြင်ရတဲ့ layer 1 ပြဿနာတွေအတွက် toner၊ cable tester၊ VFL၊ tap၊ Wi-Fi analyzer လို hardware tool တွေလိုပါတယ်။</p>
+<figure><img src="images/slide-199.jpg" width="1280" height="720" alt="Slide 199 — Chapter 19 exam essentials" loading="lazy"><figcaption>Slide 199 — Chapter 19 exam essentials</figcaption></figure>
+<h3 id="s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Windows မှာ IP၊ gateway၊ DNS၊ MAC အကုန်ကြည့်တဲ့ command?</p><details><summary>အဖြေကြည့်ရန်</summary><p>ipconfig /all</p></details></li>
+<li><p>Hop တစ်ခုချင်းရဲ့ router တွေကို ပြတဲ့ Windows command?</p><details><summary>အဖြေကြည့်ရန်</summary><p>tracert</p></details></li>
+<li><p>Ping + traceroute ပေါင်းပြီး hop တစ်ခုချင်း loss ပြတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>mtr / pathping</p></details></li>
+<li><p>DNS record ကို Linux မှာ အသေးစိတ်မေးတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>dig</p></details></li>
+<li><p>Local စက်မှာ listening port တွေကြည့်တာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>netstat -an</p></details></li>
+<li><p>GUI မရှိတဲ့ server မှာ packet capture?</p><details><summary>အဖြေကြည့်ရန်</summary><p>tcpdump</p></details></li>
+<li><p>Network ပေါ်က host တွေ၊ open port တွေ scan?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Nmap</p></details></li>
+<li><p>IP မလိုဘဲ neighbor device ရဲ့ hostname/port သိရတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>LLDP / CDP</p></details></li>
+<li><p>Vendor မရွေးသုံးလို့ရတဲ့ discovery protocol?</p><details><summary>အဖြေကြည့်ရန်</summary><p>LLDP (802.1AB)</p></details></li>
+<li><p>Patch panel မှာ ကြိုးရှာတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Toner probe</p></details></li>
+<li><p>Fiber ကွေးခါးနေရာကို အနီရောင်အလင်းနဲ့ရှာတာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Visual fault locator</p></details></li>
+<li><p>Switch မှာ MAC တစ်ခု ဘယ် port မှာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>show mac address-table</p></details></li>
+<li><p>PoE watt budget ကြည့်တဲ့ command?</p><details><summary>အဖြေကြည့်ရန်</summary><p>show power inline</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 19 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/training/Network-101/18.Network-Troubleshooting-Methodology/"><span>← Chapter 18</span>Network Troubleshooting Methodology</a><a class="next" href="/training/Network-101/20.Network-Security-Concepts/"><span>Chapter 20 →</span>Network Security Concepts</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 19 · <a href="/training/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
