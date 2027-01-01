@@ -9,7 +9,8 @@
  *   section  = first folder   (training, blog, services, myself, home)
  *   course   = second folder  (Network-101, JNCIA-Exam-Preparation, ISP-Network-Engineer-Life ...)
  *   lesson   = third folder   (2.The-OSI-Reference-Model ...)
- *   content_group = "Training / Network-101" style label (built-in GA dimension)
+ *   content_group = "Training / Network-101" style label
+ * These go in a "lesson_view" event sent once per page (the normal page_view is sent too).
  * So a new course or blog series is counted on its own as soon as it has its own folder.
  */
 (function () {
@@ -32,12 +33,13 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
-  // Send section/course/lesson as event parameters. They are attached to every event
-  // ("set"), and the page view is sent by hand so that it carries them for sure.
+  // The Google tag sends its own page_view on every load and does not carry our values.
+  // So page views are counted by that automatic page_view, and the course data goes in
+  // a separate "lesson_view" event (one per page load), which always carries it.
   var params = { content_group: group, section: section, course: course, lesson: lesson };
   gtag("set", params);
-  gtag("config", MEASUREMENT_ID, { send_page_view: false });
-  gtag("event", "page_view", params);
+  gtag("config", MEASUREMENT_ID);
+  gtag("event", "lesson_view", params);
 
   var s = document.createElement("script");
   s.async = true;
