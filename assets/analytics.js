@@ -32,12 +32,12 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
-  gtag("config", MEASUREMENT_ID, {
-    content_group: group,
-    section: section,
-    course: course,
-    lesson: lesson
-  });
+  // Send section/course/lesson as event parameters. They are attached to every event
+  // ("set"), and the page view is sent by hand so that it carries them for sure.
+  var params = { content_group: group, section: section, course: course, lesson: lesson };
+  gtag("set", params);
+  gtag("config", MEASUREMENT_ID, { send_page_view: false });
+  gtag("event", "page_view", params);
 
   var s = document.createElement("script");
   s.async = true;
@@ -45,7 +45,7 @@
   document.head.appendChild(s);
 
   function send(name, extra) {
-    var p = { section: info.section, course: info.course, lesson: info.lesson };
+    var p = { content_group: group, section: info.section, course: info.course, lesson: info.lesson };
     for (var k in extra) p[k] = extra[k];
     gtag("event", name, p);
   }
