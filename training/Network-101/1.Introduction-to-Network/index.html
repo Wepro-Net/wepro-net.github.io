@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 – Introduction to Networks — Network+ (မြန်မာ)</title>
+<meta name="description" content="ကွန်ပျူတာနှစ်လုံးကို ကြိုးတစ်ချောင်းနဲ့ ဆက်လိုက်တဲ့နေ့ကစပြီး data center တွေအထိ — network တစ်ခု ဘယ်လိုကြီးထွားလာသလဲဆိုတဲ့ ဇာတ်လမ်း။">
+<meta property="og:title" content="Chapter 1 – Introduction to Networks">
+<meta property="og:description" content="ကွန်ပျူတာနှစ်လုံးကို ကြိုးတစ်ချောင်းနဲ့ ဆက်လိုက်တဲ့နေ့ကစပြီး data center တွေအထိ — network တစ်ခု ဘယ်လိုကြီးထွားလာသလဲဆိုတဲ့ ဇာတ်လမ်း။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 1</span>
+<h1>Chapter 1 – Introduction to Networks</h1>
+<p class="lede">ကွန်ပျူတာနှစ်လုံးကို ကြိုးတစ်ချောင်းနဲ့ ဆက်လိုက်တဲ့နေ့ကစပြီး data center တွေအထိ — network တစ်ခု ဘယ်လိုကြီးထွားလာသလဲဆိုတဲ့ ဇာတ်လမ်း။</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">Disk လေးကိုင်ပြီး လမ်းလျှောက်ရတဲ့ခေတ်</a></li><li><a href="#s2">ကြိုးတစ်ချောင်း ဆက်လိုက်တော့</a></li><li><a href="#s3">အဆောက်အဦတစ်လုံးထဲက Network — LAN</a><ul><li><a href="#s3-1">ဌာနနှစ်ခု၊ ကျွန်းနှစ်ခု</a></li><li><a href="#s3-2">တံတားဆောက်ပေးတဲ့ Router</a></li></ul></li><li><a href="#s4">Network ထဲက သရုပ်ဆောင်တွေ — Workstation, Client, Server, Host</a><ul><li><a href="#s4-1">Server တစ်လုံးက အကုန်လုပ်ရင်</a></li><li><a href="#s4-2">အားလုံးကို ခေါ်တဲ့နာမည် — Host</a></li></ul></li><li><a href="#s5">Network က အဆောက်အဦထက် ကြီးလာတဲ့အခါ</a><ul><li><a href="#s5-1">လူတစ်ယောက်ရဲ့အနီးကနေ campus တစ်ခုလုံးအထိ</a></li><li><a href="#s5-2">Storage အတွက် သီးသန့်လမ်း — SAN</a></li><li><a href="#s5-3">ရုံးခွဲ ၂၀ ကို အရေးကုန်မပျောက်ဘဲ ချိတ်မယ်ဆိုရင် — MPLS နဲ့ SD-WAN</a></li></ul></li><li><a href="#s6">ဘယ်သူက အုပ်ချုပ်မလဲ — Peer-to-Peer နဲ့ Client-Server</a></li><li><a href="#s7">Cable တွေကို ဘယ်လို ခင်းမလဲ — Physical Topology</a><ul><li><a href="#s7-1">ပထမဆုံး စမ်းသပ်မှုတွေ — Bus နဲ့ Ring</a></li><li><a href="#s7-2">စက်တိုင်းကို ကိုယ်ပိုင် cable တစ်ချောင်း — Star</a></li><li><a href="#s7-3">Downtime လက်မခံနိုင်ရင် — Mesh</a></li><li><a href="#s7-4">Site တွေကို ချိတ်တဲ့အခါ — Point-to-Point, Point-to-Multipoint, Hybrid</a></li><li><a href="#s7-5">ဘယ် Topology ကို ရွေးမလဲ</a></li></ul></li><li><a href="#s8">ကျောရိုး၊ အစိတ်အပိုင်း၊ နယ်စည်းမျဉ်း — Backbone, Segment, Demarc</a><ul><li><a href="#s8-1">WAN ပျက်ပြီ — ဘယ်သူ့အပြစ်လဲ</a></li><li><a href="#s8-2">Provider ဆီက လမ်းကြောင်းတွေ</a></li><li><a href="#s8-3">Server တွေ မြင်ရလို့မရတော့တဲ့အခါ — Virtual Networking</a></li></ul></li><li><a href="#s9">Network ကို အဆင့်လိုက် ဒီဇိုင်းဆွဲခြင်း</a><ul><li><a href="#s9-1">Spaghetti ဖြစ်သွားတဲ့ Flat Network</a></li><li><a href="#s9-2">Data Center က Three-Tier ကို ချိုးဖျက်လိုက်တဲ့အခါ — Spine and Leaf</a></li><li><a href="#s9-3">Firewall ကခိုင်ခံ့ပေမဲ့ တိုက်ခိုက်သူ ဝင်လာတယ် — Traffic Flows</a></li></ul></li><li><a href="#s10">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s10-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>Disk လေးကိုင်ပြီး လမ်းလျှောက်ရတဲ့ခေတ်</h2>
+<p>ရုံးခန်းတစ်ခုကို စိတ်ကူးကြည့်ပါ။ စားပွဲခုံ ဆယ်လုံး၊ ကွန်ပျူတာ ဆယ်လုံး၊ ဒါပေမဲ့ တစ်လုံးနဲ့တစ်လုံး ဘာမှမချိတ်ထားဘူး။ စာရင်းကိုင်က လစာစာရင်းကို မန်နေဂျာဆီ ပို့ချင်ရင် disk ထဲ copy ကူး၊ ထ၊ လမ်းလျှောက်၊ ပေးရတယ်။ အဲဒီ့ကနေ ပြင်ဆင်ချက်ပါလာရင် ပြန်လျှောက်ရတယ်။ IT လောကမှာ ဒီလိုအလုပ်လုပ်ပုံကို ရယ်စရာနာမည်တစ်ခုပေးထားပါတယ် — <strong>sneakernet</strong> (ဖိနပ်နဲ့ ပို့တဲ့ network)။</p>
+<p>ပြဿနာက file ပို့တာတစ်ခုတည်း မဟုတ်ပါဘူး။ Printer တစ်လုံးကို လူဆယ်ယောက် မျှသုံးလို့ မရဘူး။ Data တွေက စက်တစ်လုံးချင်းစီထဲမှာ ကွဲပြားနေလို့ ဘယ်ဟာက နောက်ဆုံး version လဲ မသိရဘူး။ Backup လုပ်ဖို့ဆိုရင် စက်တိုင်းကို တစ်လုံးချင်း လိုက်လုပ်ရတယ်။ ယနေ့ ကျွန်တော်တို့ လုပ်ငန်းတွေက ကွန်ပျူတာ resource တွေနဲ့ အဲဒါတွေကို မျှဝေသုံးနိုင်မှုအပေါ် ဘယ်လောက်ထိ မှီခိုနေလဲ ဆိုတာ စဉ်းစားကြည့်ရင် ဒီခေတ်ကို ပြန်သွားဖို့ မဖြစ်နိုင်တော့ပါဘူး။</p>
+<h2 id="s2"><span class="num">02</span>ကြိုးတစ်ချောင်း ဆက်လိုက်တော့</h2>
+<p>ဒီဒုက္ခကို ဖြေရှင်းတဲ့ အဖြေက ရိုးရိုးလေးပါ — စက်တွေကို ချိတ်လိုက်ပါ။ <strong>Network</strong> ဆိုတာ ကွန်ပျူတာ (သို့မဟုတ် device) နှစ်လုံး ဒါမှမဟုတ် ပိုများတာကို ချိတ်ဆက်ပြီး resource တွေကို မျှဝေသုံးနိုင်အောင် လုပ်ထားတာပါပဲ။ မျှဝေတဲ့အရာက data နဲ့ application ဖြစ်နိုင်တယ်၊ printer လို စက်ကိရိယာ ဖြစ်နိုင်တယ်၊ Internet connection တစ်ခု ဖြစ်နိုင်တယ်၊ ဒါမှမဟုတ် ဒါတွေအားလုံး ပေါင်းထားတာ ဖြစ်နိုင်ပါတယ်။</p>
+<p>အသေးဆုံး network ကို မြင်ယောင်ကြည့်ရင် host ကွန်ပျူတာ နှစ်လုံးကို ချိတ်ထားပြီး file တွေကို အပြန်အလှန် ပို့နိုင်၊ စက်တစ်လုံးမှာ တပ်ထားတဲ့ printer ကို နောက်တစ်လုံးကနေ print ထုတ်နိုင်တဲ့ အခြေအနေပါ။ စက်နှစ်လုံးက ဘာသာစကား ဘာနဲ့ &quot;စကားပြော&quot; ကြလဲဆိုတော့ <strong>binary</strong> — 1 နဲ့ 0 တွေကို စနစ်တကျစီထားတဲ့ code နဲ့ပါ။</p>
+<p>ဒါပေမဲ့ ဇာတ်လမ်းက ဒီမှာ မဆုံးသေးပါဘူး။ ကွန်ပျူတာနှစ်လုံးကနေ စတဲ့ network က ရုံးခန်းတစ်ခန်းလုံး၊ အဆောက်အဦတစ်လုံးလုံး၊ မြို့တစ်မြို့၊ နောက်ဆုံး ကမ္ဘာတစ်ခုလုံးအထိ ကြီးထွားလာပါတယ်။ ကြီးလာတဲ့ အဆင့်တိုင်းမှာ ပြဿနာအသစ်တစ်ခု ပေါ်လာတယ်၊ အဲဒီ ပြဿနာကို ဖြေရှင်းဖို့ နည်းပညာအသစ်တစ်ခု မွေးဖွားလာတယ် — LAN, router, WAN, topology, three-tier, spine-leaf စတာတွေ အားလုံး အဲဒီလို ပေါ်လာကြတာပါ။ ဒီဆောင်းပါးက အဲဒီ ခရီးကို အစကနေ လိုက်ကြည့်မှာပါ။</p>
+<figure><img src="images/slide-05.jpg" width="1280" height="720" alt="Slide 5 — Before networks: the &quot;sneakernet&quot;" loading="lazy"><figcaption>Slide 5 — Before networks: the &quot;sneakernet&quot;</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>အဆောက်အဦတစ်လုံးထဲက Network — LAN</h2>
+<p>ကွန်ပျူတာတွေ ချိတ်လိုက်တဲ့ ပထမဆုံး နယ်ပယ်က နေရာကျဉ်းလေးတစ်ခုပါ — ရုံးအဆောက်အဦ၊ ကုမ္ပဏီထဲက ဌာနတစ်ခု၊ ဒါမှမဟုတ် အိမ်က home office။ ဒီလို ပထဝီနေရာတစ်ခုအတွင်း ကန့်သတ်ထားတဲ့ network ကို <strong>LAN (Local Area Network)</strong> လို့ ခေါ်ပါတယ်။</p>
+<p>အစပိုင်း LAN တွေက သန်မာလှတယ်လို့ မပြောနိုင်ပါဘူး။ Network တစ်ခုပေါ်မှာ workstation ၃၀ လောက်ထက် မပိုထည့်နိုင်ခဲ့သလို စက်တွေကြား အကွာအဝေးကိုလည်း တင်းတင်းကျပ်ကျပ် ကန့်သတ်ထားရပါတယ်။ နည်းပညာတိုးတက်လာတာနဲ့အမျှ ဒီကန့်သတ်ချက်တွေ ပြေလျော့လာပေမဲ့ LAN ရဲ့ &quot;local&quot; ဆိုတဲ့ သဘောကတော့ ဒီနေ့အထိ မပြောင်းသေးပါဘူး။</p>
+<h3 id="s3-1">ဌာနနှစ်ခု၊ ကျွန်းနှစ်ခု</h3>
+<p>ကုမ္ပဏီတစ်ခုမှာ Sales ဌာနနဲ့ Marketing ဌာနဆိုပြီး workgroup နှစ်ခု ရှိတယ်ဆိုပါစို့။ ဌာနတစ်ခုစီမှာ ကိုယ်ပိုင် LAN၊ ကိုယ်ပိုင် server၊ ကိုယ်ပိုင် printer ရှိပါတယ်။ Marketing ထဲက လူတွေက Marketing server နဲ့ printer ကို အဆင်ပြေပြေ သုံးနိုင်ပါတယ်။</p>
+<p>ဒါပေမဲ့ Sales ဘက်က ဝန်ထမ်းတစ်ယောက်က Marketing ရဲ့ report ကို ကြည့်ချင်ရင် ဘာလုပ်မလဲ? မရပါဘူး။ Workgroup တစ်ခုရဲ့ resource ကို သုံးချင်ရင် အဲဒီ LAN နဲ့ physical အရ တိုက်ရိုက် ချိတ်ထားမှ ရပါတယ်။ LAN တစ်ခုကနေ နောက် LAN တစ်ခုဆီ ကူးပြီး server နဲ့ printer ကို အဝေးကနေ သုံးဖို့ လမ်းမရှိပါဘူး။ ဌာနနှစ်ခုဟာ လမ်းမရှိတဲ့ ကျွန်းနှစ်ခုလို ဖြစ်နေပါတယ်။</p>
+<h3 id="s3-2">တံတားဆောက်ပေးတဲ့ Router</h3>
+<p>ပထမဆုံး စဉ်းစားမိတဲ့ အဖြေက &quot;LAN နှစ်ခုကို cable တစ်ချောင်းနဲ့ တိုက်ရိုက်ဆက်လိုက်ရင်ပေါ့&quot; ဆိုတာပါ။ လုပ်လို့တော့ ရပါတယ်၊ ဒါပေမဲ့ ရလဒ်က workgroup ကြီးတစ်ခုတည်း ဖြစ်သွားပါတယ်။ Workgroup ကြီလေ host အများကြီးက resource တစ်ခုတည်းကို တစ်ပြိုင်နက် ဝင်လုပြီး နှေးလေ၊ စီမံရတာလည်း ခက်လေပါပဲ။ Workgroup သေးသေးလေးတွေ ခွဲထားတာက response time ပိုမြန်ပြီး administration လည်း ပိုလွယ်ပါတယ်။</p>
+<p>ဒီတော့ လိုချင်တာက &quot;ခွဲထားချင်တယ်၊ ဒါပေမဲ့ ပေါက်လည်း ပေါက်ချင်တယ်&quot; ဆိုတာပါ။ ဒီနေရာမှာ <strong>router</strong> ဝင်လာပါတယ်။ LAN နှစ်ခုကြားမှာ router တစ်လုံးထားလိုက်တာနဲ့ Sales ဘက်က Marketing ရဲ့ server နဲ့ printer ကို သုံးနိုင်သလို Marketing ဘက်ကလည်း Sales ဆီ ရောက်လာပါတယ်။ ဒါပေမဲ့ workgroup နှစ်ခုကတော့ သီးခြားစီ ဆက်ရှိနေပါတယ်။</p>
+<p>အခုအဆင့်မှာ device အသေးစိတ်ကို ခေါင်းမရှုပ်ပါနဲ့။ မှတ်ထားရမှာက တစ်ကြောင်းတည်းပါ — <strong>hub နဲ့ switch က device တွေကို network တစ်ခုအဖြစ် ချိတ်ပေးတယ်၊ router က network တွေကို အချင်းချင်း ချိတ်ပေးတယ်</strong>။</p>
+<p>သို့သော် ဖြေရှင်းချက်တိုင်းဟာ ပြဿနာအသစ်ကို သယ်လာတတ်ပါတယ်။ ဌာနနှစ်ခုရဲ့ ဆက်သွယ်ရေး အားလုံးက router တစ်လုံးတည်းအပေါ် မှီခိုနေပြီ။ အဲဒီ router ပျက်ရင် တံတားကျိုးသွားပါပြီ — ဒါကို <strong>single point of failure</strong> လို့ခေါ်ပြီး redundancy အကြောင်း နောက်ပိုင်း chapter တွေမှာ ပြန်တွေ့ရပါမယ်။</p>
+<figure><img src="images/slide-06.jpg" width="1280" height="720" alt="Slide 6 — Two LANs that can&#x27;t talk to each other" loading="lazy"><figcaption>Slide 6 — Two LANs that can&#x27;t talk to each other</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>Network ထဲက သရုပ်ဆောင်တွေ — Workstation, Client, Server, Host</h2>
+<p>Network တစ်ခုထဲ ဝင်ကြည့်လိုက်ရင် သရုပ်ဆောင်တွေက အမျိုးမျိုးပါ။ တစ်ချို့က &quot;တောင်းသူ&quot;၊ တစ်ချို့က &quot;ပေးသူ&quot;။</p>
+<p><strong>Workstation</strong> ဆိုတာ အင်အားကြီးတဲ့ ကွန်ပျူတာပါ — CPU တစ်လုံးထက် ပိုပါနိုင်ပြီး ကိုယ့် resource တွေကို တခြား user တွေကို မျှပေးနိုင်ပါတယ်။ End user တွေ နေ့စဉ်ထိုင်သုံးနေတဲ့ စက်ပဲ။ <strong>Client</strong> ဆိုတာကတော့ server ဒါမှမဟုတ် workstation ဆီကနေ printer လို resource တစ်ခုခုကို တောင်းဆိုတဲ့ device မှန်သမျှပါ။ နေ့စဉ်ပြောဆိုရာမှာ နှစ်ခုကို အတူတူလို သုံးကြပေမဲ့ နည်းပညာအရ မတူပါဘူး။ ကွန်ပျူတာတွေ အင်အားကြီးလာလေ နယ်စည်းတွေ ဝေဝါလာလေပါပဲ — စက်တစ်လုံးတည်းက client လည်းဖြစ်၊ workstation လည်းဖြစ်၊ server လည်း ဖြစ်နိုင်ပါတယ်။</p>
+<figure><img src="images/slide-07.jpg" width="1280" height="720" alt="Slide 7 — Who asks, and who serves?" loading="lazy"><figcaption>Slide 7 — Who asks, and who serves?</figcaption></figure>
+<h3 id="s4-1">Server တစ်လုံးက အကုန်လုပ်ရင်</h3>
+<p><strong>Server</strong> တွေက network ပေါ်မှာ &quot;service&quot; ပေးဖို့ ရှိနေတာပါ။ Network ကို ထိန်းချုပ်ဖို့ network operating system (NOS) ကို run ပါတယ်။</p>
+<p>ကုမ္ပဏီငယ်တစ်ခုမှာ server တစ်လုံးတည်းက email လည်းလုပ်၊ file လည်းသိမ်း၊ printer လည်းစီမံ၊ website လည်း run ဆိုပါစို့။ အလုပ်များလာတာနဲ့ အကုန်နှေးလာမယ်၊ တစ်ခုခုပျက်ရင် အကုန်ပျက်မယ်။ ဒါကြောင့် design ကောင်းတဲ့ network တွေမှာ server တစ်လုံးကို အလုပ်တစ်ခုတည်းအတွက် <strong>dedicated</strong> ထားလေ့ရှိပါတယ်။ သူတို့ရဲ့ နာမည်က သူတို့ ဘာလုပ်လဲဆိုတာကို ပြောပြနေပါတယ် — file server က file သိမ်းပြီးဖြန့်တယ်၊ mail server က network ရဲ့ စာတိုက်လုပ်တယ်၊ print server က printer တွေကို စီမံတယ်၊ web server က HTTPS နဲ့ web page ပေးတယ်။ Fax server က စက္ကူမလိုတဲ့ fax ပို့/လက်ခံတယ်၊ application server က network application တွေကို စီမံတယ်၊ telephony server က call center နဲ့ call routing ကို ကိုင်တွယ်တယ်၊ proxy server က တခြားစက်တွေကိုယ်စား (အထူးသဖြင့် Internet အတွက်) အလုပ်လုပ်ပေးတယ်။</p>
+<p>Server တစ်လုံးက client အများကြီးကို တစ်ပြိုင်နက် ခံရတာမို့ CPU၊ memory၊ disk space တွေက client ထက် အများကြီး ပိုကောင်းရပါတယ်။ Data မပျောက်အောင် backup နဲ့ redundant hardware (fault tolerance) တွေလည်း သုံးရပါတယ်။ ဈေးကြီးပြီး အရေးကြီးတဲ့ data သိမ်းထားလို့ သော့ခတ်ထားတဲ့ server room ထဲမှာသာ ထားရပါတယ်။ Server တစ်လုံးက user များစွာကို တစ်ပြိုင်နက် service ပေးနိုင်လို့ network တစ်ခုမှာ workstation က server ထက် အမြဲပိုများပါတယ်။</p>
+<figure><img src="images/slide-08.jpg" width="1280" height="720" alt="Slide 8 — One server doing everything? Bad idea." loading="lazy"><figcaption>Slide 8 — One server doing everything? Bad idea.</figcaption></figure>
+<h3 id="s4-2">အားလုံးကို ခေါ်တဲ့နာမည် — Host</h3>
+<p>Workstation, server, client အားလုံးကို ပေါင်းခေါ်တဲ့ စကားလုံးက <strong>host</strong> ပါ။ TCP/IP အမြင်အရ host ဆိုတာ IP address ရှိတဲ့ network device မှန်သမျှပါပဲ။ လက်ဟောင်းခေတ်ကတော့ ဉာဏ်ရည်ရှိတဲ့ စက်ဆိုလို့ mainframe တွေပဲရှိပြီး သူတို့ကိုသာ host လို့ ခေါ်ခဲ့တယ်၊ ကျန်တဲ့စက်တွေက dumb terminal တွေသာဖြစ်ပြီး router လိုစက်တွေကို gateway လို့ ခေါ်ခဲ့ပါတယ်။ ယနေ့ စက်တိုင်းမှာ IP ရှိလာတော့ &quot;host&quot; ဆိုတာ ကျယ်ကျယ်ပြန့်ပြန့် သုံးလာကြပါတယ် — Network+ စာမေးပွဲအတွက်လည်း ဒီအဓိပ္ပာယ်ကိုပဲ သုံးပါ။</p>
+<h2 id="s5"><span class="num">05</span>Network က အဆောက်အဦထက် ကြီးလာတဲ့အခါ</h2>
+<p>ကုမ္ပဏီက အောင်မြင်လာလို့ မြို့ထဲမှာ ရုံးခွဲ နောက်ထပ်တစ်ခု ဖွင့်ပြီ၊ နောက်တစ်နှစ်မှာ ကီလိုမီတာ ၃၀၀ အကွာမှာ နောက်တစ်ခု ဖွင့်ပြီဆိုပါစို့။ ကိုယ်ပိုင် cable နဲ့ မြို့လမ်းတွေဖြတ်ပြီး ဆွဲလို့ မရတော့ပါဘူး။ ဒီအချိန်မှာ network တွေကို အရွယ်အစားနဲ့ အသုံးအလိုက် အမျိုးအစားခွဲပြီး ပြောရပါတယ် — type တစ်ခုရဲ့ နာမည်ကြားတာနဲ့ အဲဒီ network ဘာအတွက်လဲ ခန့်မှန်းလို့ရအောင်ပါ။</p>
+<p><strong>MAN (Metropolitan Area Network)</strong> က မြို့တစ်မြို့အတွင်းက အဆောက်အဦတွေကို ချိတ်ပေးပါတယ်။ မြေအောက် fiber တွေပါရှိတဲ့ carrier provider ဆီကနေ line တွေကို ငှားသုံးတာမျိုးပါ။ မြန်ပြီး ဆင့်တင့်တဲ့ ဈေးနှုန်းနဲ့ ရရှိတာမို့ &quot;နယ်ပယ်ကျဉ်းတဲ့ WAN&quot; လို့ မှတ်လို့ရပါတယ်။</p>
+<p><strong>WAN (Wide Area Network)</strong> ကတော့ ပထဝီနယ်မြေကျယ်ကျယ်ကို ဖုံးလွှမ်းပြီး router နဲ့ public link တွေကို သုံးပါတယ်။ WAN အဓိပ္ပာယ်ကို လူအများစု ဖွင့်ဆိုတတ်ကြတာ မဟုတ်ပေမဲ့ ကမ္ဘာ့အကြီးဆုံး WAN ဖြစ်တဲ့ <strong>Internet</strong> ကိုတော့ နေ့တိုင်း သုံးနေကြပါပြီ။ LAN နဲ့ယှဉ်ရင် WAN က နယ်ပယ်ကျယ်ပြီး ပုံမှန်အားဖြင့် ပိုနှေးတယ်၊ router port လိုအပ်တယ်၊ ကိုယ်ပိုင် cable မဟုတ်ဘဲ private ဒါမှမဟုတ် public carrier media ပေါ်မှာ သွားတယ်။ ရှေးခေတ် WAN တွေမှာ ဘယ်အချိန်ချိတ်မလဲ၊ ဘယ်လောက်ကြာကြာချိတ်မလဲ ရွေးလို့ရခဲ့ပေမဲ့ ယနေ့တော့ dedicated link တွေက အများစုဖြစ်လာပါပြီ။</p>
+<p>&quot;Internet&quot; ဆိုတဲ့စကားကိုယ်တိုင် <strong>internetwork</strong> ကနေ လာပါတယ် — network အများကြီးကို ချိတ်ထားတဲ့ network ကြီးပါ။ Internetwork ထဲမှာ host တွေက ကိုယ့် LAN အတွင်းမှာ hardware address (MAC) နဲ့ ပြောဆိုပြီး router ရဲ့ အခြားဘက်က LAN ဆီဆိုရင် logical address (IP) ကို သုံးပါတယ်။</p>
+<figure><img src="images/slide-09.jpg" width="1280" height="720" alt="Slide 9 — The network outgrew the building" loading="lazy"><figcaption>Slide 9 — The network outgrew the building</figcaption></figure>
+<figure><img src="images/slide-10.jpg" width="1280" height="720" alt="Slide 10 — Opening a branch 300 km away" loading="lazy"><figcaption>Slide 10 — Opening a branch 300 km away</figcaption></figure>
+<h3 id="s5-1">လူတစ်ယောက်ရဲ့အနီးကနေ campus တစ်ခုလုံးအထိ</h3>
+<p>Network တိုင်း ကြီးကြီးမားမား မဟုတ်ပါဘူး။ သင့်ဖုန်း၊ headset၊ smartwatch၊ laptop တို့ဟာ Bluetooth နဲ့ အချင်းချင်း ချိတ်ထားရင်၊ ဖုန်းကို laptop နဲ့ tether လုပ်ပြီး Internet သုံးရင် အဲဒါ <strong>PAN (Personal Area Network)</strong> ပါ — လူတစ်ယောက်ရဲ့ အနီးမှာသာ ရှိတဲ့ network။ LAN ကိုပဲ ကြိုးမဲ့ Wi-Fi (802.11) နဲ့ ချိတ်ရင် <strong>WLAN</strong> လို့ ခေါ်ပါတယ်။</p>
+<p>တက္ကသိုလ်၊ ဆေးရုံ၊ ကုမ္ပဏီ campus လို အဆောက်အဦများစွာကို ချိတ်ထားပြီး လမ်းလျှောက်ရင်း သုံးနိုင်အောင် Wi-Fi ပါထားလေ့ရှိတဲ့ network ကတော့ <strong>CAN (Campus Area Network)</strong> ပါ။ LAN ထက်ကြီးပြီး MAN/WAN ထက်သေးပါတယ်။ MAN နဲ့ အဓိကကွာခြားချက်က CAN ကို အဖွဲ့အစည်းကိုယ်တိုင် ပိုင်ဆိုင်စီမံပြီး MAN ကတော့ provider ဆီက ငှားသုံးတာပါပဲ။</p>
+<h3 id="s5-2">Storage အတွက် သီးသန့်လမ်း — SAN</h3>
+<p>Server တိုင်းမှာ disk ကိုယ်စီပါနေရင် storage ကို စီမံရတာ ခက်သလို၊ storage traffic က user traffic နဲ့ လမ်းအတူသွားရင် နှစ်ခုလုံး နှေးကုန်ပါတယ်။ <strong>SAN (Storage Area Network)</strong> က ဒီပြဿနာကို ဖြေရှင်းဖို့ storage အတွက်သာ သီးသန့်ဆောက်ထားတဲ့ network ပါ။ Server တွေကို hard drive bank တွေပါတဲ့ storage array နဲ့ ချိတ်ပေးပြီး တခြား LAN traffic နဲ့ မရောပါဘူး။ Data center ထဲမှာသာ တွေ့ရပြီး <strong>Fibre Channel</strong> (အသုံးအများဆုံး) နဲ့ <strong>iSCSI</strong> ကို သုံးပါတယ်။ Fibre Channel ကို Ethernet ပေါ်မှာ ထုပ်ပိုးပြီး ရှိပြီးသား Ethernet ကို ပြန်သုံးခွင့်ပေးတဲ့ <strong>FCoE</strong> ကလည်း ကူးပြောင်းရေးကာလအတွက် အသုံးဝင်ပါတယ်။</p>
+<h3 id="s5-3">ရုံးခွဲ ၂၀ ကို အရေးကုန်မပျောက်ဘဲ ချိတ်မယ်ဆိုရင် — MPLS နဲ့ SD-WAN</h3>
+<p>Branch တွေ များလာတဲ့အခါ HQ နဲ့ တစ်ခုချင်းစီ point-to-point leased line ဆွဲရင် ဈေးလည်းကြီး၊ စီမံရတာလည်း ခေါင်းကိုက်ပါတယ်။</p>
+<p>ပထမ ဖြေရှင်းချက်က <strong>MPLS (Multiprotocol Label Switching)</strong> ပါ။ Data တိုင်းပေါ်မှာ label (နံပါတ်တစ်ခု) တပ်ပေးပြီး provider ရဲ့ MPLS network ထဲမှာ အဲဒီ label ကိုကြည့်ပြီး မြန်မြန် forward လုပ်ပါတယ်။ Site တွေကြားမှာ <strong>circuit</strong> ပုံစံ logical connection တွေ ဖန်တီးပေးလို့ ရုံးခွဲအများကြီးကို cloud တစ်ခုတည်းနဲ့ ချိတ်လို့ရပါတယ်။</p>
+<p>MPLS ကောင်းပေမဲ့ ဈေးမသက်သာပါဘူး။ ဒါနဲ့ <strong>SD-WAN (Software-Defined WAN)</strong> ပေါ်လာပါတယ်။ SD-WAN က MPLS၊ ရိုးရိုး broadband Internet၊ 4G/5G စတဲ့ link တွေကို ပေါင်းသုံးပြီး central controller ကနေ policy နဲ့ စီမံပါတယ်။ Application တစ်ခုချင်းစီအတွက် အကောင်းဆုံး path ကို အလိုအလျောက် ရွေးပေးပြီး branch အသစ်ကို zero-touch နဲ့ မြန်မြန်ဖွင့်လို့ရပါတယ်။</p>
+<figure><img src="images/slide-11.jpg" width="1280" height="720" alt="Slide 11 — Connecting 20 branches without going broke" loading="lazy"><figcaption>Slide 11 — Connecting 20 branches without going broke</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ဘယ်သူက အုပ်ချုပ်မလဲ — Peer-to-Peer နဲ့ Client-Server</h2>
+<p>Network တစ်ခုကို ချိတ်ပြီးသွားရင် နောက်မေးခွန်းတစ်ခု ပေါ်လာပါတယ် — resource တွေကို ဘယ်သူက ထိန်းမလဲ၊ ဘယ်သူ ဝင်ခွင့်ရှိလဲ ဘယ်သူက ဆုံးဖြတ်မလဲ။ ဒီမေးခွန်းရဲ့ အဖြေက network တစ်ခုရဲ့ <strong>architecture</strong> ပါ။ ကွာခြားချက်က cable ဆွဲပုံမှာ မဟုတ်ဘဲ logical အပိုင်းမှာ အဓိကရှိပါတယ်။</p>
+<p><strong>Peer-to-peer</strong> network မှာ ဗဟိုအာဏာပိုင် မရှိပါဘူး။ ကွန်ပျူတာအားလုံး အဆင့်တူ (peer) ဖြစ်ပြီး resource တစ်ခုကို တောင်းလာရင် အဲဒီ resource ရှိတဲ့ စက်ကိုယ်တိုင် ဝင်ခွင့်ကို စစ်ပါတယ်။ စက်တစ်လုံးက client လည်းဖြစ်၊ server လည်း ဖြစ်နိုင်ပါတယ်။ Windows, macOS, Linux စက်တွေကို ရုံးခန်းငယ်လေးမှာ workgroup အဖြစ် ချိတ်သုံးနေရင် ဒါ peer-to-peer ပါပဲ။ User နည်းရင်၊ ကိုယ့် data ကို ကိုယ် backup လုပ်နိုင်ရင်၊ security သိပ်မလိုရင် လုံလောက်ပါတယ်။</p>
+<p>ဒါပေမဲ့ ရုံးက ကြီးလာတာနဲ့ ပြဿနာတွေ စပေါ်လာပါတယ်။ PC ဆယ်လုံးရှိရင် password ဆယ်ခု။ User တစ်ယောက်ဟာ စက်တိုင်းအတွက် username/password သီးသန့်ကို မှတ်ထားရပြီး resource တစ်ခုနဲ့တစ်ခု password မတူတော့ ရှုပ်ပွေသွားပါတယ်။ Backup က စက်တိုင်းမှာ ကွဲပြားနေလို့ အရေးကြီး data တွေ ပျောက်လွယ်ပါတယ်။ Security ကို ဗဟိုကနေ ထိန်းလို့မရပါဘူး။</p>
+<p>ဒီပြဿနာကို ဖြေရှင်းတာက <strong>client-server</strong> network ပါ။ Server တစ်လုံးက security နဲ့ resource access ကို ဗဟိုကနေ ထိန်းချုပ်ပါတယ်။ User တစ်ယောက်မှာ username/password တစ်စုတည်းရှိပြီး server က စစ်ပေးပါတယ်။ Backup၊ security၊ user စီမံမှု အားလုံး တစ်နေရာတည်းမှာ ဖြစ်လို့ ကြီးထွားလာလည်း ထိန်းရလွယ်ပါတယ်။ ပေးရတဲ့ကုန်ကျစရိတ်ကတော့ server hardware နဲ့ NOS ပါပဲ။</p>
+<p>လက်တွေ့မှာ တော့ နှစ်မျိုးကို ပေါင်းသုံးကြပါတယ်။ Workstation OS ပေါ်မှာလည်း သင့်တင့်တဲ့ server service တွေ run လို့ရပေမဲ့ inbound connection အများကြီးကိုတော့ မခံနိုင်ပါဘူး။ ဒီဇေသနဲ့ ဖြစ်လာတဲ့ <strong>hybrid</strong> ပုံစံကို ကောင်းကောင်း ဒီဇိုင်းလုပ်ရင် နှစ်ဘက်ရဲ့ အကောင်းဆုံးအပိုင်းတွေကို ရနိုင်ပါတယ်။</p>
+<figure><img src="images/slide-12.jpg" width="1280" height="720" alt="Slide 12 — Ten PCs, ten different passwords?" loading="lazy"><figcaption>Slide 12 — Ten PCs, ten different passwords?</figcaption></figure>
+<aside class="try"><strong>ကိုယ်တိုင် လေ့ကျင့်ကြည့်ရအောင်:</strong> သင်နေ့တိုင်း ချိတ်ဆက်နေတဲ့ server တွေ (Gmail၊ Facebook၊ bank app၊ Teams) ကို စာရင်းလုပ်ပါ။ တစ်ခုချင်းစီအတွက် ဘယ် client application (browser၊ mobile app၊ Outlook) ကိုသုံးလဲ၊ ဘယ် device ပေါ်မှာ run လဲ၊ ဘယ်လိုချိတ်လဲ (Wi-Fi၊ Ethernet၊ 4G/5G၊ Bluetooth) ဆိုတာကို ခွဲရေးကြည့်ပါ။ Client၊ server၊ connectivity ဆိုတာ သင့်ဘဝထဲမှာ ဘယ်လောက် နီးနေလဲ မြင်လာပါလိမ့်မယ်။</aside>
+<h2 id="s7"><span class="num">07</span>Cable တွေကို ဘယ်လို ခင်းမလဲ — Physical Topology</h2>
+<p>မြေပုံတစ်ခုက မြေမျက်နှာပြင်ရဲ့ ပုံသဏ္ဌာန်ကို ပြသသလို <strong>physical topology</strong> က device တွေ ဘယ်မှာရှိလဲ၊ cable တွေ ဘယ်လို ကြိုးသွယ်ထားလဲဆိုတာကို ပြပါတယ်။ <strong>Logical topology</strong> ကတော့ အဲဒီ layout ထဲမှာ signal တွေ တကယ်တမ်း ဘယ်လိုသွားလဲ ဆိုတာပါ။ နှစ်ခုက အများအားဖြင့် ဆင်တူပေမဲ့ လုံးဝမတူတာလည်း ရှိနိုင်ပါတယ်။ Topology တစ်ခုချင်းစီဟာ ယခင်တစ်ခုရဲ့ ပြဿနာကို ဖြေရှင်းရင်း ပေါ်လာတာမို့ အစဉ်လိုက် ဖတ်ကြည့်ရအောင်။</p>
+<h3 id="s7-1">ပထမဆုံး စမ်းသပ်မှုတွေ — Bus နဲ့ Ring</h3>
+<p><strong>Bus</strong> က အရိုးရှင်းဆုံးပါ။ အစွန်းနှစ်ဖက်မှာ terminator တပ်ထားတဲ့ cable တစ်ချောင်းတည်းပေါ်မှာ ကွန်ပျူတာအားလုံးကို ချိတ်ထားပါတယ်။ 10Base2 ခေတ်ကဆို အဓိက cable ထဲကို &quot;T&quot; connector ထည့်ပြီး စက်တွေ ချိတ်ခဲ့ပါတယ်။ Cable ပေါ်က data ကို စက်အားလုံး မြင်ရပေမဲ့ address မှန်တဲ့စက်တစ်လုံးပဲ လက်ခံပါတယ်။ တပ်ဆင်ရလွယ်ပြီး cable နည်လို့ ဈေးသက်သာပေမဲ့ ပြဿနာက ကြီးပါတယ် — cable တစ်နေရာပျက်ရင် network တစ်ခုလုံး ပျက်ပါတယ်၊ ဘယ်နေရာပျက်လဲ ရှာရတာလည်း ခက်ပါတယ်။</p>
+<p>ဒီနေရာမှာ အရေးကြီးတဲ့ concept တစ်ခု မိတ်ဆက်ချင်ပါတယ် — <strong>fault tolerance</strong>။ ပြဿနာတစ်ခုဖြစ်လာရင် system က အလိုအလျောက် တုံ့ပြန်ပြီး impact ကို လျှော့ချနိုင်တဲ့ စွမ်းရည်ပါ။ ကောင်းကောင်း ဒီဇိုင်းလုပ်ထားရင် user တွေက ပြဿနာဖြစ်ခဲ့တာကိုတောင် သိလိုက်မှာ မဟုတ်ပါဘူး။ Bus မှာတော့ ဒါမျိုး မရှိသလောက်ပါပဲ။</p>
+<p><strong>Ring</strong> မှာတော့ စက်တစ်လုံးက ဘေးကစက်နှစ်လုံးနဲ့ တိုက်ရိုက်ချိတ်ပြီး data က စက်တစ်လုံးကနေတစ်လုံး လှည့်သွားပြီး မူလနေရာဆီ ပြန်ရောက်ပါတယ်။ ဒါပေမဲ့ bus ရဲ့ ပြဿနာကို မဖြေရှင်းနိုင်ပါဘူး — စက်အသစ်ထည့်ဖို့ ring ကိုဖြတ်ရပြီး network တစ်ခုလုံး ရပ်သွားနိုင်တယ်၊ cable လည်းပိုကုန်တယ်။ ၁၉၈၀–၁၉၉၀ ပြည့်နှစ်တွေမှာသာ တွေ့ရပြီး ယနေ့ LAN မှာ မသုံးတော့ပါဘူး။ သို့သော် ISP ဘက်မှာ SONET လို WAN technology တွေအတွက် physical ring ကို တွေ့ရပါသေးတယ်။</p>
+<figure><img src="images/slide-15.jpg" width="1280" height="720" alt="Slide 15 — Bus, then ring: the early experiments" loading="lazy"><figcaption>Slide 15 — Bus, then ring: the early experiments</figcaption></figure>
+<h3 id="s7-2">စက်တိုင်းကို ကိုယ်ပိုင် cable တစ်ချောင်း — Star</h3>
+<p><strong>Star</strong> (hub-and-spoke) မှာ စက်တိုင်းက ဗဟိုမှတ် (hub၊ switch၊ ဒါမှမဟုတ် access point) ဆီကို ကိုယ်ပိုင် cable သို့မဟုတ် wireless connection နဲ့ ချိတ်ပါတယ် — စက်ဘီးဘီးရဲ့ ဗဟိုကနေ spoke တွေ ထွက်သွားသလိုပါပဲ။ Cable တစ်ချောင်းပျက်ရင် အဲဒီစက်တစ်လုံးပဲ ထိခိုက်ပြီး ကျန်တဲ့ network က ဆက်လည်ပတ်နေပါတယ်။ စက်အသစ်ထည့်၊ ရွှေ့၊ troubleshoot လုပ်ရတာ လွယ်ကူပါတယ်။ ဒါကြောင့် ယနေ့ LAN အများစုဟာ star ပါပဲ။</p>
+<p>ဒါပေမဲ့ star မှာလည်း အားနည်းချက်ရှိပါတယ်။ Cable များလို့ installation cost မြင့်နိုင်သလို ဗဟိုက switch ပျက်ရင် အကုန်ရပ်သွားပါတယ် — single point of failure ပြန်ပေါ်လာပါပြီ။</p>
+<figure><img src="images/slide-16.jpg" width="1280" height="720" alt="Slide 16 — Star: every device gets its own cable" loading="lazy"><figcaption>Slide 16 — Star: every device gets its own cable</figcaption></figure>
+<h3 id="s7-3">Downtime လက်မခံနိုင်ရင် — Mesh</h3>
+<p><strong>Mesh</strong> မှာ စက်တိုင်းကနေ ကျန်စက်တိုင်းဆီ လမ်းကြောင်းရှိပါတယ်။ Link တစ်ခုပျက်ရင် တခြားလမ်းကနေ ချက်ချင်း သွားလို့ရလို့ fault tolerance အမြင့်ဆုံးပါ။ ဒါပေမဲ့ ချိတ်ရမယ့် link အရေအတွက်က <strong>n(n–1)/2</strong> နဲ့ တက်လာပါတယ် — စက် ၄ လုံးဆို link ၆ ခု၊ ၁၀ လုံးဆို ၄၅ ခု။ ဒါကြောင့် full mesh ကို corporate LAN မှာ မသုံးတော့ဘဲ အရေးကြီးတဲ့ နေရာတွေကိုသာ ချိတ်တဲ့ <strong>partial mesh</strong> ကို သုံးကြပါတယ်။ WAN နဲ့ Internet တို့ဟာ mesh နဲ့ တခြား topology တွေကို ရောထားတဲ့ <strong>hybrid mesh</strong> ဖြစ်ပါတယ်။</p>
+<figure><img src="images/slide-17.jpg" width="1280" height="720" alt="Slide 17 — What if downtime is not an option?" loading="lazy"><figcaption>Slide 17 — What if downtime is not an option?</figcaption></figure>
+<h3 id="s7-4">Site တွေကို ချိတ်တဲ့အခါ — Point-to-Point, Point-to-Multipoint, Hybrid</h3>
+<p>နေရာနှစ်ခုကို တိုက်ရိုက်ချိတ်ရင် <strong>point-to-point</strong> ပါ — လမ်းတစ်ခုတည်း။ Router နှစ်လုံးကို serial cable နဲ့ချိတ်တာ၊ အဆောက်နှစ်လုံးကို wireless bridge နဲ့ချိတ်တာ၊ PC နဲ့ switch ကြား cable တစ်ချောင်းတောင် point-to-point ပါ။ HQ router တစ်လုံးရဲ့ interface တစ်ခုကနေ branch အများကြီးဆီ ချိတ်ရင်တော့ <strong>point-to-multipoint</strong> ဖြစ်သွားပါတယ်။ လက်တွေ့ network ကြီးတွေကတော့ topology တစ်မျိုးတည်း မဟုတ်ဘဲ နှစ်မျိုးထက်ပိုကို ပေါင်းသုံးတဲ့ <strong>hybrid</strong> ပါ — ဥပမာ ရုံးခွဲတိုင်းရဲ့ LAN က star၊ ရုံးခွဲတွေကြားက mesh၊ WAN ဘက်မှာ ring။</p>
+<figure><img src="images/slide-18.jpg" width="1280" height="720" alt="Slide 18 — Linking sites: one, many, or a mix" loading="lazy"><figcaption>Slide 18 — Linking sites: one, many, or a mix</figcaption></figure>
+<h3 id="s7-5">ဘယ် Topology ကို ရွေးမလဲ</h3>
+<p>Home theater အတွက် အကောင်းဆုံး equipment တွေဝယ်ပြီး ဈေးအပေါဆုံး cable နဲ့ချိတ်ရင် ဘာမှအဓိပ္ပာယ်မရှိသလို network မှာလည်း physical media က အုတ်မြစ်ပါ။ Cable infrastructure က ၅–၁၀ နှစ်အထိ ဆက်သုံးရမှာဖြစ်လို့ တပ်ဆင်ပြီးမှ ပြန်ဖြုတ်ပြောင်းရင် စောစောကတည်းက ရွေးတာထက် အများကြီး ပိုကုန်ပါတယ် — downtime ကိုယ်တိုင်က ငွေဆုံးရှံးမှုပါပဲ။</p>
+<p>ဒါကြောင့် မရွေးခင် မေးခွန်းသုံးခု မေးပါ — ဘတ်ဂျက် ဘယ်လောက်ရှိလဲ? Fault tolerance နဲ့ security ဘယ်လောက် တကယ်လိုလဲ? Network က မြန်မြန်ကြီးထွားမလား၊ ခဏခဏပြောင်းရမလား? အခန်းတစ်ခန်းထဲက ကွန်ပျူတာ အနည်းငယ်ဆို wireless access point တစ်လုံးက အလွယ်ဆုံး၊ သက်သာဆုံးပါ။ ကြီးထွားနေတဲ့ ကုမ္ပဏီအတွက် wired star က ထည့်ရ၊ ရွှေ့ရ မြန်ပါတယ်။ 99.9% uptime (တစ်နှစ်မှာ downtime ၈ နာရီသာ) ကတိပေးရတဲ့ ISP ဆိုရင်တော့ full mesh ရဲ့ ကုန်ကျစရိတ်ကို ရှောင်ပြီး hybrid ဒါမှမဟုတ် partial mesh ကို ရွေးပါတယ်။ Cost၊ တပ်ဆင်ရလွယ်မှု၊ ထိန်းသိမ်းရလွယ်မှု၊ fault tolerance၊ security၊ scalability — topology တိုင်းဟာ ဒီအချက်တွေကြား ချိန်ခွင်မှု (trade-off) တစ်ခုပါပဲ။</p>
+<figure><img src="images/slide-19.jpg" width="1280" height="720" alt="Slide 19 — Every topology is a trade-off" loading="lazy"><figcaption>Slide 19 — Every topology is a trade-off</figcaption></figure>
+<figure><img src="images/slide-20.jpg" width="1280" height="720" alt="Slide 20 — You&#x27;re the designer: which topology?" loading="lazy"><figcaption>Slide 20 — You&#x27;re the designer: which topology?</figcaption></figure>
+<h2 id="s8"><span class="num">08</span>ကျောရိုး၊ အစိတ်အပိုင်း၊ နယ်စည်းမျဉ်း — Backbone, Segment, Demarc</h2>
+<p>Network တစ်ခုကို လူ့ခန္ဓာကိုယ်နဲ့ နှိုင်းရင် <strong>backbone</strong> က ကျောရိုးပါ။ Network segment တွေနဲ့ server တွေအားလုံးကို ချိတ်ဆက်ပေးပြီး ဖွဲ့စည်းပုံကို ပေးပါတယ်။ Traffic အားလုံး ဖြတ်သွားရတဲ့ နေရာဖြစ်လို့ Gigabit Ethernet သို့မဟုတ် ပိုမြန်တဲ့ technology ကို သုံးရပြီး server တွေကို backbone နဲ့ တိုက်ရိုက်ချိတ်ထားရင် performance အကောင်းဆုံး ရပါတယ်။ Backbone နဲ့ချိတ်ထားပေမဲ့ backbone ရဲ့ အစိတ်အပိုင်း မဟုတ်တဲ့ အပိုင်းလေးတွေကတော့ <strong>segment</strong> တွေပါ — workstation နဲ့ server တွေကို segment လေးတွေအဖြစ် စုဖွဲ့ထားပါတယ်။ တစ်ကြောင်းတည်းနဲ့မှတ်ချင်ရင် — network ရဲ့ အသေးဆုံးအပိုင်းက segment၊ segment တွေကို မြန်နှုန်းမြင့်နဲ့ ချိတ်တာက backbone။</p>
+<h3 id="s8-1">WAN ပျက်ပြီ — ဘယ်သူ့အပြစ်လဲ</h3>
+<p>ISP engineer တိုင်း ကြုံဖူးတဲ့မေးခွန်းပါ။ Customer က &quot;Internet မရဘူး&quot; လို့ ဖုန်းဆက်တယ်။ Provider ဘက်က ပြဿနာလား၊ customer ရဲ့ router ပြဿနာလား? ဒီမေးခွန်းကို ဖြေဖို့ service entry point မှာ တာဝန်ခွဲမျဉ်းတစ်ခု ရှိပါတယ် — <strong>demarcation point (demarc)</strong>။ Demarc အပြင်ဘက်က provider တာဝန်၊ အတွင်းဘက်က customer တာဝန်။ Carrier တွေက ဒီနေရာမှာ <strong>smart jack</strong> လို့ခေါ်တဲ့ စက်တစ်ခု တပ်ထားလေ့ရှိပြီး အဲဒီအထိ အဝေးကနေ loopback test လုပ်ပြီး diagnose လုပ်လို့ရပါတယ်။</p>
+<figure><img src="images/slide-21.jpg" width="1280" height="720" alt="Slide 21 — The WAN is down. Whose fault is it?" loading="lazy"><figcaption>Slide 21 — The WAN is down. Whose fault is it?</figcaption></figure>
+<h3 id="s8-2">Provider ဆီက လမ်းကြောင်းတွေ</h3>
+<p>ISP၊ cable company၊ ဖုန်းကုမ္ပဏီ စတဲ့ service provider တွေဆီက ရရှိနိုင်တဲ့ link တွေက မျိုးစုံပါ။ <strong>Satellite</strong> က earth station နဲ့ ဂြိုဟ်တုကြား ချိတ်ပါတယ်။ <strong>DSL</strong> က ဖုန်းကုမ္ပဏီရဲ့ copper line ပေါ်မှာ high-speed digital service ပေးပါတယ်။ <strong>Cable</strong> က hybrid fiber/coax network ပေါ်မှာ cable modem နဲ့ data, video, voice ပေးပါတယ်။ <strong>Leased line</strong> ကတော့ endpoint နှစ်ခုကြား customer တစ်ဦးတည်း သီးသန့်သုံးရတဲ့ line ဖြစ်လို့ bandwidth မမျှရပဲ လုံခြုံပါတယ်။</p>
+<h3 id="s8-3">Server တွေ မြင်ရလို့မရတော့တဲ့အခါ — Virtual Networking</h3>
+<p>Server virtualization လုပ်လိုက်တဲ့အခါ physical server တစ်လုံးပေါ်မှာ VM ရာပေါင်းများစွာ ပေါ်လာပါတယ်။ VM တစ်လုံးချင်းစီအတွက် physical switch port တစ်ခုစီ ပေးလို့မရတော့ပါဘူး။ အဖြေက network ကိုယ်တိုင်ကို software အဖြစ် လုပ်လိုက်တာပါပဲ။</p>
+<p><strong>Hypervisor</strong> က physical hardware ပေါ်မှာ VM တွေကို run ပေးပါတယ်။ VM တစ်လုံးချင်းစီမှာ <strong>vNIC</strong> (virtual network card) ရှိပြီး အဲဒီ vNIC တွေကို <strong>vSwitch</strong> (virtual switch) က ချိတ်ပေးပါတယ်။ VMware လို ကုမ္ပဏီတွေရဲ့ vSwitch တွေက switching နဲ့ routing ကို hypervisor ထဲမှာတင် လုပ်ပေးလို့ external hardware မလိုတော့ပါဘူး။ ဆက်လက်ပြီး firewall၊ router၊ load balancer လို network function တွေကိုပါ VM အဖြစ် run တဲ့ <strong>NFV (Network Function Virtualization)</strong> ပေါ်လာပါတယ်။</p>
+<p>ဒါပေမဲ့ ပြဿနာအသစ်တစ်ခု ရှိလာပါတယ်။ VM အချင်းချင်း ပြောဆိုတဲ့ traffic က physical network ကို ဖြတ်မသွားတော့လို့ ရိုးရိုး firewall နဲ့ monitoring tool တွေက မမြင်နိုင်တော့ပါဘူး။ ဒီပြဿနာကို နောက်အပိုင်းမှာ ပြန်လာပါမယ်။</p>
+<figure><img src="images/slide-22.jpg" width="1280" height="720" alt="Slide 22 — Getting connected, then going virtual" loading="lazy"><figcaption>Slide 22 — Getting connected, then going virtual</figcaption></figure>
+<h2 id="s9"><span class="num">09</span>Network ကို အဆင့်လိုက် ဒီဇိုင်းဆွဲခြင်း</h2>
+<h3 id="s9-1">Spaghetti ဖြစ်သွားတဲ့ Flat Network</h3>
+<p>Switch တစ်လုံးပြည့်ရင် နောက်တစ်လုံးဆက်၊ အဲဒါလည်းပြည့်ရင် နောက်တစ်လုံးဆက်။ ပထမပိုင်းမှာ အဆင်ပြေပေမဲ့ နှစ်အနည်းငယ်ကြာရင် ဘယ် switch က ဘာအလုပ်လုပ်လဲ ဘယ်သူမှ မသိတော့တဲ့ &quot;spaghetti&quot; network ဖြစ်သွားပါတယ်။</p>
+<p>ဒီပြဿနာကို Cisco က နှစ်၂၀ကျော်က <strong>three-tiered model</strong> နဲ့ ဖြေရှင်းခဲ့ပြီး ယနေ့ထိ vendor အားလုံး လိုက်နာတဲ့ gold standard ဖြစ်နေပါတယ်။ အဆင့်သုံးဆင့်ကို အောက်ကနေ အပေါ်ကို ကြည့်ရအောင်။</p>
+<p><strong>Access layer</strong> (edge layer) က end user တွေရဲ့ PC၊ phone၊ AP တွေ တိုက်ရိုက်ချိတ်တဲ့နေရာပါ။ Local switching၊ PoE၊ QoS နဲ့ port security စတဲ့ security တွေ ဒီမှာ စပါတယ်။ <strong>Distribution layer</strong> (aggregation layer) က access switch အများကို စုရံးပေးပြီး policy တွေကို ကျင့်သုံးတဲ့နေရာပါ — packet filtering၊ VLAN အချင်းချင်း routing၊ broadcast domain သတ်မှတ်ခြင်း။ <strong>Core layer</strong> ကတော့ network ရဲ့ ကျောရိုးပါ။ တစ်ခုတည်းသောတာဝန်က data ကို အမြန်ဆုံး သယ်ပို့ဖို့ဖြစ်လို့ နှေးစေမယ့် filtering လိုအလုပ်မျိုး ဘာမှမလုပ်ပါဘူး၊ high availability ကို အဓိကထားပါတယ်။</p>
+<p>ဒါပေမဲ့ ရုံးအလတ်အလတ်တစ်ခုအတွက် switch အဆင့်သုံးဆင့်က ဈေးကြီးလွန်းပါတယ်။ ယနေ့ switch တွေ အင်အားကြီးလာတော့ core နဲ့ distribution ကို စက်တစ်စုတည်းမှာ ပေါင်းလိုက်တဲ့ <strong>collapsed core</strong> ကို သုံးလာကြပါတယ်။ Function တွေက အတူတူပဲ၊ cost နဲ့ complexity သာ လျော့သွားတာပါ။</p>
+<figure><img src="images/slide-23.jpg" width="1280" height="720" alt="Slide 23 — When a flat network turns into spaghetti" loading="lazy"><figcaption>Slide 23 — When a flat network turns into spaghetti</figcaption></figure>
+<h3 id="s9-2">Data Center က Three-Tier ကို ချိုးဖျက်လိုက်တဲ့အခါ — Spine and Leaf</h3>
+<p>Three-tier က ကွန်ပျူတာတစ်လုံးကို port တစ်ခုချိတ်တဲ့ campus network အတွက် ကောင်းပေမဲ့ virtualize လုပ်ထားတဲ့ data center ထဲမှာတော့ မကိုက်ညီတော့ပါဘူး။ Server နှစ်လုံးကြား traffic ဟာ layer တွေအများကြီးကို အပေါ်တက်၊ အောက်ဆင်းဖြတ်ရလို့ latency မသေချာပါဘူး။</p>
+<p>အဖြေက <strong>spine-leaf</strong> (CLOS network လို့လည်း ခေါ်— ၁၉၃၈ ခုနှစ်မှာ Charles Clos ပုံစံချခဲ့တဲ့ multistage switching) ပါ။ Switch နှစ်ဆင့်ပဲရှိပါတယ်။ <strong>Leaf</strong> switch တွေက server တွေကိုချိတ်ပြီး <strong>spine</strong> switch တွေက leaf တိုင်းနဲ့ ချိတ်ထားတဲ့ မြန်ဆန်တဲ့ backbone ပါ။ စည်းမျဉ်းက ရိုးရှင်းပါတယ် — leaf တစ်ခုက နောက် leaf တစ်ခုနဲ့ တိုက်ရိုက် ဘယ်တော့မှ မဆက်သွယ်ရဘူး၊ server ကို spine နဲ့ တိုက်ရိုက် ဘယ်တော့မှ မချိတ်ရဘူး။ ရလဒ်က ဘယ် server နှစ်လုံးကြားမဆို hop အရေအတွက် တူညီလို့ latency နည်းပြီး ခန့်မှန်းလို့ရတဲ့ performance ပါပဲ။</p>
+<figure><img src="images/slide-24.jpg" width="1280" height="720" alt="Slide 24 — Data centers broke the three-tier model" loading="lazy"><figcaption>Slide 24 — Data centers broke the three-tier model</figcaption></figure>
+<h3 id="s9-3">Firewall ကခိုင်ခံ့ပေမဲ့ တိုက်ခိုက်သူ ဝင်လာတယ် — Traffic Flows</h3>
+<p>Traffic က ဘယ်ကနေလာပြီး ဘယ်ကိုသွားလဲ သိမှ data ကို ဘယ်နေရာမှာ ကာကွယ်ရမလဲ ဆုံးဖြတ်နိုင်ပါတယ်။ Network အတွင်းသို့ ဝင်/ထွက်တဲ့ traffic က <strong>north-south</strong> ပါ — Internet ကနေ firewall နဲ့ router ကိုဖြတ်ဝင်လာတာ (southbound) နဲ့ အတွင်းကနေ Internet ဆီထွက်သွားတာ (northbound)။ အစပိုင်းမှာ လူတိုင်းက ဒီတံခါးဝမှာ ကာကွယ်ရေးကို အာရုံစိုက်ကြပါတယ်။</p>
+<p>ဒါပေမဲ့ virtual networking အပိုင်းမှာ ပြောခဲ့တဲ့ ပြဿနာကို ပြန်သတိရပါ။ Server တွေ၊ VM တွေ အချင်းချင်း စကားပြောတဲ့ <strong>east-west</strong> traffic က network အတွင်းမှာပဲ ဘေးတိုက် လှုပ်ရှားပါတယ်။ Attacker တစ်ယောက်ဟာ phishing email တစ်စောင်နဲ့ စက်တစ်လုံးထဲ ဝင်လာပြီဆိုရင် north-south firewall ကို ထပ်ဖြတ်စရာမလိုတော့ဘဲ east-west အတိုင်း server တစ်လုံးကနေတစ်လုံး ပျံ့နှံ့သွားနိုင်ပါတယ်။ ဒါကြောင့် north-south ကို တင်းကျပ်ရင်း east-west traffic ကိုလည်း စစ်ဆေးရပါမယ် — ယနေ့ segmentation နဲ့ zero trust အယူအဆတွေ ပေါ်လာရတာ ဒီအကြောင်းရင်းကြောင့်ပါပဲ။</p>
+<figure><img src="images/slide-25.jpg" width="1280" height="720" alt="Slide 25 — The firewall was strong. The attacker got in anyway." loading="lazy"><figcaption>Slide 25 — The firewall was strong. The attacker got in anyway.</figcaption></figure>
+<h2 id="s10"><span class="num">10</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Disk လေးကိုင်ပြီး လမ်းလျှောက်ရတဲ့ sneakernet ကနေ စပြီး ကြိုးတစ်ချောင်းနဲ့ LAN ဖြစ်လာတယ်၊ LAN တွေကို router နဲ့ ဆက်တယ်၊ အဆောက်အဦထက်ကျော်လာတော့ MAN နဲ့ WAN၊ ရုံးခွဲများလာတော့ MPLS နဲ့ SD-WAN၊ storage ကြောင့် SAN။ လူများလာတော့ peer-to-peer ကနေ client-server ဆီ။ Cable ပျက်လို့ အကုန်ရပ်တဲ့ bus ကနေ star၊ downtime လက်မခံနိုင်တော့ mesh။ Server တွေ virtual ဖြစ်လာတော့ vSwitch၊ network ရှုပ်လာတော့ three-tier၊ data center ကြီးလာတော့ spine-leaf၊ attacker က အတွင်းရောက်လာတော့ east-west security။</p>
+<p>အဆင့်တိုင်းဟာ ယခင်ဖြေရှင်းချက်ရဲ့ ချို့ယွင်းချက်ကနေ မွေးဖွားလာတာပါ။ ဒီလို &quot;ဘာပြဿနာကို ဖြေရှင်းဖို့ ပေါ်လာတာလဲ&quot; ဆိုတာကို မှတ်ထားရင် နည်းပညာအသစ်တစ်ခုခု တွေ့တိုင်း အလွယ်တကူ နားလည်လာပါလိမ့်မယ်။</p>
+<figure><img src="images/slide-26.jpg" width="1280" height="720" alt="Slide 26 — Exam essentials" loading="lazy"><figcaption>Slide 26 — Exam essentials</figcaption></figure>
+<h3 id="s10-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<p>အောက်က မေးခွန်းလေးတွေကို အဖြေမကြည့်ခင် စဉ်းစားကြည့်ပါ။</p>
+<ol class="quiz">
+<li><p>အဖွဲ့အစည်းကိုယ်တိုင် ပိုင်ဆိုင်စီမံပြီး အဆောက်အဦများစွာကို ချိတ်ထားတဲ့ network က ဘာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>CAN (MAN ဆိုရင် provider ဆီက ငှားရတယ်)</p></details></li>
+<li><p>ဖုန်းကို laptop နဲ့ tether လုပ်တာ ဘာ network လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>PAN</p></details></li>
+<li><p>Fibre Channel ကို ဘယ်မှာ တွေ့ရမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>SAN</p></details></li>
+<li><p>Label တပ်ပြီး forward လုပ်တဲ့ WAN technology က ဘာလဲ၊ ဘာပုံစံ connection ဖန်တီးလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>MPLS၊ logical circuit</p></details></li>
+<li><p>Star topology ရဲ့ အဓိကအကျိုးက ဘာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Troubleshoot လွယ်၊ cable တစ်ချောင်းပျက်ရင် စက်တစ်လုံးသာ ထိခိုက်</p></details></li>
+<li><p>Host ၁၀ လုံးကို full mesh ချိတ်ရင် link ဘယ်နှခု လိုလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>10×9/2 = 45</p></details></li>
+<li><p>Provider နဲ့ customer တာဝန်ခွဲမျဉ်းကို ဘာခေါ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Demarc (smart jack တပ်ထားလေ့ရှိ)</p></details></li>
+<li><p>VM ရဲ့ OS ကို network နဲ့ချိတ်ပေးတဲ့ virtual hardware က ဘာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>vNIC</p></details></li>
+<li><p>Core နဲ့ distribution ကို ပေါင်းလိုက်တဲ့ design က ဘာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Collapsed core</p></details></li>
+<li><p>Spine-leaf မှာ server ကို ဘယ် switch နဲ့ ချိတ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Leaf (spine နဲ့ ဘယ်တော့မှ တိုက်ရိုက်မချိတ်)</p></details></li>
+<li><p>Server တွေအချင်းချင်း ပြောဆိုတဲ့ traffic က ဘာလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>East-west</p></details></li>
+</ol>
+<p class="source"> </p>
+<nav class="pn"><span></span><a class="next" href="/training/Network-101/2.The-OSI-Reference-Model/"><span>Chapter 2 →</span>The OSI Reference Model</a></nav>
+</article>
+</div>
+<footer>Network+ · Chapter 1 · <a href="/training/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>

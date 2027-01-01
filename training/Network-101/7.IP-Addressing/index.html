@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 – IP Addressing — Network+ (မြန်မာ)</title>
+<meta name="description" content="ကမ္ဘာပေါ်က device သန်းပေါင်းများစွာကို တစ်ခုမှမထပ်အောင် လိပ်စာပေးဖို့ ကြိုးစားခဲ့တဲ့ ခရီး — IPv4 ကနေ IPv6 အထိ။">
+<meta property="og:title" content="Chapter 7 – IP Addressing">
+<meta property="og:description" content="ကမ္ဘာပေါ်က device သန်းပေါင်းများစွာကို တစ်ခုမှမထပ်အောင် လိပ်စာပေးဖို့ ကြိုးစားခဲ့တဲ့ ခရီး — IPv4 ကနေ IPv6 အထိ။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/training/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 7</span>
+<h1>Chapter 7 – IP Addressing</h1>
+<p class="lede">ကမ္ဘာပေါ်က device သန်းပေါင်းများစွာကို တစ်ခုမှမထပ်အောင် လိပ်စာပေးဖို့ ကြိုးစားခဲ့တဲ့ ခရီး — IPv4 ကနေ IPv6 အထိ။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">နေရပ်လိပ်စာတစ်ခုရဲ့ ခွဲစိတ်ပုံ — IPv4 Anatomy</a><ul><li><a href="#s1-1">အရွယ်အစားအလိုက် — Classful Addressing</a></li></ul></li><li><a href="#s2">IP ကုန်မသွားအောင် — Private Addressing နဲ့ NAT</a><ul><li><a href="#s2-1">အထူးအသုံးပြု address တွေ</a></li><li><a href="#s2-2">လက်ခံသူ ဘယ်နှယောက် — IPv4 Address Types</a></li></ul></li><li><a href="#s3">နေရာမကုန်နိုင်တဲ့ လိပ်စာ — IPv6</a><ul><li><a href="#s3-1">IPv6 address ဖတ်နည်း</a></li><li><a href="#s3-2">IPv6 address အမျိုးအစားများ</a></li></ul></li><li><a href="#s4">DHCP မလိုဘဲ ကိုယ့်လိပ်စာကိုယ်လုပ် — SLAAC နဲ့ EUI-64</a></li><li><a href="#s5">IPv4 ကနေ IPv6 သို့ ကူးပြောင်းခြင်း</a></li><li><a href="#s6">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>နေရပ်လိပ်စာတစ်ခုရဲ့ ခွဲစိတ်ပုံ — IPv4 Anatomy</h2>
+<p>Computer တစ်လုံးကို ကမ္ဘာပေါ်မှာ ရှာဖို့ ဘာလိုလဲ? အိမ်လိပ်စာလိုပါပဲ — မြို့နယ်၊ လမ်း၊ အိမ်နံပါတ်။ <strong>IPv4 address</strong> က <strong>32 bit</strong> ရှိပြီး octet (byte) လေးခုကို dot နဲ့ခွဲပြီး dotted-decimal နဲ့ရေးပါတယ် — <code>172.16.30.56</code>။ Binary နဲ့ဆိုရင် <code>10101100.00010000.00011110.00111000</code>၊ hex နဲ့ဆိုရင် <code>AC.10.1E.38</code> — တန်ဖိုးတူတူပါပဲ။</p>
+<p>Address တစ်ခုမှာ အပိုင်းနှစ်ခုရှိပါတယ် — <strong>network</strong> အပိုင်း (ဘယ်လမ်းလဲ) နဲ့ <strong>host</strong> အပိုင်း (ဘယ်အိမ်လဲ)။ ဒီ hierarchical ပုံစံကြောင့် router တွေက host သန်းချီကို မမှတ်ဘဲ network အရေအတွက်ကိုသာ မှတ်ရပါတယ် — flat address (MAC လို) ဆိုရင် routing table က ကမ္ဘာပေါ်က device အားလုံးကို မှတ်ရမှာပါ။ Host bit အားလုံး 0 က <strong>network address</strong>၊ အားလုံး 1 က <strong>broadcast address</strong> — ဒီနှစ်ခုကို host တစ်လုံးကို မပေးရပါဘူး။</p>
+<figure><img src="images/slide-85.jpg" width="1280" height="720" alt="Slide 85 — Anatomy of an IPv4 address" loading="lazy"><figcaption>Slide 85 — Anatomy of an IPv4 address</figcaption></figure>
+<h3 id="s1-1">အရွယ်အစားအလိုက် — Classful Addressing</h3>
+<p>အစပိုင်းမှာ network အရွယ်အစားအလိုက် class တွေ ခွဲခဲ့ပါတယ်။ Router တွေက ပထမ octet ရဲ့ ရှေ့ဆုံး bit တွေကိုကြည့်ပြီး class ကို ချက်ချင်းသိပါတယ်။</p>
+<div class="tbl"><table><thead><tr><th>Class</th><th>ပထမ octet</th><th>ရှေ့ဆုံး bit</th><th>Default mask</th><th>Network/Host</th></tr></thead><tbody><tr><td>A</td><td>1–126</td><td>0</td><td>255.0.0.0 (/8)</td><td>N.H.H.H — host 16.7 သန်း</td></tr><tr><td>B</td><td>128–191</td><td>10</td><td>255.255.0.0 (/16)</td><td>N.N.H.H — host 65,534</td></tr><tr><td>C</td><td>192–223</td><td>110</td><td>255.255.255.0 (/24)</td><td>N.N.N.H — host 254</td></tr><tr><td>D</td><td>224–239</td><td>1110</td><td>—</td><td>Multicast</td></tr><tr><td>E</td><td>240–255</td><td>1111</td><td>—</td><td>Research</td></tr></tbody></table></div>
+<p>127 က <strong>loopback</strong> (127.0.0.1 — ကိုယ့်ကိုယ် ping ပြီး TCP/IP stack စစ်ဖို့) အတွက်ဖယ်ထားလို့ Class A က 126 အထိသာဖြစ်ပါတယ်။ Host အရေအတွက်ကို <strong>2ⁿ − 2</strong> နဲ့ တွက်ပါတယ် (network နဲ့ broadcast နှစ်ခု နုတ်)။</p>
+<p>Class ပြဿနာက ဖြုန်းတီးသုံးစွဲမှုပါ။ Host 500 လိုတဲ့ ကုမ္ပဏီက Class C (254) မလောက်လို့ Class B ယူရင် 65,000 ကျော် အလက်ဖြစ်ကုန်ပါတယ်။ ဒီပြဿနာကိုဖြေဖို့ subnetting၊ CIDR၊ private addressing + NAT၊ နောက်ဆုံး IPv6 တို့ ပေါ်လာပါတယ်။</p>
+<figure><img src="images/slide-86.jpg" width="1280" height="720" alt="Slide 86 — Class A, B, C and the first-octet rule" loading="lazy"><figcaption>Slide 86 — Class A, B, C and the first-octet rule</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>IP ကုန်မသွားအောင် — Private Addressing နဲ့ NAT</h2>
+<p>Device တိုင်းကို public IP တစ်ခုစီပေးရမယ်ဆိုရင် IPv4 ရဲ့ 4.3 ဘီလီယံက လွန်ခဲ့တဲ့နှစ်တွေကတည်းက ကုန်သွားပါပြီ။ အဖြေက <strong>private IP (RFC 1918)</strong> ပါ — Internet ပေါ်မှာ route မလုပ်တဲ့၊ ကုမ္ပဏီတိုင်း ပြန်သုံးလို့ရတဲ့ range သုံးခု။</p>
+<div class="tbl"><table><thead><tr><th>Class</th><th>Private range</th><th>Prefix</th></tr></thead><tbody><tr><td>A</td><td>10.0.0.0 – 10.255.255.255</td><td>10.0.0.0/8</td></tr><tr><td>B</td><td>172.16.0.0 – 172.31.255.255</td><td>172.16.0.0/12</td></tr><tr><td>C</td><td>192.168.0.0 – 192.168.255.255</td><td>192.168.0.0/16</td></tr></tbody></table></div>
+<p>အတွင်းမှာ private IP သုံးပြီး Internet ထွက်တဲ့အခါ <strong>NAT</strong> က public IP အနည်းငယ်အဖြစ် ဘာသာပြန်ပေးပါတယ် — အိမ်မှာ device 20 လုံး ရှိပေမဲ့ Internet က မြင်ရတာ public IP တစ်ခုတည်းပါ။ အပြင်က အတွင်း IP တွေကို မမြင်ရလို့ security အကျိုးလည်း အနည်းငယ်ရပါတယ်။ (ISP တွေက customer တွေကို 100.64.0.0/10 CGNAT range ပေးပြီး ထပ်ဆင့် NAT လုပ်တာလည်း ဒီသဘောပါပဲ။)</p>
+<p>ကုမ္ပဏီ network အသစ်ဆောက်ရင် ဘယ် range ရွေးမလဲ? Consultant တွေရဲ့ အကြံက အသေးဆိုတောင် <strong>10.0.0.0</strong> ကိုယူပြီး /24 နဲ့ခွဲပါ — ဌာန 14 ခုဆို 10.1.x.0/24 (x = ဌာနနံပါတ်) လို့ လွယလွယကူကူ ဒီဇိုင်းလုပ်နိုင်ပြီး ကြီးထွားဖို့ နေရာအများကြီးကျန်ပါတယ်။ အိမ်မှာတော့ 192.168.x.0/24 က အလွယ်ဆုံး။</p>
+<figure><img src="images/slide-87.jpg" width="1280" height="720" alt="Slide 87 — RFC 1918 private ranges and NAT" loading="lazy"><figcaption>Slide 87 — RFC 1918 private ranges and NAT</figcaption></figure>
+<h3 id="s2-1">အထူးအသုံးပြု address တွေ</h3>
+<ul>
+<li><strong>127.0.0.1</strong> — loopback။ <code>ping 127.0.0.1</code> ရရင် TCP/IP stack အဆင်ပြေတယ်။</li>
+<li><strong>169.254.0.1 – 169.254.255.254 / 255.255.0.0</strong> — <strong>APIPA</strong> (link-local)။ DHCP မရောက်လို့ ကိုယ့်ဘာသာယူထားတာ။ APIPA ချင်းသာ ဆက်သွယ်လို့ရပြီး router၊ Internet မရပါဘူး — user တစ်ယောက်က Internet မရဘူးဆိုပြီး IP က 169.254 ဖြစ်နေရင် DHCP server နဲ့ လမ်းကို စစ်ပါ (disabled switch port လည်း ဖြစ်နိုင်)။</li>
+<li><strong>0.0.0.0</strong> — ဒီ network / ဘယ် host မဆို (default route)။ <strong>255.255.255.255</strong> — local network အားလုံးဆီ broadcast။</li>
+<li><strong>Virtual IP (VIP)</strong> — physical interface တစ်ခုနဲ့ တိုက်ရိုက်မချိတ်တဲ့ IP — load balancer ရဲ့ VIP၊ router subinterface၊ NAT ရဲ့ public IP တို့။</li>
+</ul>
+<figure><img src="images/slide-88.jpg" width="1280" height="720" alt="Slide 88 — Loopback, APIPA and other special addresses" loading="lazy"><figcaption>Slide 88 — Loopback, APIPA and other special addresses</figcaption></figure>
+<h3 id="s2-2">လက်ခံသူ ဘယ်နှယောက် — IPv4 Address Types</h3>
+<p>&quot;Broadcast&quot; ဆိုတဲ့စကားကို လူတွေ လွယ်လွယသုံးကြပေမဲ့ တိတိကျကျဆိုရင် အမျိုးအစားလေးခုရှိပါတယ်။ <strong>Layer 2 broadcast</strong> (FF:FF:FF:FF:FF:FF) က LAN အတွင်းသာ။ <strong>Layer 3 broadcast</strong> က host bit အားလုံး 1 (ဥပမာ 172.16.255.255) နဲ့ network တစ်ခုလုံးဆီ။ <strong>Unicast</strong> က interface တစ်ခုတည်းဆီ။ <strong>Multicast (Class D)</strong> က one-to-many — group ဝင်သူတွေဆီသာ။ တိကျတဲ့ ဘာသာစကားနဲ့ပြောရရင် &quot;DHCP client က broadcast လုပ်ပြီး router က အဲဒါကို DHCP server ဆီ unicast အဖြစ် ပို့ပေးတယ်&quot; ပါ။</p>
+<figure><img src="images/slide-89.jpg" width="1280" height="720" alt="Slide 89 — Broadcast, unicast, multicast" loading="lazy"><figcaption>Slide 89 — Broadcast, unicast, multicast</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>နေရာမကုန်နိုင်တဲ့ လိပ်စာ — IPv6</h2>
+<p>Private IP နဲ့ NAT က အချိန်ယူပေးခဲ့ပေမဲ့ ပြဿနာတွေလည်း သယ်လာပါတယ် — end-to-end connectivity ပျက်၊ VoIP/gaming ပြဿနာ၊ log မှာ ဘယ်သူလဲ ခြေရာခံရခက်။ IoT device ဘီလီယံချီ ချိတ်လာတော့ ပိုဆိုးလာပါတယ်။</p>
+<p><strong>IPv6</strong> က <strong>128 bit</strong> — IPv4 ထက် လေးဆရှည်ပြီး address အရေအတွက် 3.4 × 10³⁸ ရှိပါတယ်။ ဒါ့အပြင် အကျိုးကျေးဇူးတွေ — header က field ထက်ဝက်သာရှိပြီး 64-bit align လုပ်ထားလို့ router processing မြန်၊ IPsec နဲ့ mobility ကို standard အဖြစ်ထည့်ထား၊ address တွေကို aggregate လုပ်လို့ရလို့ routing table သေး၊ အရေးကြီးဆုံးက <strong>broadcast လုံးဝမရှိတော့ပါဘူး</strong> — multicast နဲ့ အစားထိုးလို့ broadcast storm ပြဿနာ ပျောက်သွားပါတယ်။</p>
+<h3 id="s3-1">IPv6 address ဖတ်နည်း</h3>
+<p>16-bit hex block ရှစ်ခုကို colon နဲ့ ခွဲပါတယ်။ ရှေ့ပိုင်း 48 bit က <strong>global prefix</strong> (ISP ကပေး)၊ နောက် 16 bit က <strong>subnet</strong>၊ နောက်ဆုံး 64 bit က <strong>interface ID</strong> ပါ။ ရှည်လွန်းလို့ အတိုကောက်ရေးနည်း စည်းမျဉ်းနှစ်ခုရှိပါတယ် — (1) block တစ်ခုချင်းရဲ့ ရှေ့က 0 တွေကို ဖြုတ်လို့ရတယ်၊ (2) ဆက်တိုက်ရှိတဲ့ 0 block တွေကို <code>::</code> နဲ့ အစားထိုးလို့ရတယ် — ဒါပေမဲ့ <strong>address တစ်ခုမှာ တစ်ကြိမ်သာ</strong>၊ နှစ်ကြိမ်သုံးရင် သုံးညှေဘယ်နှခုလဲ မသိနိုင်တော့ပါဘူး။</p>
+<pre><code>2001:0db8:3c4d:0012:0000:0000:1234:56ab
+2001:db8:3c4d:12:0:0:1234:56ab      ← ရှေ့က 0 ဖြုတ်
+2001:db8:3c4d:12::1234:56ab         ← 0 block တွေကို :: နဲ့
+https://[2001:db8:3c4d:12::1234:56ab]/   ← browser မှာ [ ] ထည့်ရ</code></pre>
+<figure><img src="images/slide-90.jpg" width="1280" height="720" alt="Slide 90 — Why IPv6, and how to read it" loading="lazy"><figcaption>Slide 90 — Why IPv6, and how to read it</figcaption></figure>
+<h3 id="s3-2">IPv6 address အမျိုးအစားများ</h3>
+<ul>
+<li><strong>Global unicast (2000::/3)</strong> — Internet ပေါ် route လုပ်လို့ရတဲ့ public address။</li>
+<li><strong>Unique local (FC00::/7, လက်တွေ့ FD00::/8)</strong> — IPv4 private နဲ့ညီတိုင်း၊ Internet မှာ route မလုပ်။</li>
+<li><strong>Link-local (FE80::/10)</strong> — link တစ်ခုတည်းအတွင်းသာ၊ interface တိုင်းမှာ အလိုအလျောက်ရှိ။ IPv4 ရဲ့ APIPA လိုပေမဲ့ အမြဲသုံးနေတာ။</li>
+<li><strong>Multicast (FF00::/8)</strong> — broadcast အစားသုံး။</li>
+<li><strong>Anycast</strong> — address တစ်ခုတည်းကို device အများမှာ ထားပြီး အနီးဆုံးတစ်လုံးဆီ ရောက်သွား (DNS root server တွေ ဒီနည်းသုံး)။</li>
+<li><strong>::1</strong> — loopback၊ <strong>::</strong> — unspecified။</li>
+</ul>
+<figure><img src="images/slide-91.jpg" width="1280" height="720" alt="Slide 91 — IPv6 address types" loading="lazy"><figcaption>Slide 91 — IPv6 address types</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>DHCP မလိုဘဲ ကိုယ့်လိပ်စာကိုယ်လုပ် — SLAAC နဲ့ EUI-64</h2>
+<p>IPv6 မှာ host တစ်လုံးက DHCP server မရှိလည်း ကိုယ့် address ကိုယ်လုပ်လို့ရပါတယ် — <strong>SLAAC (stateless address autoconfiguration)</strong>။ Host က router ဆီ <strong>router solicitation (RS)</strong> ပို့လိုက်လို့ router က <strong>router advertisement (RA)</strong> နဲ့ /64 prefix ကို ပြန်ပေးပါတယ်။ Host က prefix ရဲ့နောက်မှာ ကိုယ့် interface ID ကို ထည့်လိုက်ရုံပဲ။</p>
+<p>Interface ID 64 bit ကို ဘယ်ကရလဲ? <strong>EUI-64</strong> နည်းနဲ့ 48-bit MAC ကနေ ဖန်တီးပါတယ် — MAC ကို အလယ်ကနေခွဲပြီး <strong>FFFE</strong> ထည့်၊ ပထမ byte ရဲ့ ခုနစ်ခုမြောက် bit (U/L bit) ကို ပြောင်းပြန် (flip) လုပ်ပါတယ်။</p>
+<pre><code>MAC:            00 60 d6 | 12 34 56
+FFFE ထည့်:     0060:d6ff:fe12:3456
+7th bit flip:   0260:d6ff:fe12:3456      (00 → 02)
+Prefix + ID:    2001:db8:1:1:0260:d6ff:fe12:3456</code></pre>
+<p>ပထမ byte ကို hex ပြောင်းရတာ မမှတ်မိရင် — binary ခွဲပြီး bit 7 ကိုဖြတ်ပါ (00 → 02၊ 02 → 00၊ 0C → 0E)။ MAC ကနေလာလို့ device ကို လိုက်ကြည့်လို့ရတဲ့ privacy ပြဿနာရှိလို့ ယနေ့ OS တွေက random interface ID (privacy extension) ကိုလည်း သုံးပါတယ်။</p>
+<figure><img src="images/slide-92.jpg" width="1280" height="720" alt="Slide 92 — SLAAC and EUI-64" loading="lazy"><figcaption>Slide 92 — SLAAC and EUI-64</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>IPv4 ကနေ IPv6 သို့ ကူးပြောင်းခြင်း</h2>
+<p>Internet တစ်ခုလုံးကို တစ်ညတည်းနဲ့ IPv6 ပြောင်းလို့မရပါဘူး။ နှစ်မျိုးအတူတကွရှိနေမယ့် ကာလရှည်အတွက် နည်းလမ်းသုံးမျိုး ရှိပါတယ်။</p>
+<ul>
+<li><strong>Dual stack</strong> — device တိုင်းမှာ IPv4 ရော IPv6 ရော တပြိုင်နက် run။ အများဆုံးသုံးပြီး အလွယ်ဆုံး — ဒါပေမဲ့ address plan၊ firewall rule နှစ်စုစီမံရလို့ အလုပ်ပိုများ။</li>
+<li><strong>Tunneling</strong> — IPv6 ကံ့လေးတွေကို IPv4 ပင်လယ်ပြင်ကနေ ချိတ်ဖို့ IPv6 packet ကို IPv4 ထဲထည့်ထုပ် (6to4၊ GRE)။</li>
+<li><strong>Translation (NAT64/DNS64)</strong> — IPv6-only host က IPv4-only server နဲ့ စကားပြောဖို့ ဘာသာပြန်သူ။</li>
+</ul>
+<p>မြန်မာ ISP တွေအပါအဝင် ကမ္ဘာ့ operator အများစုဟာ customer ဘက်မှာ dual stack နဲ့ IPv4 အတွက် CGNAT ကို တွဲသုံးနေပါတယ်။</p>
+<figure><img src="images/slide-93.jpg" width="1280" height="720" alt="Slide 93 — Dual stack, tunneling and translation" loading="lazy"><figcaption>Slide 93 — Dual stack, tunneling and translation</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>IPv4 ရဲ့ 32 bit ကို network/host ခွဲပြီး class တွေနဲ့ စခဲ့တယ်။ Class ကြောင့် ဖြုန်းတီးလို့ ခွဲလာရတယ်၊ ကုန်လာလို့ private + NAT၊ နောက်ဆုံး အပြီးသတ်ဖြေရှင်းချက်အဖြစ် 128-bit IPv6 ပေါ်လာတယ်။ IPv6 မှာ broadcast မရှိ၊ SLAAC နဲ့ ကိုယ့်လိပ်စာကိုယ်လုပ်၊ dual stack နဲ့ တဖြည်းဖြည်း ကူးပြောင်းနေတယ်။</p>
+<figure><img src="images/slide-94.jpg" width="1280" height="720" alt="Slide 94 — Chapter 7 exam essentials" loading="lazy"><figcaption>Slide 94 — Chapter 7 exam essentials</figcaption></figure>
+<h3 id="s6-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>172.20.5.9 က ဘယ်လို address လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Private (172.16–172.31)</p></details></li>
+<li><p>169.254.12.7 တွေ့ရင် ဘာဖြစ်နေလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>APIPA — DHCP မရောက်</p></details></li>
+<li><p>Private IP တွေ Internet ပေါ် route လုပ်လို့ရလား?</p><details><summary>အဖြေကြည့်ရန်</summary><p>မရပါ — NAT လို</p></details></li>
+<li><p>Class B ရဲ့ ပထမ octet range?</p><details><summary>အဖြေကြည့်ရန်</summary><p>128–191</p></details></li>
+<li><p>Class C default mask နဲ့ host အရေအတွက်?</p><details><summary>အဖြေကြည့်ရန်</summary><p>255.255.255.0၊ 254</p></details></li>
+<li><p>TCP/IP stack ကို စစ်ဖို့ ping လုပ်ရမယ့် address?</p><details><summary>အဖြေကြည့်ရန်</summary><p>127.0.0.1 (IPv6 မှာ ::1)</p></details></li>
+<li><p>IPv6 မှာ မရှိတော့တဲ့ address type?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Broadcast</p></details></li>
+<li><p>Device အများမှာ တူတူထားပြီး အနီးဆုံးဆီရောက်တဲ့ IPv6 address?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Anycast</p></details></li>
+<li><p>FE80:: နဲ့စတဲ့ address?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Link-local</p></details></li>
+<li><p><code>::</code> ကို address တစ်ခုမှာ ဘယ်နှကြိမ်သုံးလို့ရလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>တစ်ကြိမ်သာ</p></details></li>
+<li><p>MAC ကနေ interface ID လုပ်ရင် အလယ်မှာ ဘာထည့်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>FFFE (EUI-64)</p></details></li>
+<li><p>IPv4 ရော IPv6 ရော တပြိုင်နက် run တဲ့နည်း?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Dual stack</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 7 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/training/Network-101/6.Introduction-to-the-Internet-Protocol/"><span>← Chapter 6</span>Introduction to the Internet Protocol</a><a class="next" href="/training/Network-101/8.IP-Subnetting-Troubleshooting-IP-and-NAT/"><span>Chapter 8 →</span>IP Subnetting, Troubleshooting IP, and NAT</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 7 · <a href="/training/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
