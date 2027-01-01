@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 – Networking Devices — Network+ (မြန်မာ)</title>
+<meta name="description" content="Hub တစ်လုံးကနေ စပြီး switch၊ router၊ firewall၊ DHCP၊ DNS အထိ — network device တစ်ခုချင်းစီဟာ ယခင် device ရဲ့ အားနည်းချက်ကို ဖြေရှင်းဖို့ မွေးဖွားလာတာပါ။">
+<meta property="og:title" content="Chapter 5 – Networking Devices">
+<meta property="og:description" content="Hub တစ်လုံးကနေ စပြီး switch၊ router၊ firewall၊ DHCP၊ DNS အထိ — network device တစ်ခုချင်းစီဟာ ယခင် device ရဲ့ အားနည်းချက်ကို ဖြေရှင်းဖို့ မွေးဖွားလာတာပါ။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 5</span>
+<h1>Chapter 5 – Networking Devices</h1>
+<p class="lede">Hub တစ်လုံးကနေ စပြီး switch၊ router၊ firewall၊ DHCP၊ DNS အထိ — network device တစ်ခုချင်းစီဟာ ယခင် device ရဲ့ အားနည်းချက်ကို ဖြေရှင်းဖို့ မွေးဖွားလာတာပါ။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">ရိုးရိုးစက်ကနေ ဥာဏ်ရည်ရှိစက်ဆီ — Hub, Bridge, Switch, Router</a><ul><li><a href="#s1-1">Hub — စကားလုံးတိုင်းကို အညှေ့ပြောသူ</a></li><li><a href="#s1-2">Bridge — နှစ်ပိုင်းခွဲလိုက်ရင်</a></li><li><a href="#s1-3">Switch — hardware အခြေခံ multiport bridge</a></li><li><a href="#s1-4">Router — network တွေကို ဆက်ပေးသူ</a></li></ul></li><li><a href="#s2">Network ကို စောင့်ကြည့်သူတွေ — Security နဲ့ Traffic Devices</a><ul><li><a href="#s2-1">Firewall — တံခါးစောင့်</a></li><li><a href="#s2-2">IDS နဲ့ IPS — CCTV နဲ့ လုံခြုံရေးဝန်ထမ်း</a></li><li><a href="#s2-3">Proxy — ကိုယ်စားလှယ်</a></li><li><a href="#s2-4">Server တစ်လုံးတည်း မနိုင်တော့ရင် — Load Balancer</a></li><li><a href="#s2-5">အခြား အထူးပြု device တွေ</a></li></ul></li><li><a href="#s3">ကြိုးမဲ့ ကမ္ဘာ — Wireless Devices</a><ul><li><a href="#s3-1">ပြိုင်ဆိုင်မှု ငြိမ်းရအောင် — CSMA/CA vs CSMA/CD</a></li></ul></li><li><a href="#s4">နေရာတိုင်း ချိတ်ထားတဲ့ Device တွေ — Appliances နဲ့ Networked Devices</a></li><li><a href="#s5">IP တွေကို အလိုအလျောက် ဝေပေးသူ — DHCP</a><ul><li><a href="#s5-1">DORA — IP တစ်ခု ရလာပုံ</a></li><li><a href="#s5-2">Router က broadcast ကို ပိတ်လိုက်ရင် — DHCP Relay</a></li><li><a href="#s5-3">IP ရာပေါင်းထောင်ချီကို စီမံခြင်း — IPAM</a></li></ul></li><li><a href="#s6">Internet ရဲ့ ဖုန်းလမ်းညွှန်စာအုပ် — DNS</a><ul><li><a href="#s6-1">DNS ထဲက record တွေ</a></li><li><a href="#s6-2">ပိုမြန်၊ ပိုခိုင်၊ ပိုလုံခြုံ</a></li></ul></li><li><a href="#s7">စက်တိုင်းရဲ့ နာရီ တူရမယ် — NTP နဲ့ NTS</a></li><li><a href="#s8">ရုံးငယ်တစ်ခု ဒီဇိုင်းဆွဲခြင်း — SOHO နဲ့ Segmentation</a></li><li><a href="#s9">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s9-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>ရိုးရိုးစက်ကနေ ဥာဏ်ရည်ရှိစက်ဆီ — Hub, Bridge, Switch, Router</h2>
+<p>Computer တစ်လုံးကို network နဲ့ ချိတ်ဖို့ အရင်လိုတာက <strong>NIC (network interface card)</strong> ပါ။ MAC address ကို သုံးလို့ layer 2 device လို့ သတ်မှတ်ပါတယ်။ ယနေ့ motherboard ထဲမှာပဲ ပါပြီး server တွေမှာ 25/40/100 Gbps NIC တွေတောင် သာမန်ဖြစ်လာပါပြီ။ NIC ပေါ်က LED နှစ်လုံးကို သတိထားပါ — <strong>link LED</strong> မလင်းရင် <strong>activity LED</strong> လည်း ဘယ်တော့မှမလင်းနိုင်လို့ ပထမဆုံး link LED ကိုစစ်ပါ။</p>
+<h3 id="s1-1">Hub — စကားလုံးတိုင်းကို အညှေ့ပြောသူ</h3>
+<p>Star topology ရဲ့ ဗဟိုမှာ ပထမဆုံးထားခဲ့တာက <strong>hub</strong> ပါ။ ဥာဏ်ရည်မရှိတဲ့ multiport repeater ပါပဲ — port တစ်ခုက ဝင်လာသမျှကို ကျန် port အားလုံးကို ပြန်ထုတ်ပါတယ်။ Frame ကို မဖတ်တတ်လို့ layer 1 device ဖြစ်ပြီး physical star / logical bus ပါ။ Bob က Sally ဆီပို့တာကို လူအောင် 20 လုံးကြားရပြီး collision domain တစ်ခု၊ broadcast domain တစ်ခုတည်းဖြစ်လို့ collision အများဆုံး LAN ဖြစ်ပါတယ်။</p>
+<h3 id="s1-2">Bridge — နှစ်ပိုင်းခွဲလိုက်ရင်</h3>
+<p>Hub network ကြီးကို အလယ်ကနေ <strong>bridge</strong> နဲ့ ခွဲလိုက်ရင် ဘက်နှစ်ဘက်ဟာ collision domain သီးခြားစီ ဖြစ်သွားပါတယ်။ Bridge က MAC address ကိုကြည့်ပြီး တစ်ဘက်က station အတွက် မဟုတ်ရင် မဖြတ်ခွင့်ပါဘူး — layer 2 device။ Software အခြေခံဖြစ်ပြီး port နည်းပါတယ်။</p>
+<h3 id="s1-3">Switch — hardware အခြေခံ multiport bridge</h3>
+<p><strong>Switch</strong> ဟာ bridge ရဲ့ သားဖြစ်ပါတယ် — hardware နဲ့မြန်ပြီး port များပါတယ်။ ဝင်လာတဲ့ frame ရဲ့ source MAC နဲ့ port ကို မှတ်သားပြီး destination MAC ရှိတဲ့ port တစ်ခုတည်းကိုသာ forward လုပ်ပါတယ်။ မသိသေးရင်တော့ ဝင်လာတဲ့ port မှလွဲလို့ အားလုံးဆီ flood လုပ်ပါတယ်။ အရေးကြီးဆုံးက <strong>port တစ်ခုချင်းစီဟာ collision domain သီးခြားတစ်ခု</strong> ဖြစ်သွားပြီး full-duplex ပါ မြန်သွားတာပါ။ ဒါပေမဲ့ broadcast domain ကတော့ တစ်ခုတည်းသာ။</p>
+<p>Configure လုပ်လို့မရတဲ့ ရိုးရိုး plug-and-play switch က <strong>unmanaged</strong>၊ IP ထည့်ပြီး SNMP၊ VLAN၊ VoIP port စတာတွေ configure လုပ်လို့ရတာက <strong>managed</strong> switch ပါ။</p>
+<h3 id="s1-4">Router — network တွေကို ဆက်ပေးသူ</h3>
+<p>Network segment အမျိုးမျိုးကို internetwork တစ်ခုအဖြစ် ဆက်ပေးပြီး IP address ကိုကြည့်ကာ best path ရွေးတဲ့သူက <strong>router</strong> (layer 3) ပါ။ Router interface တစ်ခုချင်းစီဟာ collision domain ရော broadcast domain ရော သီးခြားဖြစ်ပါတယ်။ Exam မှာ &quot;layer 3 switch&quot; သို့မဟုတ် &quot;multilayer switch&quot; ဆိုရင် router လို့မှတ်ပါ။ ဒီနှစ်ခုရဲ့ configure လုပ်ပုံ ကွာခြားချက်ကို သတိထားပါ —</p>
+<ul>
+<li><strong>Switch port</strong> တွေက default အနေနဲ့ enabled၊ speed/duplex auto၊ IP မလို — ထိုးလိုက်ရုံနဲ့ အလုပ်လုပ်ပါတယ်။</li>
+<li><strong>Router interface</strong> တွေက default အနေနဲ့ <strong>shutdown</strong>၊ IP address ထည့်ပြီး <code>no shutdown</code> လုပ်မှ အလုပ်လုပ်ပါတယ် — layer 3 design (subnet plan) မရှိဘဲ router တပ်လို့ မရပါဘူး။</li>
+</ul>
+<pre><code>Router(config)# interface fa0/0
+Router(config-if)# ip address 1.1.1.1 255.0.0.0
+Router(config-if)# no shutdown
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up</code></pre>
+<p>Host တွေက အဲဒီ interface ရဲ့ IP (1.1.1.1) ကို default gateway အဖြစ် သတ်မှတ်လိုက်ရုံပဲ။</p>
+<figure><img src="images/slide-63.jpg" width="1280" height="720" alt="Slide 63 — From hub to router: devices and their layers" loading="lazy"><figcaption>Slide 63 — From hub to router: devices and their layers</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>Network ကို စောင့်ကြည့်သူတွေ — Security နဲ့ Traffic Devices</h2>
+<p>Router က လမ်းပြတတ်ပေမဲ့ လမ်းပေါ်က ဘယ်သူလဲ၊ ဘာသယ်လာလဲ မစစ်ပါဘူး။ Internet နဲ့ချိတ်လိုက်တာနဲ့ ကမ္ဘာတစ်ဝန်းလုံးက သင့် network ကို လေ့လာနေပါပြီ။</p>
+<h3 id="s2-1">Firewall — တံခါးစောင့်</h3>
+<p><strong>Firewall</strong> က network ရဲ့ လုံခြုံရေးအစောင့်ပါ။ Admin သတ်မှတ်ထားတဲ့ rule တွေအရ packet တွေကို စစ်ထုတ်ပြီး အပြင်ကနေဝင်တာရော အတွင်းကနေထွက်တာရော ထိန်းပါတယ်။ Public side နဲ့ private side အနည်းဆုံး interface နှစ်ခုရှိပါတယ်။ Web server, email server လို Internet ကလည်း လာရမယ်၊ အတွင်းလည်း မဟုတ်တဲ့ server တွေကို ဘယ်မှာထားမလဲ? အဖြေက firewall နှစ်ခုကြား (သို့မဟုတ် firewall ရဲ့ interface တစ်ခုမှာ) သီးသန့်ထားတဲ့ <strong>screened subnet (DMZ)</strong> ပါ။ ဒီလို zone သုံးခုခွဲလိုက်တာနဲ့ web server ပေါက်သွားရင်တောင် internal network ကို အလွယ်တကူ မရောက်နိုင်ပါဘူး။</p>
+<p>ရိုးရိုး stateful firewall က port 443 ကို ဖွင့်ထားရင် အဲဒီ port ကလာသမျှ — Facebook၊ malware၊ VPN tunnel — အကုန် ဝင်ခွင့်ပေးလိုက်ပါတယ်။ <strong>NGFW (next-generation firewall)</strong> က <strong>application aware</strong> ဖြစ်ပြီး deep packet inspection ကို တစ်ကြိမ်တည်းနဲ့ လုပ်လို့ application အလိုက် ခွဲခြားထိန်းနိုင်ပါတယ် (UTM က engine အမျိုးမျိုးနဲ့ အကြိမ်ကြိမ်စစ်လို့ နှေးတတ်ပါတယ်)။</p>
+<h3 id="s2-2">IDS နဲ့ IPS — CCTV နဲ့ လုံခြုံရေးဝန်ထမ်း</h3>
+<p>Firewall က ခွင့်ပြုလိုက်တဲ့ traffic ထဲမှာ ရန်သူ ပါလာရင်ပေါ့။ <strong>IDS (intrusion detection system)</strong> က CCTV လိုပါပဲ — traffic ကို စောင့်ကြည့်ပြီး သံသယရှိရင် မှတ်တမ်းတင်၊ သတိပေးပါတယ် (monitor mode)။ <strong>IPS (intrusion prevention system)</strong> ကတော့ လမ်းပေါ်မှာပဲ (<strong>inline</strong>) ရပ်ပြီး ရန်သူကို real-time တားဆီးပါတယ် — packet drop၊ connection reset၊ alarm။ Server တစ်လုံးထဲမှာသာ run ပြီး log နဲ့ application တွေကိုစောင့်ကြည့်တဲ့ IDS ကို <strong>HIDS (host-based)</strong> လို့ခေါ်ပါတယ်။</p>
+<h3 id="s2-3">Proxy — ကိုယ်စားလှယ်</h3>
+<p><strong>Proxy server</strong> က client ကိုယ်စား Internet ဆီသွားပြီး လိုချင်တာယူပေးတဲ့ application layer server ပါ။ သူက သွားယူဖူးတာကို cache လုပ်ထားလို့ နောက်တစ်ကြိမ် မြန်သွားပြီး bandwidth ချွေတာသားပါတယ်၊ မသင့်တဲ့ site တွေကိုလည်း ပိတ်ထားနိုင်ပါတယ်။ Web proxy နဲ့ caching proxy တို့ဟာ အများဆုံးတွေ့ရပါတယ်။ ပုံမှန် (<strong>forward</strong>) proxy က client တွေကို Internet ဆီ ပို့ပေးပေမဲ့ <strong>reverse proxy</strong> ကတော့ Internet က request တွေကို လက်ခံပြီး အတွင်းက server တွေဆီ ပို့ပေးပါတယ်။</p>
+<h3 id="s2-4">Server တစ်လုံးတည်း မနိုင်တော့ရင် — Load Balancer</h3>
+<p>Online shop တစ်ခုမှာ တစ်စက္ကန့်ကို request သောင်းချီရောက်လာရင် server တစ်လုံးတည်း မနိုင်ပါဘူး၊ ပျက်ရင် site တစ်ခုလုံး ပျက်ပါတယ်။ <strong>Load balancer</strong> က <strong>virtual IP</strong> တစ်ခုကို ပြထားပြီး အနောက်က server pool ဆီ request တွေကို round robin၊ least connections၊ response time၊ weighted စတဲ့ နည်းလမ်းတွေနဲ့ ခွဲဝေပါတယ်။ <strong>Health check</strong> နဲ့ ပျက်နေတဲ့ server ကို အလိုအလျောက် ဖယ်ထုတ်လို့ customer တွေ သတိတောင်မထားမိပါဘူး။ Server အသစ်တွေကို pool ထဲ ထည့်ထုတ်လုပ်ပြီး scale လုပ်လို့ရပါတယ်။</p>
+<h3 id="s2-5">အခြား အထူးပြု device တွေ</h3>
+<p>Router နဲ့ server တွေက အလုပ်မျိုးစုံ လုပ်နိုင်ပေမဲ့ CPU ပင်ပန်းစေတဲ့အလုပ်တွေကို သီးသန့် appliance တွေဆီ လွှဲပေးလေ့ရှိပါတယ်။ <strong>Encryption gateway</strong> က encrypt/decrypt ကို offload လုပ်ပေးပြီး <strong>content filter</strong> က spam email၊ မသင့်တဲ့ web content တွေကို စစ်ထုတ်ပါတယ်။ <strong>Packet (traffic) shaper</strong> က အရေးမကြီးတဲ့ traffic ကို နှောင့်နှေးစေပြီး အရေးကြီးတာတွေကို bandwidth ပေးပါတယ်။ <strong>VPN concentrator (headend)</strong> က ဝန်ထမ်းရာပေါင်းများစွာရဲ့ remote VPN connection တွေကို လက်ခံပါတယ်။</p>
+<figure><img src="images/slide-64.jpg" width="1280" height="720" alt="Slide 64 — Firewall, IDS/IPS, proxy, load balancer" loading="lazy"><figcaption>Slide 64 — Firewall, IDS/IPS, proxy, load balancer</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>ကြိုးမဲ့ ကမ္ဘာ — Wireless Devices</h2>
+<p><strong>Access point (AP / WAP)</strong> က wireless client တွေကို လက်ခံတဲ့ &quot;hub&quot; လိုပါပဲ — layer 2 မှာအလုပ်လုပ်ပြီး collision domain တစ်ခုတည်း ဖန်တီးပြီး half-duplex သာ လုပ်နိုင်ပါတယ်။ Client က digital signal ကို analog radio wave အဖြစ် modulate လုပ်ပြီး AP က demodulate ပြန်လုပ်ပါတယ်။ Controller မလိုဘဲ ကိုယ့်ဘာသာကိုယ် စီမံတဲ့ AP ကို <strong>autonomous AP</strong> လို့ခေါ်ပါတယ်။</p>
+<p>Signal မရောက်တဲ့ ထောင့်တွေအတွက် <strong>wireless range extender</strong> က AP ရဲ့ signal ကို လက်ခံပြီး ပြန်ထုတ်ပေးပါတယ် — AP နဲ့ extender coverage အနည်းဆုံး 15% overlap ဖြစ်အောင် ထားရပါမယ်။ AP ရာပေါင်းများစွာရှိတဲ့ ကုမ္ပဏီကြီးတွေမှာတော့ တစ်လုံးချင်း configure လုပ်ဖို့ မဖြစ်နိုင်တော့လို့ <strong>WLC (wireless LAN controller)</strong> ပေါ်လာပါတယ် — config အားလုံးကို တစ်နေရာတည်းကနေ <strong>lightweight AP</strong> တွေဆီ push လုပ်ပြီး user data ကိုလည်း controller ဆီ tunnel ပြန်သယ်ပါတယ်။</p>
+<h3 id="s3-1">ပြိုင်ဆိုင်မှု ငြိမ်းရအောင် — CSMA/CA vs CSMA/CD</h3>
+<p>Wire ပေါ်မှာ collision ကို detect လုပ်လို့ရပေမဲ့ radio မှာ ပို့နေရင်း တစ်ပြိုင်နက် နားထောင်လို့မရပါဘူး။ ဒါကြောင့် wireless က <strong>CSMA/CA (collision avoidance)</strong> ကိုသုံးပါတယ် — မပို့ခင် channel တိတ်လား နားထောင်၊ random back-off timer ကုန်မှပို့၊ AP က frame တိုင်းကို <strong>ACK</strong> ပြန်ပို့ရပါတယ်။ Frame တစ်ခုချင်းစီအတွက် ဒီလုပ်ငန်းစဉ်လုပ်ရလို့ 802.11g ရဲ့ 54 Mbps မှာ တကယ်ရတာ 25–28 Mbps လောက်သာဖြစ်ပြီး client တိုးလေ ခွဲဝေရလေပါပဲ။ AP က wired LAN ဆီသွားမယ့် frame တွေကို 802.11 header ဖြုတ်ပြီး Ethernet header အသစ်ထုပ်ပေးပါတယ်။</p>
+<p>Wired ဘက်မှာတော့ <strong>CSMA/CD</strong> ပါ — ပို့ရင်း collision ကိုကြားရင် jam signal၊ random backoff။ Back-off timer ကို collision ဖြစ်မှသာသုံးလို့ CSMA/CA ထက် ပို efficient ဖြစ်ပါတယ်။</p>
+<figure><img src="images/slide-65.jpg" width="1280" height="720" alt="Slide 65 — AP, extender, WLC and CSMA/CA" loading="lazy"><figcaption>Slide 65 — AP, extender, WLC and CSMA/CA</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>နေရာတိုင်း ချိတ်ထားတဲ့ Device တွေ — Appliances နဲ့ Networked Devices</h2>
+<p>ISP အဆုံးမှာ customer တွေကို ချိတ်တဲ့ device တွေကို လည်း သိထားရပါမယ်။ <strong>Analog modem</strong> က ဖုန်းလိုင်းပေါ်မှာ digital data ကို modulate/demodulate လုပ်ပြီး layer 1 မှာအလုပ်လုပ်ပါတယ်။ <strong>Cable modem</strong> က coax network ပေါ်မှာ <strong>DOCSIS</strong> standard နဲ့ TV၊ voice၊ data ကို တစ်ပြိုင်နက် သယ်ပါတယ်။ <strong>DSL modem</strong> က ဖုန်း copper line ပေါ်မှာ အသံထက်မြင့်တဲ့ frequency နဲ့ data ပို့ပါတယ်။</p>
+<p>ဖုန်းစနစ်ဘက်မှာ <strong>PBX</strong> က ကုမ္ပဏီပိုင် ဖုန်း switch — အပြင်လိုင်း နှစ်ခုနဲ့ အတွင်းဖုန်း 50 လုံးကို ချိတ်ဆက်ပေးပါတယ်။ <strong>VoIP PBX</strong> က IP ပေါ်မှာ call တွေကို switch လုပ်ပြီး <strong>VoIP gateway</strong> က IP network နဲ့ PSTN ကြား ဘာသာပြန်ပေးပါတယ် (SIP, MGCP)။ Desk phone နဲ့ conference system တွေက <strong>VoIP endpoint</strong> တွေပါ။</p>
+<p>ယနေ့ network ပေါ်မှာ ကွန်ပျူတာထက် အရာတွေများလာပါပြီ။ VoIP phone တွေက bandwidth နည်းပေမဲ့ delay/jitter ကို မခံနိုင်လို့ QoS လိုပါတယ်။ Network printer၊ badge နဲ့ဖွင့်တဲ့ <strong>physical access control</strong> တံခါး (Active Directory နဲ့ချိတ်)၊ PTZ၊ facial recognition ပါတဲ့ IP <strong>camera</strong> တွေ၊ ရုံးခန်းအပူချိန်ကို ထိန်းတဲ့ <strong>HVAC sensor</strong> တွေ၊ smartwatch၊ Alexa၊ smart doorbell စတဲ့ <strong>IoT</strong> device တွေ၊ စက်ရုံနဲ့ လျှပ်စစ်ရုံတွေကို ထိန်းတဲ့ <strong>ICS/SCADA</strong> စနစ်တွေ။ ဒီ device တွေအများစုဟာ security အားနည်းလို့ VLAN သီးသန့်ခွဲထားရပါမယ် (segmentation အကြောင်း နောက်ပိုင်းမှာ)။</p>
+<figure><img src="images/slide-66.jpg" width="1280" height="720" alt="Slide 66 — Modems, VoIP and networked devices" loading="lazy"><figcaption>Slide 66 — Modems, VoIP and networked devices</figcaption></figure>
+<h2 id="s5"><span class="num">05</span>IP တွေကို အလိုအလျောက် ဝေပေးသူ — DHCP</h2>
+<p>Computer 500 လုံးရှိတဲ့ ရုံးတစ်ခုမှာ IP, mask, gateway, DNS ကို တစ်လုံးချင်း လက်နဲ့ရိုက်ထည့်ရမယ် (<strong>static addressing</strong>) ဆိုရင် အချိန်ကုန်ရုံမက duplicate IP တွေ မလွဲမသွေ ဖြစ်ပါမယ်။ <strong>DHCP server</strong> က ဒီအလုပ်ကို အလိုအလျောက်လုပ်ပေးပါတယ်။</p>
+<p>Admin က server မှာ IP <strong>pool (scope)</strong> တစ်ခုသတ်မှတ်ပြီး router interface လို မပေးရမယ့် IP တွေကို <strong>exclusion range</strong> အဖြစ် ဖယ်ထားပါတယ်။ Printer နဲ့ server လို အမြဲ IP တူတူရဖို့လိုတဲ့ device တွေအတွက် MAC အလိုက် <strong>reservation</strong> လုပ်လို့ရပါတယ်။ Client ကို IP တစ်ခုတည်းမက <strong>scope options</strong> တွေ — subnet mask၊ default gateway (router)၊ DNS server၊ domain name၊ lease time၊ IP phone အတွက် TFTP server စတာတွေပါ ပေးပါတယ်။</p>
+<h3 id="s5-1">DORA — IP တစ်ခု ရလာပုံ</h3>
+<p>Client သိတာက ကိုယ့် MAC တစ်ခုတည်းပါ။ ဒါကြောင့် source 0.0.0.0၊ destination 255.255.255.255 (MAC ff:ff:ff:ff:ff:ff) နဲ့ broadcast ပို့ရပါတယ်။ အဆင့်လေးဆင့်က <strong>D</strong>iscover → <strong>O</strong>ffer → <strong>R</strong>equest → <strong>A</strong>cknowledgment — DORA ပါ။ DHCP က BootP ပေါ်မှာ run ပြီး server က <strong>UDP 67</strong>၊ client က <strong>UDP 68</strong> ကို သုံးပါတယ်။</p>
+<pre><code>C:\&gt; ipconfig /release
+C:\&gt; ipconfig /renew
+C:\&gt; ipconfig /all
+   IPv4 Address. . . . . : 10.100.36.38
+   Subnet Mask . . . . . : 255.255.255.224
+   Lease Obtained. . . . : Friday, December 11, 2026 9:02 AM
+   DHCP Server . . . . . : 10.100.36.12</code></pre>
+<p><strong>Lease time</strong> က troubleshooting မှာ အရေးကြီးပါတယ်။ တနင်္ဂနွေနေ့ မနက် ရုံးရောက်လာတော့ ပိတ်ထားခဲ့တဲ့ PC တွေ IP မရတော့ဘဲ ဖွင့်ထားခဲ့တဲ့ PC တွေပဲ အလုပ်လုပ်နေတယ်ဆိုရင် DHCP server ကို ချက်ချင်းသွားစစ်ပါ — ဖွင့်ထားတဲ့စက်တွေက lease မကုန်သေးလို့သာ အလုပ်လုပ်နေတာပါ။ (Pool ပြည့်သွားရင်လည်း ဒီလက္ခဏာပါပဲ။)</p>
+<h3 id="s5-2">Router က broadcast ကို ပိတ်လိုက်ရင် — DHCP Relay</h3>
+<p>DHCP က broadcast ပေါ်မှာမှီခိုပေမဲ့ router တွေက broadcast ကို forward မလုပ်ပါဘူး။ ဒီတော့ subnet တိုင်းမှာ DHCP server တစ်လုံးစီ ထားရမလား? မလိုပါဘူး — client ဘက်က router interface မှာ <strong>DHCP relay (IP helper)</strong> သတ်မှတ်လိုက်ရင် router က broadcast ကို လက်ခံပြီး DHCP server ဆီ <strong>unicast</strong> အဖြစ် ပို့ပေးပါတယ်။</p>
+<pre><code>Router(config)# interface fa0/0
+Router(config-if)# ip helper-address 10.10.10.254</code></pre>
+<p>ISP တွေမှာ BRAS/BNG က customer တွေရဲ့ DHCP ကို ဗဟို server ဆီ relay လုပ်တာလည်း ဒီသဘောပါပဲ။</p>
+<h3 id="s5-3">IP ရာပေါင်းထောင်ချီကို စီမံခြင်း — IPAM</h3>
+<p>Network ကြီးလာရင် ဘယ် IP က ဘယ် device၊ ဘယ်သူ၊ ဘယ်အချိန် သုံးခဲ့လဲ ဆိုတာ Excel နဲ့ မလိုက်နိုင်တော့ပါဘူး။ <strong>IPAM (IP address management)</strong> tool တွေက DHCP နဲ့ DNS ကို ပေါင်းစီမံပြီး တစ်ခုပြောင်းရင် နောက်တစ်ခုကို အလိုအလျောက် update လုပ်ပေးပါတယ်။</p>
+<figure><img src="images/slide-67.jpg" width="1280" height="720" alt="Slide 67 — DHCP: DORA, scope, relay" loading="lazy"><figcaption>Slide 67 — DHCP: DORA, scope, relay</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>Internet ရဲ့ ဖုန်းလမ်းညွှန်စာအုပ် — DNS</h2>
+<p>DNS မရှိရင် website တစ်ခုဖွင့်ဖို့ <code>https://206.123.114.186</code> လို IP တွေကို အလွတ်ကျက်ရပါမယ်။ လူတွေက နာမည်ကို မှတ်ပြီး ကွန်ပျူတာတွေက နံပါတ်ကို သုံးပါတယ် — ဒီကြားက ဘာသာပြန်က <strong>DNS server</strong> ပါ။</p>
+<p>Host တစ်လုံးရဲ့ နာမည် (hostname) နဲ့ domain ပေါင်းလိုက်ရင် <strong>FQDN</strong> (ဥပမာ <code>www.company.com</code>) ဖြစ်ပါတယ်။ နာမည်ကနေ IP ရှာတဲ့ <strong>name resolution</strong> ကို hosts file၊ local broadcast၊ DNS နဲ့ လုပ်နိုင်ပေမဲ့ ယနေ့ DNS က ဘုရင်ပါ။ Domain တွေက root → top-level (.com, .edu, .gov, .net, .mm စသည်) → second-level ဆိုတဲ့ ပင်ပုံစံ hierarchy နဲ့ ဖွဲ့ထားပါတယ်။</p>
+<h3 id="s6-1">DNS ထဲက record တွေ</h3>
+<p>DNS server ထဲမှာ zone file တစ်ခုစီရှိပြီး record အမျိုးမျိုး သိမ်းထားပါတယ် —</p>
+<ul>
+<li><strong>A</strong> — နာမည် → IPv4။ <strong>AAAA</strong> (quad-A) — နာမည် → IPv6။</li>
+<li><strong>PTR</strong> — အပြန်အလှန်၊ IP → နာမည် (reverse lookup)။</li>
+<li><strong>CNAME</strong> — alias။ <code>ftp.company.com</code> ကို <code>www.company.com</code> ဆီ ညွှန်ထားလို့ရပါတယ်။</li>
+<li><strong>MX</strong> — domain ရဲ့ mail server။ Priority နံပါတ်နည်းတာ အရင်သုံးပြီး မဖြေရင် နောက်တစ်ခုဆီသွားပါတယ်။</li>
+<li><strong>NS</strong> — zone အတွက် authoritative name server။ <strong>SOA</strong> — zone ရဲ့ admin အချက်အလက်၊ refresh နဲ့ TTL။</li>
+<li><strong>TXT</strong> — စာသား အချက်အလက်။ Email အတွက် <strong>SPF</strong> (ဘယ် server တွေက mail ပို့ခွင့်ရှိလဲ) နဲ့ <strong>DKIM</strong> (mail ကို signature နဲ့ authenticate) တို့က TXT record အဖြစ် သိမ်းပါတယ်။</li>
+<li><strong>SRV</strong> — service ရဲ့ IP နဲ့ port။ <strong>CAA</strong> — ဘယ် certificate authority က ဒီ domain အတွက် cert ထုတ်ခွင့်ရှိလဲ။</li>
+</ul>
+<pre><code>www.company.com.   IN A      192.168.1.10
+ftp.company.com.   IN CNAME  www.company.com.
+company.com.       IN MX 10  mail.company.com.
+company.com.       IN MX 20  mail2.company.com.
+
+C:\&gt; nslookup -type=mx gmail.com</code></pre>
+<figure><img src="images/slide-68.jpg" width="1280" height="720" alt="Slide 68 — How DNS resolves a name" loading="lazy"><figcaption>Slide 68 — How DNS resolves a name</figcaption></figure>
+<h3 id="s6-2">ပိုမြန်၊ ပိုခိုင်၊ ပိုလုံခြုံ</h3>
+<p>DNS server တစ်လုံးပျက်ရင် Internet တစ်ခုလုံး ပျက်သလိုဖြစ်လို့ <strong>primary</strong> server က zone ကို ပိုင်ဆိုင်ပြီး <strong>secondary</strong> server တွေဆီ <strong>zone transfer</strong> နဲ့ ကူးပေးပါတယ်။ Zone နှစ်မျိုးရှိပါတယ် — <strong>forward lookup</strong> (နာမည် → IP) နဲ့ <strong>reverse lookup</strong> (IP → နာမည်)။ ကိုယ့်ဆီမှာ အဖြေမရှိရင် တခြား server ဆီ ဆက်မေးဖို့ <strong>forwarder</strong> သုံးပါတယ်။ Server က client ကိုယ်စား အဆင့်ဆင့်လိုက်မေးပေးရင် <strong>recursive</strong>၊ client ကိုယ်တိုင် server အများကို လိုက်မေးရင် <strong>iterative</strong> lookup ပါ။ ပိုင်ရှင်အဖြစ် အဖြေပေးတဲ့ server က <strong>authoritative</strong>၊ cache ထဲကနေဖြေတဲ့ server က <strong>non-authoritative</strong> ဖြစ်ပါတယ်။</p>
+<p>Client တွေက ရထားတဲ့အဖြေကို <strong>TTL</strong> အချိန်အတိုင်း cache လုပ်ထားလို့ DNS server ဆီ ခဏခဏ မမေးရတော့ပါဘူး (<code>ipconfig /displaydns</code>၊ <code>ipconfig /flushdns</code>)။ ယနေ့ <strong>Dynamic DNS</strong> က DHCP နဲ့ တွဲပြီး host တွေ IP ရတာနဲ့ ကိုယ့်နာမည်ကို အလိုအလျောက် register လုပ်ပါတယ်။ DMZ ထဲက <strong>external DNS</strong> မှာ public record တွေသာထားပြီး <strong>internal DNS</strong> က အတွင်း record တွေကို သီးသန့်ထိန်းပါတယ်။ ဝန်ထမ်းမရှိတဲ့ ကုမ္ပဏီငယ်တွေကတော့ <strong>third-party / cloud-hosted DNS</strong> ကို အပ်နှံသုံးပါတယ်။</p>
+<p>DNS မူလက လုံခြုံရေးမပါလို့ တိုက်ခိုက်သူက အဖြေအတုပို့ရင် (spoofing) user တွေက အတု website ဆီ ရောက်သွားနိုင်ပါတယ်။ <strong>DNSSEC</strong> က DNS အဖြေတွေကို cryptographic signature နဲ့ authenticate လုပ်ပါတယ်။ ဒါပေမဲ့ query တွေကို လမ်းမှာ ခိုးကြည့်လို့ ရနေဆဲပါ။ <strong>DoH (DNS over HTTPS, TCP 443)</strong> နဲ့ <strong>DoT (DNS over TLS, TCP 853)</strong> က query တွေကို encrypt လုပ်ပါတယ် — DoH က ရိုးရိုး HTTPS နဲ့ ပုံစံတူလို့ ခွဲခြားရခက်ပြီး NGFW/IPS တွေအတွက် ခေါင်းကိုက်စရာပါ။ (Google ရဲ့ <strong>DoQ</strong> က UDP 443 ပေါ်မှာ QUIC နဲ့ လုပ်ပါတယ်။)</p>
+<figure><img src="images/slide-69.jpg" width="1280" height="720" alt="Slide 69 — DNS record types" loading="lazy"><figcaption>Slide 69 — DNS record types</figcaption></figure>
+<h2 id="s7"><span class="num">07</span>စက်တိုင်းရဲ့ နာရီ တူရမယ် — NTP နဲ့ NTS</h2>
+<p>Router တစ်လုံးရဲ့ log မှာ attack က 9:02 မှာဖြစ်တယ်၊ firewall log မှာ 8:47၊ server မှာ 9:31 — ဘယ်ဟာအရင်ဖြစ်လဲ ဆက်စပ်လို့မရတော့ပါဘူး။ <strong>NTP (Network Time Protocol)</strong> က စက်အားလုံးရဲ့ နာရီကို master clock တစ်ခုနဲ့ sync လုပ်ပေးပါတယ် — <strong>UDP 123</strong>။ အချိန်မှန်မှ security log correlation၊ certificate၊ Kerberos authentication၊ performance monitoring တွေ အလုပ်လုပ်ပါတယ်။</p>
+<p>NTP မှာ <strong>stratum</strong> ဆိုတာ ရှိပါတယ် — atomic clock၊ GPS လို master source က <strong>stratum 0</strong>။ သူ့ဆီက တိုက်ရိုက်ယူတဲ့ server က stratum 1၊ အဲဒီကနေယူတာက stratum 2… — နံပါတ်ကြီးလေ တိကျမှုလျော့လေပါ။ Client တွေက sync လုပ်ပြီးရင် ပုံမှန် 10 မိနစ်တစ်ကြိမ် ပြန်စစ်ပါတယ်။</p>
+<p>ပြဿနာအသစ်က တိုက်ခိုက်သူက အတု NTP server နဲ့ အချိန်မှားပေးရင်ပေါ့။ <strong>NTS (Network Time Security)</strong> က NTP ကို cryptographic authentication ထည့်ပေးပြီး time sync ရဲ့ latency ကို မထိခိုက်အောင် encryption ကို သီးခြားလုပ်ပါတယ်။</p>
+<pre><code>Router(config)# ntp server 0.pool.ntp.org
+Router# show ntp status
+Clock is synchronized, stratum 3, reference is 162.159.200.1</code></pre>
+<figure><img src="images/slide-70.jpg" width="1280" height="720" alt="Slide 70 — NTP, stratum and NTS" loading="lazy"><figcaption>Slide 70 — NTP, stratum and NTS</figcaption></figure>
+<h2 id="s8"><span class="num">08</span>ရုံးငယ်တစ်ခု ဒီဇိုင်းဆွဲခြင်း — SOHO နဲ့ Segmentation</h2>
+<p>Device တွေကို သိပြီးရင် တကယ်ပေါင်းသုံးကြည့်ရအောင်။ SOHO network တစ်ခုမဆောက်ခင် လိုအပ်ချက်နဲ့ ကန့်သတ်ချက်တွေကို အရင်ဆဲရပါမယ် — wired နဲ့ wireless host တွေ အချင်းချင်း ဆက်သွယ်ရမလား၊ Internet လိုလား၊ security လိုလား၊ ဘတ်ဂျက်လောက်မလား။ ဒီအဖြေတွေက switch တစ်လုံးထက်ပိုလိုကြောင်း ပြပါလိမ့်မယ် — router၊ AP၊ firewall။ ပတ်ဝန်းကျင် (အပူချိန်၊ ဖုန်၊ power) ကိုလည်း ထည့်စဉ်းစားရပါမယ်။</p>
+<p>Network ကြီးလာတာနဲ့ နှေးလာတတ်ပါတယ်။ အကြောင်းရင်းတွေက broadcast storm၊ multicast များခြင်း၊ bandwidth နည်းခြင်း၊ hub တွေထည့်ထားခြင်း၊ ARP/IPX broadcast တွေ။ ဖြေရှင်းနည်းက <strong>network segmentation</strong> — network ကြီးကို အပိုင်းလေးတွေ ခွဲလိုက်တာပါ။</p>
+<ul>
+<li><strong>Hub</strong> — collision domain တစ်ခု၊ broadcast domain တစ်ခုကိုသာ ချဲ့ထွင့်ပေး။ ဘာမှမခွဲ။</li>
+<li><strong>Switch/bridge</strong> — port တိုင်း collision domain သီးခြား၊ ဒါပေမဲ့ broadcast domain တစ်ခုတည်း (VLAN မသုံးသေးရင်)။</li>
+<li><strong>Router</strong> — interface တိုင်း collision domain ရော broadcast domain ရော သီးခြား။ Layer 3 အချက်အလက်နဲ့ filter၊ ACL၊ WAN ချိတ်ဆက်မှု၊ routing table နဲ့ path ရွေးချယ်မှု။</li>
+</ul>
+<p>Router interface ရဲ့ အလုပ်က broadcast ကို &quot;ကျေးဇူးပါ၊ မလိုပါ&quot; ဆိုပြီး ပစ်လိုက်တာပါပဲ။ ဒါကြောင့် စာမေးပွဲမှာ &quot;collision domain ဘယ်နှခု၊ broadcast domain ဘယ်နှခု&quot; မေးရင် — switch port တစ်ခုစီ = collision domain တစ်ခု၊ router interface တစ်ခုစီ = broadcast domain တစ်ခု၊ hub နဲ့ချိတ်ထားသမျှက တစ်ခုတည်း လို့ ရေတွက်ပါ။</p>
+<p>Switch နဲ့ bridge တွေက အချိန်ပိုင်းအလိုက် frame ကို ပို့ပုံပါကွာပါတယ် — frame အကုန်လက်ခံပြီးမှပို့ရင် <strong>store-and-forward</strong> (error စစ်လို့ရပေမဲ့ latency များ)၊ destination MAC ရောက်တာနဲ့ ပို့ရင် <strong>cut-through</strong> (မြန်ပေမဲ့ error frame ပါသွားနိုင်)။ Switch ရဲ့ latency ကို frame ဝင်တဲ့အချိန်ကနေ ထွက်တဲ့အချိန်အထိ တိုင်းပါတယ်။</p>
+<figure><img src="images/slide-71.jpg" width="1280" height="720" alt="Slide 71 — Planning a segmented SOHO network" loading="lazy"><figcaption>Slide 71 — Planning a segmented SOHO network</figcaption></figure>
+<h2 id="s9"><span class="num">09</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Hub က အကုန်လုံးကို အညှေ့ပြောလို့ collision များတယ် → bridge နဲ့ switch က collision domain ခွဲပေးတယ် → broadcast များလာတော့ router က broadcast domain ခွဲပေးတယ်။ Internet နဲ့ချိတ်တာနဲ့ firewall၊ IDS/IPS၊ proxy ပေါ်လာတယ်။ Server တစ်လုံး မနိုင်တော့ load balancer။ ကြိုးမဲ့အတွက် AP နဲ့ WLC။ IP ကို လက်နဲ့မထည့်ချင်လို့ DHCP၊ နာမည်နဲ့သုံးချင်လို့ DNS၊ log တွေဆက်စပ်ဖို့ NTP။ ဒီ device တွေအားလုံးကို ပေါင်းလိုက်တဲ့အခါ network တစ်ခု ဖြစ်လာပါတယ်။</p>
+<figure><img src="images/slide-72.jpg" width="1280" height="720" alt="Slide 72 — Chapter 5 exam essentials" loading="lazy"><figcaption>Slide 72 — Chapter 5 exam essentials</figcaption></figure>
+<h3 id="s9-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>Collision domain ရော broadcast domain ရော တစ်ခုတည်း ဖန်တီးတဲ့ device?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Hub</p></details></li>
+<li><p>Port တိုင်း collision domain ခွဲပေမဲ့ broadcast domain တစ်ခုတည်း?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Switch (နဲ့ bridge)</p></details></li>
+<li><p>Broadcast domain ကို ခွဲတဲ့ device?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Router (layer 3)</p></details></li>
+<li><p>Lightweight AP တွေကို ဗဟိုကနေ provision လုပ်တဲ့ device?</p><details><summary>အဖြေကြည့်ရန်</summary><p>WLC</p></details></li>
+<li><p>Monitor ပဲလုပ်တဲ့အရာနဲ့ inline ပိတ်ဆို့တဲ့အရာ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>IDS / IPS</p></details></li>
+<li><p>Virtual IP တစ်ခုနဲ့ server pool ဆီ ခွဲဝေတဲ့ device?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Load balancer</p></details></li>
+<li><p>DHCP server နဲ့ client ရဲ့ port?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Server UDP 67၊ client UDP 68</p></details></li>
+<li><p>တခြား subnet က DHCP server ဆီ client request ပို့ဖို့?</p><details><summary>အဖြေကြည့်ရန်</summary><p>DHCP relay (<code>ip helper-address</code>)</p></details></li>
+<li><p>IPv6 အတွက် နာမည်→IP record?</p><details><summary>အဖြေကြည့်ရန်</summary><p>AAAA</p></details></li>
+<li><p>IP → နာမည် record?</p><details><summary>အဖြေကြည့်ရန်</summary><p>PTR</p></details></li>
+<li><p>Mail server ကို ပြတဲ့ record?</p><details><summary>အဖြေကြည့်ရန်</summary><p>MX</p></details></li>
+<li><p>NTP port နဲ့ အတိကျဆုံး source?</p><details><summary>အဖြေကြည့်ရန်</summary><p>UDP 123၊ stratum 0</p></details></li>
+<li><p>Wireless ရဲ့ contention method?</p><details><summary>အဖြေကြည့်ရန်</summary><p>CSMA/CA</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 5 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/blog/Network-101/4.The-Current-Ethernet-Specifications/"><span>← Chapter 4</span>The Current Ethernet Specifications</a><a class="next" href="/blog/Network-101/6.Introduction-to-the-Internet-Protocol/"><span>Chapter 6 →</span>Introduction to the Internet Protocol</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 5 · <a href="/blog/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>

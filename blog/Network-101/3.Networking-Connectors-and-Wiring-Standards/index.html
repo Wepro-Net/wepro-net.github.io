@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 – Networking Connectors and Wiring Standards — Network+ (မြန်မာ)</title>
+<meta name="description" content="Wi-Fi သုံးနေတဲ့ခေတ်မှာတောင် network တိုင်းရဲ့ အောက်ခြေမှာ cable ရှိနေပါတယ်။ ကြိုးတစ်ချောင်း၊ connector တစ်ခု၊ pin တစ်ခုရဲ့ အရောင်ကြောင့် network တစ်ခုလုံး ရပ်သွားနိုင်တဲ့ ကမ္ဘာပါ။">
+<meta property="og:title" content="Chapter 3 – Networking Connectors and Wiring Standards">
+<meta property="og:description" content="Wi-Fi သုံးနေတဲ့ခေတ်မှာတောင် network တိုင်းရဲ့ အောက်ခြေမှာ cable ရှိနေပါတယ်။ ကြိုးတစ်ချောင်း၊ connector တစ်ခု၊ pin တစ်ခုရဲ့ အရောင်ကြောင့် network တစ်ခုလုံး ရပ်သွားနိုင်တဲ့ ကမ္ဘာပါ။">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--navy);color:#fff;padding:72px 24px 64px}
+@media (prefers-color-scheme:dark){.hero{background:#1C2B40}}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:18px 0 14px;font-weight:800}
+.hero .lede em{font-style:normal}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);line-height:1.8;max-width:780px;opacity:.92;margin:0}
+.hero .by{margin-top:22px;font-size:15px;opacity:.75}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.6;padding-right:6px}
+nav.toc .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc ul li{margin:3px 0}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.45;color:var(--navy);margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line);font-weight:800}
+article>h2:first-child{margin-top:0;border-top:0;padding-top:0}
+h2 .num{display:block;font-size:14px;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:2px}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.5;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+figure{margin:28px 0 32px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#111}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center;font-style:italic}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+ol.quiz{padding:0;margin:20px 0;list-style:none;counter-reset:q}
+ol.quiz li{counter-increment:q;position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--paper)}
+ol.quiz li:before{content:counter(q);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+ol.quiz p{margin:0}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}
+ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:10px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--navy)}
+p.source{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:30;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;gap:20px;padding:20px 12px 60px}
+nav.toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+nav.toc ul{display:none}
+article{border-radius:16px;padding:28px 18px}
+body{font-size:17px}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+
+article ul,article ol:not(.quiz){margin:0 0 1.2em;padding-left:1.4em}
+article ul li,article ol:not(.quiz) li{margin:.35em 0}
+article ul li::marker{color:var(--accent)}
+article ol:not(.quiz) li::marker{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+pre{background:#0F172A;color:#E2E8F0;border-radius:12px;padding:16px 20px;overflow-x:auto;margin:0 0 1.4em;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.5}
+nav.pn a span{display:block;font-size:13px;color:var(--accent);letter-spacing:.5px}
+nav.pn a.next{text-align:right}
+nav.pn a:hover{background:var(--soft)}
+.hero .home{display:inline-block;color:#fff;opacity:.8;text-decoration:none;font-size:15px;margin-bottom:18px}
+.hero .home:hover{opacity:1}
+.hero .pill{display:table}
+footer a{color:inherit}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/Network-101/">← Chapter အားလုံး</a>
+<span class="pill">Network+ · Chapter 3</span>
+<h1>Chapter 3 – Networking Connectors and Wiring Standards</h1>
+<p class="lede">Wi-Fi သုံးနေတဲ့ခေတ်မှာတောင် network တိုင်းရဲ့ အောက်ခြေမှာ cable ရှိနေပါတယ်။ ကြိုးတစ်ချောင်း၊ connector တစ်ခု၊ pin တစ်ခုရဲ့ အရောင်ကြောင့် network တစ်ခုလုံး ရပ်သွားနိုင်တဲ့ ကမ္ဘာပါ။</p>
+<p class="by">Dec 11, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">မြင်မရတဲ့ အုတ်မြစ် — Physical Media</a><ul><li><a href="#s1-1">အစောဆုံးမျိုးဆက် — Coaxial</a></li><li><a href="#s1-2">မီးလောင်ခံရင် အဆိပ်မီးခိုး ထူသောကြိုး — Plenum vs Non-plenum</a></li><li><a href="#s1-3">အများဆုံးသုံးတဲ့ ကြိုး — Twisted-Pair</a></li><li><a href="#s1-4">Category တွေ — ကြိုးတိုင်း မတူပါဘူး</a></li><li><a href="#s1-5">Data Center အတွက် — Twinax နဲ့ DAC</a></li></ul></li><li><a href="#s2">လျှပ်စစ်မဟုတ်၊ အလင်း — Fiber Optic</a><ul><li><a href="#s2-1">Single-mode နဲ့ Multimode</a></li><li><a href="#s2-2">ပို့သူနဲ့လက်ခံသူ ကြိုးတစ်ချောင်းတည်း — Bidirectional</a></li></ul></li><li><a href="#s3">ကြိုးအဆုံးမှာ ဘာတပ်မလဲ — Connectors</a><ul><li><a href="#s3-1">Copper connectors</a></li><li><a href="#s3-2">Fiber connectors — အရွယ်သေးလာတဲ့ ခရီး</a></li><li><a href="#s3-3">အဆုံးမျက်နှာပြင် — UPC နဲ့ APC</a></li></ul></li><li><a href="#s4">လျှပ်စစ်ကနေ အလင်းသို့ — Transceivers နဲ့ Media Converters</a><ul><li><a href="#s4-1">အဟောင်းခေတ် serial ကနေ USB အထိ</a></li></ul></li><li><a href="#s5">အရောင်စီပုံကလည်း စည်းမျဉ်းရှိတယ် — Wiring Standards</a><ul><li><a href="#s5-1">Straight-through နဲ့ Crossover</a></li><li><a href="#s5-2">Ethernet မဟုတ်တဲ့ cable နှစ်မျိုး</a></li><li><a href="#s5-3">ပုံထဲက cable တွေကို ခန့်မှန်းကြည့်ပါ</a></li></ul></li><li><a href="#s6">ဘာကြောင့် cable တစ်မျိုးတည်း မသုံးလဲ — Cable Properties</a></li><li><a href="#s7">အဆောက်အဦထဲက ကြိုးလမ်းကြောင်း — Wiring Distribution</a></li><li><a href="#s8">ခရီးစဉ်ကို ပြန်ကြည့်ရင်</a><ul><li><a href="#s8-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</a></li></ul></li></ol></nav>
+<article>
+<h2 id="s1"><span class="num">01</span>မြင်မရတဲ့ အုတ်မြစ် — Physical Media</h2>
+<p>Computer တွေကို ချိတ်ဆက်ချင်တဲ့ ရည်မှန်းချက်က ၁၉၈၀ ပြည့်နှစ်အလယ်ကနေ ဒီနေ့အထိ မပြောင်းသေးပါဘူး — မြန်မြန်၊ error မရှိဘဲ။ ပြောင်းလာတာက ချိတ်ပုံနည်းလမ်းပါ။ Wi-Fi၊ radio frequency၊ infrared စတဲ့ wireless နည်းပညာတွေ ရှိနေပေမဲ့ access point တိုင်းဟာ cable တစ်ချောင်းနဲ့ switch ဆီ ချိတ်ထားရပါတယ်။ LAN အများစုကလည်း cable ပေါ်မှာပဲ အလုပ်လုပ်နေပါတယ်။ လက်ရှိ network တွေမှာ အဓိက cable သုံးမျိုး ရှိပါတယ် — <strong>coaxial</strong>၊ <strong>twisted-pair</strong>၊ <strong>fiber optic</strong>။</p>
+<h3 id="s1-1">အစောဆုံးမျိုးဆက် — Coaxial</h3>
+<p><strong>Coax</strong> ရဲ့ ဗဟိုမှာ copper conductor တစ်ချောင်းရှိပြီး အပြင်ဘက်မှာ plastic insulator၊ ကြိုးကျစ်ရက် shield၊ နောက်ဆုံးမှာ jacket အလွှာတွေ ဖုံးထားပါတယ်။ ဒီ braided shield ကြောင့် EMI နဲ့ RFI လို ပြင်ပက လျှပ်စစ်ဆူညံသံတွေကို ကာကွယ်နိုင်ပါတယ်။</p>
+<p>၁၉၈၀ ခုနှစ်တွေမှာ Ethernet က coax ပေါ်မှာ run ခဲ့ပါတယ်။ Thinnet (10Base2) က RG-58 ကိုသုံးပြီး station တွေကို <strong>BNC</strong> connector နဲ့ချိတ်၊ cable ရဲ့ အဆုံးနှစ်ဖက်မှာ 50-ohm terminator တပ်ရပါတယ်။ Thicknet (10Base5) က RG-8 ပါ။ ဒီနေ့ LAN မှာ coax မသုံးတော့ပေမဲ့ cable TV နဲ့ cable modem အတွက် 75-ohm ရှိတဲ့ <strong>RG-6</strong> (အကွာအဝေးဝေး) နဲ့ <strong>RG-59</strong> (အတိုင်းအတာတို၊ သက်သာ) ကို သုံးနေပါတယ်။ အဲဒီမှာ သုံးတဲ့ connector က လှည့်ပြီးကျပ်ရတဲ့ <strong>F-type</strong> ပါ။</p>
+<h3 id="s1-2">မီးလောင်ခံရင် အဆိပ်မီးခိုး ထူသောကြိုး — Plenum vs Non-plenum</h3>
+<p>အဆောက်အဦကြီးတွေမှာ အထပ်တစ်ထပ်ရဲ့ မျက်နှာကျက်နဲ့ အပေါ်ထပ်ရဲ့ ကြမ်းကြား လေလောင်းချောင်းလို သုံးတဲ့ နေရာကို <strong>plenum</strong> လို့ခေါ်ပါတယ်။ Cable တွေ ပြန်ခင်းဖို့ အကောင်းဆုံးနေရာပဲ — မီးမလောင်ခင်အထိပေါ့။ ရိုးရိုး PVC jacket ရှိတဲ့ non-plenum cable ဟာ မီးလောင်ခံရရင် အဆိပ်မီးခိုးထုတ်ပြီး အဲဒီမီးခိုးက လေလောင်းချောင်းကနေ အဆောက်အဦတစ်ခုလုံး ပျံ့သွားပါတယ်၊ cable ကိုယ်တိုင်က မီးဆက်ကူးမယ့် မီးစာပြီးလို ဖြစ်သွားနိုင်ပါတယ်။</p>
+<p>ဒါကြောင့် NFPA က plenum ထဲမှာ မီးခံ၊ မီးခိုးနည်းတဲ့ <strong>plenum-rated</strong> cable (FEP/Teflon အမျိုးအစား jacket) ကိုသာ သုံးခွင့်ပေးပါတယ်။ ဈေးကြီးပေမဲ့ ဘေးကင်းလို့ပါ။ Plenum မဟုတ်တဲ့ နေရာတွေမှာတော့ သက်သာတဲ့ non-plenum ကို သုံးလို့ရပါတယ်။</p>
+<figure><img src="images/slide-43.jpg" width="1280" height="720" alt="Slide 43 — Physical media: coax, twisted pair, fiber" loading="lazy"><figcaption>Slide 43 — Physical media: coax, twisted pair, fiber</figcaption></figure>
+<h3 id="s1-3">အများဆုံးသုံးတဲ့ ကြိုး — Twisted-Pair</h3>
+<p>Copper ဝါယာနှစ်ချောင်း နီးနီးကပ်ကပ် လျှပ်စစ်စီးရင် တစ်ချောင်းရဲ့ signal က နောက်တစ်ချောင်းဆီ ခုန်ကူးပါတယ် — ဒါကို <strong>crosstalk</strong> လို့ခေါ်ပါတယ်။ ဖြေရှင်းနည်းက ရိုးရှင်းလှပါတယ် — ဝါယာနှစ်ချောင်းကို တစ်စုံတွဲပြီး ကျစ်လိုက်တာပါ။ ကျစ်ထားတဲ့ pair လေးခုကို jacket ထဲထည့်ထားတာက <strong>UTP (unshielded twisted-pair)</strong> ဖြစ်ပြီး အပေါ်က metallic shield ထပ်ဖုံးရင် <strong>STP (shielded twisted-pair)</strong> ဖြစ်ပါတယ်။ UTP က ဈေးသက်သာ၊ ကိုင်တွယ်ရလွယ်၊ မြန်နှုန်းမြင့်လို့ ယနေ့ LAN ရဲ့ ဘုရင်ဖြစ်နေပါတယ်။</p>
+<p>Ethernet cable နာမည်တွေက သတ်မှတ်ထားတဲ့ ပုံစံနဲ့ လာပါတယ်။ ဥပမာ <strong>100BaseT</strong> ဆိုရင် 100 က Mbps မြန်နှုန်း၊ Base က baseband signaling၊ T က twisted-pair ပါ။</p>
+<h3 id="s1-4">Category တွေ — ကြိုးတိုင်း မတူပါဘူး</h3>
+<p>UTP ကို <strong>Category (Cat)</strong> အလိုက် ခွဲပါတယ်။ Cat 1 က ဖုန်းအသံ (POTS) သီးသန့်၊ Cat 2, 3, 4 တို့က ခေတ်မမီတော့ပါဘူး။ ယနေ့ စပြီးတွေးရမယ့် Category တွေက —</p>
+<ul>
+<li><strong>Cat 5</strong> — 100 MHz၊ 100BaseTX။ ယနေ့ ဝယ်လို့တောင် မရတော့ပါဘူး။</li>
+<li><strong>Cat 5e</strong> — 100 MHz ပဲဖြစ်ပေမဲ့ pair လေးခုလုံး တပြိုင်နက်သုံးတဲ့ Gigabit (1000BaseT) ကို ခံနိုင်အောင် တိုးမြှင့်ထားသည်။ ယနေ့ အနည်းဆုံး ဒီအဆင့်။</li>
+<li><strong>Cat 6</strong> — 250 MHz၊ Gigabit ကို အေးအေးဆေးဆေး၊ အဆောက်သစ်မှာ ရွေးသင့်တဲ့အဆင့်။</li>
+<li><strong>Cat 6A</strong> — 500 MHz၊ 10GBaseT ကို 100 မီတာအထိ။</li>
+<li><strong>Cat 7</strong> — 10 Gigabit ကို 100 မီတာအထိ၊ shield ပါ။</li>
+<li><strong>Cat 8</strong> — 25G/40G ကို 30 မီတာအထိ — data center rack အတွင်းသုံး။</li>
+</ul>
+<p>လက်တွေ့မှာ သတိထားစရာ နှစ်ချက်ရှိပါတယ်။ Cat 5e cable ကို အတင်းဆွဲရင် အထဲက twist တွေ ဆန့်သွားပြီး အပြင်မှာ ရေးထားတဲ့ &quot;Cat 5e&quot; က အဓိပ္ပာယ်မရှိတော့ပါဘူး (Cat 6 မှာ plastic spine ထည့်ထားတာ ဒီပြဿနာကြောင့်ပါ)။ ဒုတိယအချက်က Category တစ်ခုရဲ့ installation ဆိုတာ cable တစ်ချောင်းတည်း မဟုတ်ပါဘူး — patch cable၊ wall jack၊ patch panel အဆုံးအထိ အားလုံး rating တူရမှာပါ။ တစ်ခုမှားရင် အကုန်လုံး အောက်ဆုံးအဆင့်အတိုင်း သွားပါတယ်။</p>
+<h3 id="s1-5">Data Center အတွက် — Twinax နဲ့ DAC</h3>
+<p>Server နဲ့ switch တွေက rack တစ်ခုတည်းမှာ နီးနီးကပ်ကပ်ရှိတဲ့အခါ 10G/40G အတွက် fiber + transceiver ဝယ်ဖို့ မလိုပါဘူး။ <strong>Twinaxial (twinax)</strong> cable က copper ဖြစ်လို့ 10 မီတာအတွင်းမှာ fiber ထက် အများကြီး သက်သာပါတယ်။ အဲဒီမျိုးဆက်ထဲက <strong>DAC (direct attach copper)</strong> ကတော့ အဆုံးနှစ်ဖက်မှာ SFP/QSFP ပုံစံ connector တပ်ပြီးသား အရှည်ပံသတ် twinax cable ပါ — switch port ထဲ တိုက်ရိုက်ထိုးလိုက်ရုံပဲ။</p>
+<figure><img src="images/slide-44.jpg" width="1280" height="720" alt="Slide 44 — Twisted-pair categories" loading="lazy"><figcaption>Slide 44 — Twisted-pair categories</figcaption></figure>
+<h2 id="s2"><span class="num">02</span>လျှပ်စစ်မဟုတ်၊ အလင်း — Fiber Optic</h2>
+<p>Elevator shaft ထဲ UTP cable ဆွဲထားဖူးတဲ့ engineer တိုင်း ဒုက္ခကို သိပါတယ် — motor က ထုတ်တဲ့ EMI ကြောင့် link တောက်ပြတ်၊ တောက်ပြတ် ဖြစ်နေတယ်။ UTP က ၁၀၀ မီတာ (328 ပေ) ထက် ဝေးဝေးလည်း မသွားနိုင်ပါဘူး။</p>
+<p><strong>Fiber-optic cable</strong> က ဒီပြဿနာနှစ်ခုလုံးကို ဖြေရှင်းပေးပါတယ်။ Signal ကို လျှပ်စစ်မဟုတ်ဘဲ အလင်း pulse အဖြစ် သယ်လို့ EMI/RFI ထိခိုက်မှု လုံးဝမရှိပါဘူး။ ဖန် (သို့) plastic <strong>core</strong> ကို refraction index မတူတဲ့ <strong>cladding</strong> က ဖုံးထားပြီး အလင်းကို core ထဲ ပြန်ရောင်ပြန်ပေးပါတယ်။ အပြင်မှာ buffer၊ Kevlar၊ နောက်ဆုံး PVC သို့မဟုတ် plenum jacket ရှိပါတယ်။ လျှပ်စစ်မရှိလို့ magnetic field မထွက်တဲ့အတွက် ခိုးနားထောင်ဖို့လည်း ခက်ပါတယ် — security လိုတဲ့နေရာတွေမှာ ပိုကောင်းပါတယ်။</p>
+<p>ဒါပေမဲ့ အခမဲ့တော့ မရပါဘူး။ Fiber က တပ်ဆင်ရခက်တယ်၊ ဈေးကြီးတယ်၊ တိုင်းတာစစ်ဆေးတဲ့ ကိရိယာတွေလည်း ဈေးကြီးပြီး troubleshoot လုပ်ရခက်တယ်၊ ဖန်ဖြစ်လို့ ထောင့်မတ်မတ်ချိုးခေါက်လိုက်လို့ မရပါဘူး။</p>
+<h3 id="s2-1">Single-mode နဲ့ Multimode</h3>
+<p>Fiber နှစ်မျိုးရဲ့ အဓိက ကွာခြားချက်က core ထဲမှာ သွားတဲ့ <strong>အလင်းတန်း (light ray) အရေအတွက်</strong> ပါ။</p>
+<p><strong>Single-mode fiber (SMF)</strong> မှာ core က အလွန်သေးလို့ အလင်းလမ်းကြောင်းတစ်ခုတည်း ဖြောင့်ဖြောင့်သွားပါတယ်။ Laser သုံးပြီး transceiver ပေါ်မူတည်ပြီး ကီလိုမီတာ 40–80 အထိ သွားနိုင်ပါတယ်။ အဆောက်အဦတွေကြား၊ မြို့တွေကြား ISP backbone နဲ့ FTTH တွေက SMF ပါ။</p>
+<p><strong>Multimode fiber (MMF)</strong> မှာတော့ core ကျယ်လို့ အလင်းလမ်းကြောင်း အများကြီး ရောင်ပြန်သွားပါတယ်။ လမ်းကြောင်းတွေ အရှည်မတူတဲ့အတွက် ဝေးလေ signal ပျံ့လေ ဖြစ်ပြီး အလယ်အလတ်အကွာ (ပေ 3,000 ခန့်) အထိသာ ယုံကြည်ရပါတယ်။ ဈေးသက်သာပြီး အဆောက်အဦတစ်လုံးအတွင်း၊ data center အတွင်း သုံးပါတယ်။</p>
+<p>လက်တွေ့မှာ အဖြစ်အများဆုံး မှားယွင်းချက်တစ်ခုက ဒီနှစ်မျိုးကို ရောသုံးတာပါ — SMF line ပေါ်မှာ MMF transceiver ထည့်ရင်၊ ဒါမှမဟုတ် အပြန်အလှန်ဆိုရင် link မတက်ပါဘူး။ ခွဲခြားဖို့ အလွယ်ဆုံးနည်းက jacket အရောင်ပါ — ပုံမှန်အားဖြင့် SMF က ဝါ၊ MMF က လိမ္မော် သို့မဟုတ် aqua။</p>
+<h3 id="s2-2">ပို့သူနဲ့လက်ခံသူ ကြိုးတစ်ချောင်းတည်း — Bidirectional</h3>
+<p>Fiber link တစ်ခုမှာ ပုံမှန်အားဖြင့် ကြိုးနှစ်ချောင်း — TX တစ်ချောင်း၊ RX တစ်ချောင်း — သုံးပါတယ်။ Fiber ကြိုးခ သက်သာချင်ရင် တစ်ချောင်းတည်းနဲ့ လုပ်လို့ရမလား? <strong>Bidirectional (BiDi)</strong> transceiver တွေက နှစ်ဘက်က wavelength မတူတာ (ဥပမာ တစ်ဘက် 1310 nm၊ နောက်တစ်ဘက် 1490/1550 nm) သုံးပြီး ကြိုးတစ်ချောင်းတည်းပေါ် နှစ်ဖက်လုံး တပြိုင်နက်ပို့ပါတယ် (IEEE 802.3ah 1000BASE-BX10-D/U)။ ISP တွေ အများဆုံးသုံးတဲ့ နည်းလမ်းပါ — ကြိုးတစ်ဝက် ချွေတာသွားလို့ပါ။</p>
+<figure><img src="images/slide-45.jpg" width="1280" height="720" alt="Slide 45 — Single-mode vs multimode fiber" loading="lazy"><figcaption>Slide 45 — Single-mode vs multimode fiber</figcaption></figure>
+<h2 id="s3"><span class="num">03</span>ကြိုးအဆုံးမှာ ဘာတပ်မလဲ — Connectors</h2>
+<p>Cable မှန်ပေမဲ့ connector မှားရင် ဘာမှအလုပ်မလုပ်ပါဘူး။ Field engineer တစ်ယောက်အတွက် connector တွေကို မြင်တာနဲ့ နာမည်ပြောနိုင်ဖို့ လိုပါတယ်။</p>
+<h3 id="s3-1">Copper connectors</h3>
+<p>Twisted-pair မှာ <strong>registered jack (RJ)</strong> ကိုသုံးပါတယ်။ <strong>RJ-11</strong> က wire pair နှစ်စုပါပြီး ဖုန်းနဲ့ DSL အတွက်။ <strong>RJ-45</strong> က pair လေးစု (wire ၈ ချောင်း) ပါပြီး Ethernet အတွက်။ Crimper နဲ့ ညှပ်ပြီး တပ်ပါတယ်။ <strong>RJ-48c</strong> က RJ-45 နဲ့ ပုံစံတူပေမဲ့ wiring မတူဘဲ T1 WAN အတွက် သုံးပြီး shield ပါလေ့ရှိပါတယ်။ Coax မှာတော့ လှည့်ပြီး lock ချတဲ့ <strong>BNC</strong> နဲ့ လှည့်ပြီးကျပ်တဲ့ <strong>F-type</strong> ပါ။</p>
+<h3 id="s3-2">Fiber connectors — အရွယ်သေးလာတဲ့ ခရီး</h3>
+<p>Fiber connector တွေရဲ့ သမိုင်းကို ကြည့်ရင် တစ်ခုတည်းသော အဆက်အစပ်ကို တွေ့ရပါတယ် — switch တစ်လုံးမှာ port ပိုထည့်ချင်လို့ connector တွေ တဖြည်းဖြည်း သေးလာပါတယ်။</p>
+<p><strong>ST (straight tip)</strong> က AT&amp;T ရဲ့ ပထမဆုံး fiber connector တွေထဲကတစ်ခု။ BNC လို လှည့်ပြီး lock ချတဲ့ bayonet mechanism ပါလို့ ခိုင်မာပါတယ်။ (သူနဲ့ ပုံစံတူပေမဲ့ ဝက်အကျစ်နဲ့ လှည့်ကျပ်တဲ့ FC connector လည်း ရှိပါတယ်။)</p>
+<p><strong>SC (subscriber/square connector)</strong> က လေးထောင့်ပုံ၊ push-on/pull-off — installer တွေက &quot;Square Charlie&quot; လို့ မှတ်ကြပါတယ်။ TX/RX ကို တွဲထားတဲ့ clip ကို ဖြုတ်ပြီး ဘက်လှည့်လို့ရပါတယ်။ အရွယ်ကြီးလို့ အသစ်တပ်ဆင်မှုတွေမှာ လဲလယ်ခံရလာပါတယ် (ဒါပေမဲ့ GPON ONT တွေမှာတော့ SC/APC အများဆုံး တွေ့ရပါသေးတယ်)။</p>
+<p>နေရာပိုချွေတာဖို့ <strong>small form factor (SFF)</strong> connector တွေ ပေါ်လာပါတယ်။ <strong>MT-RJ</strong> က ပထမဆုံး ကျယ်ကျယ်ပြန့်ပြန့်သုံးခဲ့တဲ့ SFF — SC/ST ရဲ့ သုံးပုံတစ်ပုံသာရှိပြီး TX/RX နှစ်ချောင်းကို connector တစ်ခုတည်းမှာ ထည့်ထားပါတယ်။ <strong>LC (local connector)</strong> က RJ-45 လို clip နဲ့ကျပ်ပြီး ယနေ့ SFP module တွေရဲ့ စံဖြစ်နေပါတယ်။ <strong>MPO (multi-fiber push on)</strong> ကတော့ connector တစ်ခုတည်းထဲမှာ fiber 8, 12, 24 ချောင်းအထိ ထည့်ထားပြီး 40G/100G link တွေ၊ fiber panel ကနေ LC အများကြီးဆီ ဖြန့်ထုတ်ဖို့ သုံးပါတယ်။</p>
+<h3 id="s3-3">အဆုံးမျက်နှာပြင် — UPC နဲ့ APC</h3>
+<p>Connector ရဲ့ အဆုံးကို ဘယ်လို သေ့သတ်ထားလဲဆိုတာကလည်း အရေးကြီးပါတယ်။ <strong>UPC (ultra physical contact)</strong> က ဖြောင့်ဖြောင့်ဖြတ်ထားလို့ ပြန်ပြေးလာတဲ့ အလင်းက core ထဲ ပြန်ဝင်ပြီး <strong>return loss</strong> ဖြစ်ပါတယ်။ <strong>APC (angled physical contact)</strong> က ၈ ဒီဂရီ စောင်းပြီးဖြတ်ထားလို့ ပြန်လာတဲ့အလင်းက cladding ထဲဝင်သွားပြီး loss နည်းပါတယ်။ အရောင်နဲ့ ခွဲခြားလို့ရပါတယ် — <strong>အစိမ်း = APC၊ အပြာ = UPC</strong>။ APC နဲ့ UPC ကို တစ်ခုနဲ့တစ်ခု တပ်လိုက်ရင် connector မျက်နှာပြင် ပျက်စီးပြီး signal အများကြီးဆုံးရှံးပါတယ်။</p>
+<figure><img src="images/slide-46.jpg" width="1280" height="720" alt="Slide 46 — Copper and fiber connectors" loading="lazy"><figcaption>Slide 46 — Copper and fiber connectors</figcaption></figure>
+<h2 id="s4"><span class="num">04</span>လျှပ်စစ်ကနေ အလင်းသို့ — Transceivers နဲ့ Media Converters</h2>
+<p>Switch port ရဲ့ အထဲမှာ လျှပ်စစ် signal ပဲ ရှိပါတယ်။ Fiber ပေါ် ပို့ဖို့ အလင်းအဖြစ် ပြောင်းပေးရမယ့်စက်လိုပါတယ် — <strong>transceiver</strong> (transmitter + receiver)။ Switch တစ်လုံးဝယ်လိုက်ရင် fiber အမျိုးအစားနဲ့ အကွာအဝေးအလိုက် module ကို လဲလှယ်ထိုးလို့ရအောင် hot-pluggable module တွေပါ။</p>
+<ul>
+<li><strong>SFP</strong> — 1G အတွက် compact pluggable module။ <strong>SFP+</strong> က 10G (16 Gbps အထိ)။</li>
+<li><strong>QSFP</strong> — &quot;quad&quot; အရ lane လေးခု၊ 4×1G။ <strong>QSFP+</strong> က 4×10G = <strong>40G</strong>။ <strong>QSFP28</strong> က 4×25/28G = <strong>100G</strong>။</li>
+</ul>
+<p>Transceiver တွေက protocol အလိုက်လည်း ကွဲပါတယ်။ <strong>Ethernet</strong> optic တွေက IEEE 802.3 ကိုလိုက်နာပြီး <strong>Fibre Channel (FC)</strong> transceiver တွေကတော့ SAN အတွက်သီးသန့် protocol ဖြစ်ပါတယ်။ FC က 2/4/8/16/32 Gbps နဲ့ data ကို အစီအစဉ်မှန်၊ မပျောက်အောင် (lossless) ပို့ပြီး FC switch တွေက &quot;fabric&quot; တစ်ခုအဖြစ် switch ကြီးတစ်လုံးလို အတူတကွအလုပ်လုပ်ပါတယ်။ Module ပုံစံတူနေလည်း Ethernet port ထဲ FC optic ထည့်လို့ မရပါဘူး။</p>
+<p>Transceiver မထည့်နိုင်တဲ့ စက်အဟောင်းတွေအတွက်ကတော့ <strong>media converter</strong> ပါ — single-mode fiber ↔ Ethernet၊ multimode fiber ↔ Ethernet၊ fiber ↔ coax၊ single-mode ↔ multimode။ Switch တစ်လုံးက MMF ပဲ လက်ခံလို့ ရှိပြီးသား SMF line နဲ့ ချိတ်ရမယ်ဆိုရင် SMF-to-MMF media converter က အဖြေပါ။</p>
+<figure><img src="images/slide-47.jpg" width="1280" height="720" alt="Slide 47 — SFP, QSFP and media converters" loading="lazy"><figcaption>Slide 47 — SFP, QSFP and media converters</figcaption></figure>
+<h3 id="s4-1">အဟောင်းခေတ် serial ကနေ USB အထိ</h3>
+<p>Multimode fiber မှလွဲလို့ အထက်က cable အားလုံးဟာ <strong>serial</strong> — bit တစ်ခုပြီးတစ်ခု အစဉ်လိုက်ပို့ပါတယ်။ လက်ဟောင်း PC တွေမှာ DTE (computer) နဲ့ DCE (modem) ကို ချိတ်တဲ့ <strong>RS-232</strong> ကို DB-9 သို့မဟုတ် DB-25 connector နဲ့ သုံးခဲ့ပါတယ်။ Cisco console cable တွေမှာ DB-9 တွေ့ရပါသေးတယ်။ ယနေ့တော့ peripheral တွေကို device 127 လုံးအထိ ချိတ်နိုင်တဲ့ <strong>USB</strong> က နေရာယူသွားပါပြီ။</p>
+<h2 id="s5"><span class="num">05</span>အရောင်စီပုံကလည်း စည်းမျဉ်းရှိတယ် — Wiring Standards</h2>
+<p>RJ-45 ကို ကိုယ်တိုင်ညှပ်ဖူးရင် မေးခွန်းတစ်ခု ပေါ်လာပါတယ် — ဝါယာအရောင် ၈ ချောင်းကို pin ဘယ်နှခုမှာ ထည့်ရမလဲ? တစ်ယောက်တစ်မျိုး ထည့်ကြရင် network တစ်ခုလုံး ပရမေ့သေဒသာနာပြီး troubleshoot လုပ်ရတာ ရင်ကုန်ပါမယ်။</p>
+<p>Vendor ၆၀ ကျော်က သဘောတူထားတဲ့ standard နှစ်ခု ရှိပါတယ်။ <strong>T568A</strong> မှာ pin 1-2 က green pair၊ pin 3 နဲ့ 6 က orange pair ဖြစ်ပြီး <strong>T568B</strong> မှာတော့ orange နဲ့ green ကို အပြန်အလှန် ချိန်းလိုက်တာပါပဲ — ကွာခြားချက်က ဒီတစ်ခုတည်း။ Blue (4-5) နဲ့ brown (7-8) ကတော့ နှစ်ခုလုံးမှာ အတူတူပါပဲ။</p>
+<div class="tbl"><table><thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td><strong>T568A</strong></td><td>W/Grn</td><td>Grn</td><td>W/Org</td><td>Blu</td><td>W/Blu</td><td>Org</td><td>W/Brn</td><td>Brn</td></tr><tr><td><strong>T568B</strong></td><td>W/Org</td><td>Org</td><td>W/Grn</td><td>Blu</td><td>W/Blu</td><td>Grn</td><td>W/Brn</td><td>Brn</td></tr></tbody></table></div>
+<h3 id="s5-1">Straight-through နဲ့ Crossover</h3>
+<p>ဒီ standard နှစ်ခုကို ဘယ်လိုတွဲသုံးလဲဆိုတာက cable အမျိုးအစားကို ဆုံးဖြတ်ပါတယ်။ အဆုံးနှစ်ဘက်လုံး တူတူရင် (A+A သို့မဟုတ် B+B) <strong>straight-through</strong> — host နဲ့ switch၊ router နဲ့ switch ကို ချိတ်တဲ့ ရိုးရိုး patch cable ပါ။ တစ်ဘက် A၊ တစ်ဘက် B ဆိုရင် <strong>crossover</strong> — pin 1 က 3 ဆီ၊ 2 က 6 ဆီ ကူးသွားလို့ တစ်ဖက်ရဲ့ transmit က နောက်တစ်ဖက်ရဲ့ receive ဆီရောက်ပါတယ်။ Switch-to-switch၊ hub-to-hub၊ host-to-host၊ router နဲ့ host တိုက်ရိုက် ချိတ်ဖို့ သုံးပါတယ်။</p>
+<p>Tool bag ထဲမှာ crossover cable တစ်ချောင်းထည့်ထားရင် server NIC ကို laptop နဲ့ တိုက်ရိုက်ချိတ်ပြီး switch ကိုကျော်ကာ စစ်လို့ရပါတယ်။ ဒါပေမဲ့ crossover ကို label မတပ်ထားရင် တစ်ယောက်ယောက်က workstation patch အဖြစ် သုံးသွားပြီး မရတာကို နာရီဝက်လောက် ရှာရပါလိမ့်မယ်။ Cable tester တစ်လုံးက straight လား cross လား၊ ပျက်နေလား ချက်ချင်းပြပါတယ်။ (ယနေ့ switch အများစုမှာ auto-MDIX ပါလို့ ဘယ် cable မဆို အလိုအလျောက်ညှိပေးပေမဲ့ စာမေးပွဲအတွက် ဒီစည်းမျဉ်းကို မှတ်ထားရပါမယ်။)</p>
+<p>10/100 Mbps မှာ pin 1, 2, 3, 6 လေးချောင်းသာ သုံးပေမဲ့ <strong>1000BaseT (Gigabit)</strong> က pair လေးခုလုံးကို တပြိုင်နက် သုံးပါတယ်။ PoE နဲ့ VoIP တို့ကလည်း ဒါကြောင့် ချိတ်တိုင်း pin ၈ ခုလုံးကို ချိတ်ပြီး စစ်ဆေးရပါမယ်။</p>
+<h3 id="s5-2">Ethernet မဟုတ်တဲ့ cable နှစ်မျိုး</h3>
+<p><strong>Rolled (rollover)</strong> cable က Ethernet အတွက် မဟုတ်ပါဘူး။ Laptop ကနေ Cisco router/switch ရဲ့ console port ဆီ ချိတ်ဖို့သုံးပါတယ်။ လုပ်ရတာ အလွယ်ဆုံးပါ — pin 1 က 8 ဆီ၊ 2 က 7 ဆီ စသဖြင့် တစ်ဖက်ကို လှည့်ပြောင်းလိုက်ရုံပဲ။</p>
+<p><strong>T1 crossover</strong> ကတော့ CSU/DSU နှစ်လုံးကို back-to-back ချိတ်ရမယ့် ခက်ခက်ရေးရေးအခြေအနေအတွက်ပါ — pin 1, 2, 4, 5 ကို 4, 5, 1, 2 ဆီ ကူးချိတ်ပါတယ်။</p>
+<h3 id="s5-3">ပုံထဲက cable တွေကို ခန့်မှန်းကြည့်ပါ</h3>
+<p>Host တွေ → switch → switch → router ဆိုတဲ့ network တစ်ခုမှာ host-to-switch နဲ့ switch-to-router က straight-through၊ switch-to-switch က crossover၊ laptop ကနေ router console က rolled cable ဖြစ်ပါတယ်။ ဒီလို ပုံဆွဲပြီး လေ့ကျင့်ပါက စာမေးပွဲမေးခွန်းတွေကို စက္ကန့်ပိုင်းအတွင်း ဖြေနိုင်ပါလိမ့်မယ်။</p>
+<figure><img src="images/slide-48.jpg" width="1280" height="720" alt="Slide 48 — T568A/B, straight-through, crossover, rollover" loading="lazy"><figcaption>Slide 48 — T568A/B, straight-through, crossover, rollover</figcaption></figure>
+<h2 id="s6"><span class="num">06</span>ဘာကြောင့် cable တစ်မျိုးတည်း မသုံးလဲ — Cable Properties</h2>
+<p>Network တစ်ခုထဲမှာ cable အမျိုးမျိုး ရောသုံးရတာ ရည်ရွယ်ချက်ရှိပါတယ် — cable တစ်မျိုးချင်းစီရဲ့ လက္ခဏာတွေက တစ်နေရာနဲ့တစ်နေရာ ကိုက်ညီမှုမတူလို့ပါ။</p>
+<p><strong>Speed</strong> အရဆိုရင် core မှာ 10 Gbps နဲ့အထက်၊ user တွေချိတ်တဲ့ access မှာ 100/1000 Mbps လောက် သုံးလေ့ရှိပါတယ်။ <strong>Distance</strong> အရဆိုရင် signal တိုင်းဟာ ဝေးလေ ပျော့လေ ဖြစ်ပါတယ် — ဒါကို <strong>attenuation</strong> လို့ခေါ်ပြီး twisted-pair က 100 မီတာက နယ်စည်းပါ။ မိုင်နဲ့ချီတိုင်းရင် fiber ကလွဲလို့ ရွေးစရာမရှိပါဘူး။ <strong>Duplex</strong> အရ half-duplex မှာ ပို့တာနဲ့လက်ခံတာ တစ်ကြိမ်မှာ တစ်ခုသာရပြီး full-duplex မှာ နှစ်ခုလုံး တပြိုင်နက်လုပ်လို့ throughput နှစ်ဆတိုးပါတယ် — ယနေ့ switched network တွေဟာ full-duplex ပါ။</p>
+<p><strong>Noise immunity</strong> မှာ ပြဿနာနှစ်ဖက်ရှိပါတယ်။ အတွင်းကနေအပြင် — copper ပေါ်က လျှပ်စစ်က magnetic field ထုတ်လို့ ကြိုးကို မဖြတ်ဘဲ data ကို ခိုးနားထောင်လို့ရပါတယ် (tapping)။ အပြင်ကနေအတွင်း — motor၊ speaker၊ fluorescent ballast တို့ရဲ့ EMI က cable ထဲ ဝင်လာပါတယ်။ Copper ကို အဲဒီလိုနေရာတွေနဲ့ ဝေးဝေးဆွဲရပါမယ် — arc welder ရှိတဲ့ စက်ရုံလိုနေရာမျိုးဆိုရင်တော့ fiber သာ အဖြေပါ။ <strong>Frequency</strong> အရဆိုရင်တော့ cable တစ်ခုရဲ့ capacity ကို MHz နဲ့တိုင်းပါတယ် — Cat 5e က 100 MHz၊ Cat 6 က 250 MHz။</p>
+<figure><img src="images/slide-49.jpg" width="1280" height="720" alt="Slide 49 — Speed, distance, duplex, noise, frequency" loading="lazy"><figcaption>Slide 49 — Speed, distance, duplex, noise, frequency</figcaption></figure>
+<h2 id="s7"><span class="num">07</span>အဆောက်အဦထဲက ကြိုးလမ်းကြောင်း — Wiring Distribution</h2>
+<p>Cable ရဲ့ အဆုံးတိုင်း တစ်နေရာမှာ စုပေါင်းရပါတယ်။ အဆောက်အဦရဲ့ <strong>MDF (main distribution frame)</strong> က ပင်မ ကြိုးဆက်မှတ်ဖြစ်ပြီး WAN termination point လည်း ဖြစ်ပါတယ်။ အထပ်တိုင်းရှိ telecom room ထဲက <strong>IDF (intermediate distribution frame)</strong> တွေက MDF နဲ့ ချိတ်ပြီး အထပ်တစ်ထပ်ချင်းစီရဲ့ cable တွေကို ဖြန့်ပေးပါတယ်။</p>
+<p>ဖုန်းလိုင်းခေတ်က အမွေအနှစ်တွေလည်း ရှိပါသေးတယ်။ <strong>25-pair</strong> cable က pair 25 စုကို jacket တစ်ခုထဲထည့်ထားတဲ့ feeder cable။ ၁၉၆၂ ကတည်းက <strong>66 block</strong> က analog phone သီးသန့်။ သူ့နေရာကိုယူလာတဲ့ <strong>110 block</strong> က punch-down လုပ်ပြီး data network အတွက်ပါ သုံးနိုင်ပါတယ် (ဥရောပမှာ Krone block၊ နောက်တစ်မျိုးက BIX block)။</p>
+<p>အဆုံးမှာ Chapter 1 မှာ တွေ့ခဲ့တဲ့ <strong>demarc</strong> ပါ — provider ရဲ့ တာဝန်ဆုံးမှတ်။ Demarc ကနေ ရုံးခန်းအထိ ဆွဲထားတဲ့ ကြိုးအပိုင်းကို <strong>demarc extension</strong> လို့ခေါ်ပါတယ်။ Demarc က RJ-45 jack သက်သက်ဖြစ်ရင် အဝေးကနေ စစ်လို့မရပါဘူး — ဒါကြောင့် provider က power ရှိပြီး loopback test လုပ်လို့ရတဲ့ <strong>smart jack (NID/NIU)</strong> ကို တပ်ပေးပါတယ်။ Smart jack က code/protocol conversion လုပ်ပေးပြီး provider ဘက်က loop ချပြီး စစ်လို့ရအောင် ကူညီပေးပါတယ် — ဒါပေမဲ့ စာမေးပွဲအဖြေအရ smart jack ကိုယ်တိုင် circuit ပြဿနာကို report မလုပ်ပါဘူး။</p>
+<figure><img src="images/slide-50.jpg" width="1280" height="720" alt="Slide 50 — MDF, IDF, punch-down blocks, demarc" loading="lazy"><figcaption>Slide 50 — MDF, IDF, punch-down blocks, demarc</figcaption></figure>
+<aside class="try"><strong>ကိုယ်တိုင် လေ့ကျင့်ကြည့်ရအောင်:</strong> ကိုယ့်ကွန်ပျူတာနဲ့ router နောက်ဘက်က port တွေ (USB, RJ-45, DB-9…) ကို ခွဲခြားကြည့်ပါ။ Patch cable တစ်ချောင်းရဲ့ အဆုံးနှစ်ဘက်ကို ဘေးချင်းယှဉ်ပြီး အရောင်စီပုံကို ရေးကြည့်ပါ — T568A လား B လား၊ straight လား cross လား သင်ကိုယ်တိုင် သိလာပါလိမ့်မယ်။</aside>
+<h2 id="s8"><span class="num">08</span>ခရီးစဉ်ကို ပြန်ကြည့်ရင်</h2>
+<p>Coax ကနေ စခဲ့ပေမဲ့ ဈေးသက်သာပြီး ကိုင်တွယ်ရလွယ်တဲ့ twisted-pair က LAN ရဲ့ ဘုရင်ဖြစ်လာတယ်။ Crosstalk ကြောင့် ကြိုးတွေကို ကျစ်ပြီး မြန်နှုန်းလိုအပ်ချက်အလိုက် Category တွေ တိုးလာတယ်။ အကွာအဝေးနဲ့ EMI ပြဿနာကြောင့် fiber ပေါ်လာပြီး အကွာအဝေးအလိုက် SMF/MMF၊ port တွေ သိပ်သိပ်သည်းသည်း ထည့်နိုင်ဖို့ SFF connector တွေ၊ လိုသလို လဲလှယ်ဖို့ SFP/QSFP transceiver တွေ ပေါ်လာတယ်။ Rack ထဲမှာ fiber ပိုကုန်လို့ DAC ပြန်သုံးလာတယ်။ အားလုံးကို စည်းစနစ်တကျ ချိတ်ဖို့ T568A/B၊ MDF/IDF တို့ရှိပြီး provider နဲ့ တာဝန်ခွဲဖို့ demarc ရှိပါတယ်။</p>
+<figure><img src="images/slide-51.jpg" width="1280" height="720" alt="Slide 51 — Chapter 3 exam essentials" loading="lazy"><figcaption>Slide 51 — Chapter 3 exam essentials</figcaption></figure>
+<h3 id="s8-1">ကိုယ့်ကိုယ်ကို စစ်ကြည့်ရအောင်</h3>
+<ol class="quiz">
+<li><p>ပေ 6,000 ကွာတဲ့ အဆောက်နှစ်လုံးကို fiber နဲ့ချိတ်မယ်။ ဘယ် fiber လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Single-mode (SMF)</p></details></li>
+<li><p>Switch နဲ့ switch ကို ဘယ် cable နဲ့ချိတ်မလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Crossover</p></details></li>
+<li><p>Arc welder ရှိတဲ့နေရာမှာ EMI ကို ဘယ်လို ရှောင်မလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Fiber optic</p></details></li>
+<li><p>Toxic smoke မထွက်အောင် ရုံးခန်း ceiling ထဲ ဘာကြိုးသုံးမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Plenum-rated</p></details></li>
+<li><p>10 Gbps ကို 100 မီတာအထိ အနည်းဆုံး ဘယ် Category?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Cat 6A</p></details></li>
+<li><p>Crosstalk ကို ဘယ်လိုကာကွယ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Wire pair တွေကို ကျစ်ခြင်း (twisting)</p></details></li>
+<li><p>Cable ဝေးလေ signal ပျော့လေ ဖြစ်တာကို ဘာခေါ်လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Attenuation</p></details></li>
+<li><p>BNC လို လှည့်ပြီး lock ချတဲ့ fiber connector?</p><details><summary>အဖြေကြည့်ရန်</summary><p>ST</p></details></li>
+<li><p>40 Gbps ကို ပံ့ပိုးတဲ့ transceiver?</p><details><summary>အဖြေကြည့်ရန်</summary><p>QSFP+</p></details></li>
+<li><p>Rolled cable မှာ ဘာ connector တွေ့ရမလဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>RJ-45</p></details></li>
+<li><p>SMF နဲ့ MMF ရဲ့ အဓိကကွာချက်?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Light ray အရေအတွက်</p></details></li>
+<li><p>MMF သာရတဲ့ switch ကို SMF line နဲ့ချိတ်ဖို့?</p><details><summary>အဖြေကြည့်ရန်</summary><p>SMF-to-MMF media converter</p></details></li>
+<li><p>T568A + T568B ဆိုရင် ဘာ cable လဲ?</p><details><summary>အဖြေကြည့်ရန်</summary><p>Crossover</p></details></li>
+</ol>
+<p class="source">အခြေခံ: CompTIA Network+ Study Guide (Exam N10-009, 6th ed.) Chapter 3 နဲ့ ကိုယ်ပိုင် Network+ slide deck။</p>
+<nav class="pn"><a class="prev" href="/blog/Network-101/2.The-OSI-Reference-Model/"><span>← Chapter 2</span>The OSI Reference Model</a><a class="next" href="/blog/Network-101/4.The-Current-Ethernet-Specifications/"><span>Chapter 4 →</span>The Current Ethernet Specifications</a></nav>
+</article>
+</div>
+<footer>Network+ မြန်မာဘာသာ လေ့လာရေး · Chapter 3 · <a href="/blog/Network-101/">Chapter အားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""></div>
+<script>
+const bar=document.getElementById('progress'),topBtn=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
