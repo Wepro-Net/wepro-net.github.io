@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>BGP မရှိတဲ့ တစ်နေ့ — Episode1</title>
+<meta name="claude:search" content="Burmese networking article, Episode 1 of a BGP series. Explains network, Internet, ISP, Autonomous System, BGP, iBGP and eBGP with diagrams, and ends with four interview questions whose answers open on tap. Navy header, side table of contents, light and dark themes.">
+<meta property="og:title" content="🌐 BGP မရှိတဲ့ တစ်နေ့ — Internet ကြီး ဘာဖြစ်သွားမလဲ?🌐">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7;--hero:#1F3A5F;--l1:#F3F6FA;--l2:#E3EBF4;--l3:#D0DDEB;--l4:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--hero);color:#fff;padding:72px 24px 64px}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.45;margin:18px 0 14px;font-weight:800;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,2vw,20px);line-height:1.9;max-width:860px;opacity:.94;margin:0}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.7;padding-right:6px}
+nav.toc .lbl{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on,nav.toc>ol>li>a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0;overflow-wrap:break-word}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.55;color:var(--navy);margin:2em 0 .7em;padding-top:.8em;border-top:1px solid var(--line);font-weight:800}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.6;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+article ul{margin:0 0 1.2em;padding:0;list-style:none}
+article ul li{margin:.55em 0;padding-left:18px;border-left:3px solid var(--line)}
+article ul.five{display:grid;gap:10px;margin:0}
+article ul.five li{margin:0;padding:0;border:0}
+.five a{display:block;padding:10px 18px;border-radius:12px;background:var(--soft);color:var(--navy);font-weight:700;text-decoration:none}
+.five a:hover{color:var(--accent)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+figure{margin:28px 0 32px;padding:20px 14px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;max-width:600px;margin:0 auto;height:auto}
+svg text{font-size:16px;fill:var(--ink)}svg .b{font-weight:700;fill:var(--navy)}svg .s{font-size:14px}svg .ac{fill:var(--accent)}svg .inv{fill:var(--paper);font-weight:700}
+svg .l1{fill:var(--l1)}svg .l2{fill:var(--l2)}svg .l3{fill:var(--l3)}svg .l4{fill:var(--l4)}svg .dv{fill:var(--soft);stroke:var(--navy)}
+svg .rt{fill:var(--navy)}svg .rr,svg .ah{fill:var(--accent)}
+svg .ib{stroke:var(--navy);stroke-width:2.5}svg .eb{stroke:var(--accent);stroke-width:3.5}svg .dvd{stroke:var(--line);stroke-width:2}
+ol.quiz{padding:0;margin:20px 0;list-style:none}
+ol.quiz li{padding:14px 20px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+ol.quiz p{margin:0}ol.quiz li>p{font-weight:700;color:var(--navy)}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none;padding:6px 0}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:12px 16px;background:var(--soft);border-radius:10px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 12px 60px}
+.hero{padding:44px 20px 40px}
+nav.toc{display:none}
+article{border-radius:16px;padding:28px 18px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+.hero .home{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:15px;margin-bottom:18px}.hero .home:hover{opacity:1}.hero .pill{display:table}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}footer a{color:inherit}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/ISP-Network-Engineer-Life/">← ဆောင်းပါးအားလုံး</a>
+<span class="pill">📘 Episode1</span>
+<h1>🌐 BGP မရှိတဲ့ တစ်နေ့ — Internet ကြီး ဘာဖြစ်သွားမလဲ?🌐</h1>
+<p class="lede">BGP ရဲ့ စိတ်ဝင်စားစရာတွေနဲ့ မစခင် Internet ဆိုတာ ဘာလဲ၊ Internet ကမ္ဘာကြီးမှာ BGP က ဘာလို့ ဆရာကြီး ဖြစ်နေတာလဲ ဆိုတာနဲ့ စလိုက်ကြရအောင် 🚀 BGP အကြောင်း နားလည်ဖို့ အောက်က အကြောင်းအရာ ငါးခု ကို အရင်သိထားမှ ဖြစ်မယ် — မဟုတ်ရင် ဆရာကြီးက ဘာလို့ ဆရာကြီး ဖြစ်လဲ မသိဘဲ ဖြစ်နေမယ် 😅</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">1) Network ဆိုတာ ဘာလဲ 🖥️📱</a></li><li><a href="#s2">2) Internet ဆိုတာ ဘာလဲ 🌍</a></li><li><a href="#s3">3) ISP ဆိုတာ ဘာလဲ 🏢</a></li><li><a href="#s4">4) Autonomous System (AS) ဆိုတာ ဘာလဲ 🆔</a></li><li><a href="#s5">5) BGP ဆိုတာ ဘာလဲ — ဘာလို့ ဆရာကြီးလဲ 👑</a><ul><li><a href="#s5-1">iBGP vs eBGP ဆိုတာ ဘာလဲ 🔄</a></li></ul></li><li><a href="#s6">🎯 Interview Question လေးတွေ</a></li></ol></nav>
+<article>
+<ul class="five">
+<li><a href="#s1">Network ဆိုတာ ဘာလဲ</a></li>
+<li><a href="#s2">Internet ဆိုတာ ဘာလဲ</a></li>
+<li><a href="#s3">ISP ဆိုတာ ဘာလဲ</a></li>
+<li><a href="#s4">Autonomous System (AS)</a></li>
+<li><a href="#s5">BGP နဲ့ iBGP vs eBGP</a></li>
+</ul>
+<h2 id="s1">1) Network ဆိုတာ ဘာလဲ 🖥️📱</h2>
+<p>Network ဆိုတာ computer၊ ဖုန်း၊ server အစရှိတဲ့ device ပေါင်းစုံကို အချင်းချင်း အပြန်အလှန် ချိတ်ဆက်ထားတဲ့ device အစုအဝေးကို ခေါ်တာပါ။ သူတို့ကို ချိတ်ဆက်လို့ရအောင် ကြားကနေ ကူညီပေးတဲ့ switch၊ router၊ cable လို ပစ္စည်းတွေကို network device တွေလို့ ခေါ်ပြီး logically ဘယ်လို စကားပြောရမလဲ ဆိုတာကို သတ်မှတ်ပေးတဲ့ စည်းမျဉ်းတွေကို networking protocol တွေလို့ ခေါ်ပါတယ်။ BGP ကတော့ အဲဒီ protocol တွေထဲက တစ်ခုပေါ့ 🌐</p>
+<p>ကဲ BGP တွေ protocol တွေ ခဏထားပါဦး — လူတွေက ဘာလို့ device တွေ အချင်းချင်း ချိတ်ဆက်ကြရတာလဲ? 🤷</p>
+<p>အဖြေကတော့… အပျင်းကြီးလို့ ပေါ့ဗျာ 😆 ဘယ်လောက်တောင် ပျင်းကြလဲဆို အခန်းတစ်ခုထဲမှာ အတူရှိနေကြတဲ့သူတွေ အချင်းချင်း data လေးတွေကို floppy disk 💾 ထဲထည့်ပြီး ပစ်ပေး၊ exchange လုပ်နေရတာ ပျင်းလာကြတယ်။ ဒါနဲ့ device တွေကို ချိတ်လိုက်ပြီး &quot;မင်းလိုချင်တာ ငါ့စက်ထဲကနေ မင်းဘာသာ လှမ်းယူလိုက်တော့ကွာ&quot; ဆိုပြီး ဖန်တီးလိုက်ကြတယ် 😎 အဲဒီ အခန်း၊ အဆောက်အအုံ တစ်ခုအတွင်းက network လေးကို Local Area Network (LAN) လို့ ခေါ်ပါတယ်။</p>
+<h2 id="s2">2) Internet ဆိုတာ ဘာလဲ 🌍</h2>
+<p>လူတွေက ပိုပျင်းလာကြတယ် 😂 LAN က အခန်း ဒါမှမဟုတ် building တစ်ခုထဲမှာပဲ သုံးလို့ရတော့ တခြား အဆောက်အအုံက လူတွေနဲ့ data ဖလှယ်ဖို့ဆို လမ်းလျှောက်နေရသေးတယ်။ ဒါနဲ့ —</p>
+<ul>
+<li>🏫 အဆောက်အအုံ တစ်ခုနဲ့တစ်ခု ချိတ်လိုက်တော့ Campus Network</li>
+<li>🏙️ မြို့တစ်မြို့အတွင်း ဒါမှမဟုတ် မြို့နယ်တွေကြား ချိတ်လိုက်တော့ Metropolitan Area Network (MAN)</li>
+<li>🌏 မြို့တွေ၊ နိုင်ငံတွေကြား အဝေးကြီး ချိတ်လိုက်တော့ Wide Area Network (WAN) ဖြစ်လာပါတယ်။</li>
+</ul>
+<figure><svg viewBox="0 0 420 300" role="img" aria-label="LAN, Campus Network, MAN, WAN"><rect x="4" y="4" width="412" height="292" rx="14" class="l1"/><text x="22" y="31" text-anchor="start" class="b">Wide Area Network (WAN)</text><rect x="28" y="46" width="364" height="232" rx="14" class="l2"/><text x="46" y="73" text-anchor="start" class="b">Metropolitan Area Network (MAN)</text><rect x="52" y="88" width="316" height="172" rx="14" class="l3"/><text x="70" y="115" text-anchor="start" class="b">Campus Network</text><rect x="76" y="130" width="268" height="112" rx="14" class="l4"/><text x="94" y="157" text-anchor="start" class="b">Local Area Network (LAN)</text><line x1="210" y1="178" x2="120" y2="216" class="ib"/><line x1="210" y1="178" x2="210" y2="216" class="ib"/><line x1="210" y1="178" x2="300" y2="216" class="ib"/><rect x="176" y="166" width="68" height="22" rx="6" class="rt"/><text x="210" y="182" text-anchor="middle" class="inv s">switch</text><rect x="82" y="206" width="76" height="24" rx="6" class="dv"/><text x="120" y="223" text-anchor="middle" class="s">computer</text><rect x="172" y="206" width="76" height="24" rx="6" class="dv"/><text x="210" y="223" text-anchor="middle" class="s">ဖုန်း</text><rect x="262" y="206" width="76" height="24" rx="6" class="dv"/><text x="300" y="223" text-anchor="middle" class="s">server</text></svg></figure>
+<p>ဒါပေမယ့် သတိပြုရမှာက — WAN တစ်ခုက Internet မဟုတ်ပါဘူး ☝️ ကုမ္ပဏီတစ်ခုက ရုံးခွဲတွေကို ကိုယ်ပိုင် WAN နဲ့ ချိတ်ထားလည်း အဲဒါ private network ပဲ ဖြစ်ပါတယ်။</p>
+<p>Internet ဆိုတာကတော့ &quot;network တွေရဲ့ network&quot; (network of networks) ပါ 🕸️ မတူညီတဲ့ အဖွဲ့အစည်းတွေ — ISP တွေ၊ တက္ကသိုလ်တွေ၊ ကုမ္ပဏီတွေ၊ content provider တွေ — ကိုယ်ပိုင် စီမံခန့်ခွဲထားတဲ့ network သောင်းချီကို TCP/IP protocol နဲ့ အပြန်အလှန် ချိတ်ဆက်ထားတဲ့ ကမ္ဘာ့အဆင့် network အစုအဝေးကြီးပါ။ ဘယ်သူတစ်ယောက်ကမှ အပိုင်မဟုတ်ဘဲ network တွေ အချင်းချင်း သဘောတူညီပြီး ချိတ်ဆက်ထားကြတာပါ 🤝</p>
+<aside class="try"><strong>💡 သမိုင်းလေး ဗဟုသုတအနေနဲ့</strong> — အပေါ်က LAN → MAN → WAN ဆိုတာ နားလည်လွယ်အောင် ပြောတဲ့ ဥပမာပါ။ တကယ့်သမိုင်းမှာတော့ Internet ရဲ့ အစ ARPANET (1969) က WAN တစ်ခုဖြစ်ပြီး LAN နည်းပညာ (Ethernet) က နောက်မှ ပေါ်လာတာပါ။</aside>
+<h2 id="s3">3) ISP ဆိုတာ ဘာလဲ 🏢</h2>
+<p>Internet Service Provider (ISP) ဆိုတာကတော့ ခုနက အပျင်းထူကြတဲ့ လူတွေ 😄 ဝေးကွာတဲ့ နေရာတွေကို ချိတ်ဆက်နိုင်အောင်၊ Internet ကို သုံးနိုင်အောင် နည်းပညာနဲ့ ဝန်ဆောင်မှု ပေးတဲ့ ကုမ္ပဏီတွေကို ခေါ်တာပါ။ အိမ်သုံး fiber၊ mobile data၊ လုပ်ငန်းသုံး leased line စတာတွေ အားလုံး ISP တွေ ပေးတဲ့ ဝန်ဆောင်မှုပါ 📶</p>
+<h2 id="s4">4) Autonomous System (AS) ဆိုတာ ဘာလဲ 🆔</h2>
+<p>Internet က network ပေါင်းများစွာ ချိတ်ထားတာဆိုတော့ network တစ်ခုချင်းကို သိနိုင်အောင် နာမည်ကဒ်တစ်ခု လိုလာပါတယ်။</p>
+<p>Autonomous System (AS) ဆိုတာ အဖွဲ့အစည်းတစ်ခုတည်းက စီမံခန့်ခွဲပြီး routing policy တစ်ခုတည်းနဲ့ လည်ပတ်တဲ့ IP prefix တွေ၊ router တွေ အစုအဝေး ကို ခေါ်တာပါ (RFC 1930)။ AS တစ်ခုချင်းကို ကိုယ်စားပြုတဲ့ ID နံပါတ်ကို AS Number (ASN) လို့ ခေါ်ပါတယ် — ဥပမာ AS64500 ✨</p>
+<p>သိထားသင့်တဲ့ အချက်လေးတွေ 👇</p>
+<ul>
+<li><strong>🌏 ASN ကို ဘယ်သူပေးလဲ</strong> — IANA က Regional Internet Registry (RIR) တွေဆီ ခွဲပေးပြီး မြန်မာအပါအဝင် Asia Pacific ဒေသအတွက်တော့ APNIC က ပေးပါတယ်။</li>
+<li><strong>🔢 ASN အမျိုးအစား</strong> — မူလ 16-bit (1–65535) ဖြစ်ပြီး နံပါတ်မလောက်တော့လို့ အခု 32-bit ASN (4-byte) တွေလည်း သုံးနေပါပြီ။</li>
+<li><strong>🏫 ISP တွေချည်းပဲ မဟုတ်ပါဘူး</strong> — တက္ကသိုလ်၊ ဘဏ်၊ cloud provider၊ CDN၊ ကုမ္ပဏီကြီးတွေလည်း ကိုယ်ပိုင် ASN ရှိကြပါတယ်။</li>
+<li><strong>🤔 ISP တိုင်း ASN မဖြစ်မနေ လိုလား</strong> — မလိုပါဘူး။ Upstream ISP တစ်ခုတည်းနဲ့ပဲ ချိတ်ထားတဲ့ ISP သေးသေးလေးတွေက upstream ရဲ့ ASN အောက်မှာ နေလို့ရပါတယ်။ ISP နှစ်ခုထက်ပိုနဲ့ ချိတ်ချင်တဲ့အခါ (multihoming) ဒါမှမဟုတ် ကိုယ်ပိုင် routing policy လိုချင်တဲ့အခါမှ ASN လိုလာတာပါ။</li>
+</ul>
+<h2 id="s5">5) BGP ဆိုတာ ဘာလဲ — ဘာလို့ ဆရာကြီးလဲ 👑</h2>
+<p>BGP (Border Gateway Protocol) ဆိုတာ AS တစ်ခုနဲ့တစ်ခုကြား &quot;ငါ့ဆီမှာ ဒီ IP prefix တွေ ရှိတယ်၊ ဒီလမ်းကနေ လာခဲ့&quot; ဆိုတဲ့ routing သတင်းအချက်အလက် (reachability information) တွေကို ဖလှယ်ပေးတဲ့ routing protocol ပါ 📨</p>
+<p>သတိပြုစရာက — BGP က cable တွေကို ချိတ်ပေးတာ မဟုတ်ပါဘူး 🔌 Cable နဲ့ link တွေက ချိတ်ပြီးသား ဖြစ်ရပါမယ်။ BGP ကတော့ အဲဒီ link ပေါ်ကနေ &quot;ဘယ် network ကို ဘယ်လမ်းကနေ သွားရမလဲ&quot; ဆိုတာကို AS တွေ အချင်းချင်း ပြောပြပေးတာပါ 🗺️</p>
+<p>နည်းပညာပိုင်း အချက်လေးတွေ —</p>
+<ul>
+<li>📜 လက်ရှိ သုံးနေတာက BGP version 4 (RFC 4271)</li>
+<li>🔗 Neighbor အချင်းချင်း TCP port 179 ပေါ်မှာ session ဖွင့်ပြီး စကားပြောပါတယ်</li>
+<li>🛣️ Path-vector protocol ဖြစ်လို့ route တစ်ခုချင်းမှာ ဖြတ်လာတဲ့ AS တွေရဲ့ စာရင်း (AS_PATH) ပါပြီး loop ကို ကာကွယ်ပေးပါတယ်</li>
+<li>💰 Shortest path သက်သက်မဟုတ်ဘဲ policy (ဘယ်သူနဲ့ ပိုက်ဆံပေးချိတ်လဲ၊ ဘယ်လမ်းကို ဦးစားပေးမလဲ) နဲ့ ရွေးနိုင်ပါတယ်</li>
+</ul>
+<figure><svg viewBox="0 0 420 190" role="img" aria-label="AS_PATH"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect x="4" y="62" width="104" height="62" rx="14" class="l3"/><text x="56" y="99" text-anchor="middle" class="b">AS64501</text><rect x="158" y="62" width="104" height="62" rx="14" class="l3"/><text x="210" y="99" text-anchor="middle" class="b">AS64502</text><rect x="312" y="62" width="104" height="62" rx="14" class="l3"/><text x="364" y="99" text-anchor="middle" class="b">AS64503</text><line x1="110" y1="93" x2="154" y2="93" class="eb" marker-end="url(#ar)"/><line x1="264" y1="93" x2="308" y2="93" class="eb" marker-end="url(#ar)"/><text x="56" y="40" text-anchor="middle" class="s">IP prefix</text><text x="56" y="20" text-anchor="middle" class="s b">203.0.113.0/24</text><text x="132" y="52" text-anchor="middle" class="s b ac">BGP</text><text x="286" y="52" text-anchor="middle" class="s b ac">BGP</text><text x="210" y="148" text-anchor="middle" class="s">AS_PATH</text><text x="210" y="170" text-anchor="middle" class="b ac">64501</text><text x="354" y="148" text-anchor="middle" class="s">AS_PATH</text><text x="354" y="170" text-anchor="middle" class="b ac">64502 64501</text></svg></figure>
+<p>Internet ပေါ်က network သောင်းချီ အချင်းချင်း ဘယ်လမ်းကနေ သွားရမလဲ ဆိုတာကို BGP က ဆုံးဖြတ်ပေးနေလို့ Internet ကြီးတစ်ခုလုံး အလုပ်လုပ်နိုင်တာပါ — ဒါကြောင့် BGP က Internet ရဲ့ ဆရာကြီး ပါ 😎🌐</p>
+<h3 id="s5-1">iBGP vs eBGP ဆိုတာ ဘာလဲ 🔄</h3>
+<p>BGP တစ်ခုတည်းကိုပဲ နေရာနှစ်မျိုးမှာ သုံးလို့ နာမည်နှစ်မျိုး ဖြစ်လာတာပါ —</p>
+<ul>
+<li><strong>🏠 iBGP (internal BGP)</strong> — AS တစ်ခုတည်းအတွင်း router တွေကြား BGP session။ ဥပမာ ISP တစ်ခုထဲက border router နဲ့ core router တွေကြား ပြင်ပကနေ သင်ယူလာတဲ့ route တွေကို မျှဝေဖို့ သုံးပါတယ်။</li>
+<li><strong>🌍 eBGP (external BGP)</strong> — မတူညီတဲ့ AS တွေကြား BGP session။ ဥပမာ ကိုယ့် ISP နဲ့ upstream ISP၊ ဒါမှမဟုတ် IXP မှာ တခြား ISP နဲ့ peer လုပ်တာမျိုးပါ။</li>
+</ul>
+<figure><svg viewBox="0 0 420 340" role="img" aria-label="iBGP and eBGP"><rect x="70" y="54" width="280" height="172" rx="14" class="l3"/><text x="90" y="82" text-anchor="start" class="b">AS64500</text><line x1="130" y1="184" x2="90" y2="290" class="eb"/><line x1="290" y1="184" x2="330" y2="290" class="eb"/><line x1="210" y1="100" x2="130" y2="184" class="ib"/><line x1="210" y1="100" x2="290" y2="184" class="ib"/><line x1="130" y1="184" x2="290" y2="184" class="ib"/><circle cx="210" cy="100" r="19" class="rt"/><text x="210" y="105.5" text-anchor="middle" class="inv">R</text><circle cx="130" cy="184" r="19" class="rt"/><text x="130" y="189.5" text-anchor="middle" class="inv">R</text><circle cx="290" cy="184" r="19" class="rt"/><text x="290" y="189.5" text-anchor="middle" class="inv">R</text><text x="210" y="172" text-anchor="middle" class="b">iBGP</text><text x="66" y="256" text-anchor="middle" class="b ac">eBGP</text><text x="354" y="256" text-anchor="middle" class="b ac">eBGP</text><rect x="12" y="272" width="156" height="58" rx="14" class="l2"/><rect x="252" y="272" width="156" height="58" rx="14" class="l2"/><text x="90" y="297" text-anchor="middle" class="b">AS64501</text><text x="90" y="318" text-anchor="middle" class="s">upstream ISP</text><text x="330" y="297" text-anchor="middle" class="b">AS64502</text><text x="330" y="318" text-anchor="middle" class="s">IXP peer</text><text x="210" y="32" text-anchor="middle" class="s">TCP port 179</text></svg></figure>
+<aside class="try"><strong>💡 နောက်ထပ် ဗဟုသုတလေး</strong> — iBGP မှာ &quot;iBGP peer ဆီက ရတဲ့ route ကို တခြား iBGP peer ဆီ ထပ်မပို့ရ&quot; ဆိုတဲ့ စည်းမျဉ်း ရှိလို့ router တိုင်း router တိုင်းနဲ့ session ဖွင့်ရပါတယ် (full mesh)။ Router များလာရင် session တွေ အရမ်းများလာလို့ route reflector ကို သုံးကြပါတယ် — ဒီအကြောင်းကို နောက် episode တွေမှာ ဆက်ပြောပါမယ် 😉</aside>
+<figure><svg viewBox="0 0 420 230" role="img" aria-label="full mesh and route reflector"><text x="105" y="32" text-anchor="middle" class="b">full mesh</text><line x1="50" y1="80" x2="160" y2="80" class="ib"/><line x1="50" y1="80" x2="50" y2="190" class="ib"/><line x1="50" y1="80" x2="160" y2="190" class="ib"/><line x1="160" y1="80" x2="50" y2="190" class="ib"/><line x1="160" y1="80" x2="160" y2="190" class="ib"/><line x1="50" y1="190" x2="160" y2="190" class="ib"/><circle cx="50" cy="80" r="19" class="rt"/><text x="50" y="85.5" text-anchor="middle" class="inv">R</text><circle cx="160" cy="80" r="19" class="rt"/><text x="160" y="85.5" text-anchor="middle" class="inv">R</text><circle cx="50" cy="190" r="19" class="rt"/><text x="50" y="195.5" text-anchor="middle" class="inv">R</text><circle cx="160" cy="190" r="19" class="rt"/><text x="160" y="195.5" text-anchor="middle" class="inv">R</text><line x1="210" y1="20" x2="210" y2="215" class="dvd"/><text x="315" y="32" text-anchor="middle" class="b">route reflector</text><line x1="315" y1="80" x2="260" y2="190" class="ib"/><line x1="315" y1="80" x2="315" y2="190" class="ib"/><line x1="315" y1="80" x2="370" y2="190" class="ib"/><circle cx="315" cy="80" r="22" class="rr"/><text x="315" y="86" text-anchor="middle" class="inv">RR</text><circle cx="260" cy="190" r="19" class="rt"/><text x="260" y="195.5" text-anchor="middle" class="inv">R</text><circle cx="315" cy="190" r="19" class="rt"/><text x="315" y="195.5" text-anchor="middle" class="inv">R</text><circle cx="370" cy="190" r="19" class="rt"/><text x="370" y="195.5" text-anchor="middle" class="inv">R</text></svg></figure>
+<p>ကဲ ခုလောက်ဆိုရင် LAN၊ MAN၊ WAN၊ Internet၊ ISP၊ AS၊ BGP ဆိုတာ ဘာတွေလဲ နားလည်သွားလောက်ပြီ ထင်ပါတယ် 🙌</p>
+<h2 id="s6">🎯 Interview Question လေးတွေ</h2>
+<p>Network engineer interview တွေမှာ မေးလေ့ရှိတဲ့ မေးခွန်းလေးတွေ ပေးချင်ပါတယ် 👇</p>
+<ol class="quiz">
+<li><p>၁) Internet ဆိုတာ ဘာလဲ? 🌍</p> <details><summary>အဖြေကြည့်ရန်</summary><p>မတူညီတဲ့ အဖွဲ့အစည်းတွေ ကိုယ်စီ စီမံခန့်ခွဲထားတဲ့ network ပေါင်းများစွာကို TCP/IP နဲ့ အပြန်အလှန် ချိတ်ဆက်ထားတဲ့ ကမ္ဘာ့အဆင့် &quot;network of networks&quot; ဖြစ်ပါတယ်။</p></details></li>
+<li><p>၂) AS Number ဆိုတာ ဘာလဲ? 🆔</p> <details><summary>အဖြေကြည့်ရန်</summary><p>အဖွဲ့အစည်းတစ်ခုတည်းက စီမံပြီး routing policy တစ်ခုတည်းရှိတဲ့ network (Autonomous System) ကို ကိုယ်စားပြုတဲ့ unique ID ပါ။ ISP တွေအပြင် ကုမ္ပဏီ၊ တက္ကသိုလ်၊ CDN တွေလည်း ရှိနိုင်ပြီး Asia Pacific မှာ APNIC က ပေးပါတယ်။</p></details></li>
+<li><p>၃) BGP ဆိုတာ ဘာလဲ? 👑</p> <details><summary>အဖြေကြည့်ရန်</summary><p>AS တွေကြား routing information ကို ဖလှယ်ပေးတဲ့ path-vector routing protocol (BGP-4, RFC 4271) ဖြစ်ပြီး TCP port 179 ပေါ်မှာ အလုပ်လုပ်ပါတယ်။</p></details></li>
+<li><p>၄) iBGP နဲ့ eBGP ဘာကွာလဲ? 🔄</p> <details><summary>အဖြေကြည့်ရန်</summary><p>AS တစ်ခုတည်းအတွင်း router တွေကြား သုံးရင် iBGP၊ မတူညီတဲ့ AS တွေကြား သုံးရင် eBGP ပါ။</p></details></li>
+</ol>
+</article>
+</div>
+<footer>© 2027 Wepro Network Solution and Training · <a href="/blog/ISP-Network-Engineer-Life/">ဆောင်းပါးအားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<script>{
+const bar=document.getElementById('progress'),up=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';up.classList.toggle('show',h.scrollTop>600)},{passive:true});
+up.onclick=()=>scrollTo({top:0});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));map.get(e.target.id)?.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+}</script>
+</body>
+</html>
