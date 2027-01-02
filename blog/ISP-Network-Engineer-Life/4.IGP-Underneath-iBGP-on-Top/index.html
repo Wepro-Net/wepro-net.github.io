@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/analytics.js" defer></script>
+<title>IGP Underneath, iBGP on Top: When and Why — Episode-4</title>
+<meta property="og:title" content="IGP Underneath, iBGP on Top: When and Why">
+<meta name="description" content="ISP တစ်ခုမှာ router ၄ လုံးရှိတယ်၊ underlay က OSPF။ Customer အသစ်တစ်ယောက်ချိတ်တိုင်း engineer က customer LAN ကို OSPF ထဲ passive interface အနေနဲ့ ထည့်လိုက်တယ်။ ပထမ customer ၁၀ ယောက်မှာ အဆင်ပြေတယ်။ နှစ်နှစ်ကြာတော့ customer prefix ၅,၀၀၀ ဖြစ်လာတယ် —">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F4EE;--paper:#FFFFFF;--ink:#1F2430;--muted:#5A6270;--navy:#1F3A5F;--accent:#C2410C;--line:#E3DDD2;--soft:#EEF2F7;--hero:#1F3A5F;--l1:#F3F6FA;--l2:#E3EBF4;--l3:#D0DDEB;--l4:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171C;--paper:#1B1F26;--ink:#E7E9EE;--muted:#9AA3B2;--navy:#9CC0EA;--accent:#F08A4B;--line:#2C323C;--soft:#232A34;--hero:#1C2B40;--l1:#1F2732;--l2:#26323F;--l3:#2C3E52;--l4:#35506B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;font-size:18px;line-height:1.95;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:20}
+.hero{background:var(--hero);color:#fff;padding:72px 24px 64px}
+.hero-in{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.45;margin:18px 0 14px;font-weight:800;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,2vw,20px);line-height:1.9;max-width:860px;opacity:.94;margin:0}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:40px 24px 80px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14.5px;line-height:1.7;padding-right:6px}
+nav.toc .lbl{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:10px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 10px}
+nav.toc ul{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:10px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc>ol>li>a{color:var(--ink);font-weight:600}
+nav.toc a.on,nav.toc>ol>li>a.on{color:var(--accent)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:48px clamp(20px,5vw,64px);min-width:0;overflow-wrap:break-word}
+article>p{margin:0 0 1.1em}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.55;color:var(--navy);margin:2em 0 .7em;padding-top:.8em;border-top:1px solid var(--line);font-weight:800}
+h3{font-size:clamp(20px,2.3vw,23px);line-height:1.6;color:var(--navy);margin:1.8em 0 .5em;font-weight:700}
+strong{color:var(--navy);font-weight:700}
+article ul{margin:0 0 1.2em;padding:0;list-style:none}
+article ul li{margin:.55em 0;padding-left:18px;border-left:3px solid var(--line)}
+article ul.five{display:grid;gap:10px;margin:0}
+article ul.five li{margin:0;padding:0;border:0}
+.five a{display:block;padding:10px 18px;border-radius:12px;background:var(--soft);color:var(--navy);font-weight:700;text-decoration:none}
+.five a:hover{color:var(--accent)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+aside.try{background:var(--soft);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 24px;margin:28px 0}
+figure{margin:28px 0 32px;padding:20px 14px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;max-width:600px;margin:0 auto;height:auto}
+svg text{font-size:16px;fill:var(--ink)}svg .b{font-weight:700;fill:var(--navy)}svg .s{font-size:14px}svg .ac{fill:var(--accent)}svg .inv{fill:var(--paper);font-weight:700}
+svg .l1{fill:var(--l1)}svg .l2{fill:var(--l2)}svg .l3{fill:var(--l3)}svg .l4{fill:var(--l4)}svg .dv{fill:var(--soft);stroke:var(--navy)}
+svg .rt{fill:var(--navy)}svg .rr,svg .ah{fill:var(--accent)}
+svg .ib{stroke:var(--navy);stroke-width:2.5}svg .eb{stroke:var(--accent);stroke-width:3.5}svg .dvd{stroke:var(--line);stroke-width:2}
+ol.quiz{padding:0;margin:20px 0;list-style:none}
+ol.quiz li{padding:14px 20px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+ol.quiz p{margin:0}ol.quiz li>p{font-weight:700;color:var(--navy)}
+ol.quiz details{margin-top:6px}
+ol.quiz summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;list-style:none;padding:6px 0}
+ol.quiz summary::-webkit-details-marker{display:none}
+ol.quiz summary:before{content:"▸ "}ol.quiz details[open] summary:before{content:"▾ "}
+ol.quiz details p{margin-top:6px;padding:12px 16px;background:var(--soft);border-radius:10px}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--paper);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#top.show{opacity:1;pointer-events:auto}
+@media (max-width:920px){.layout{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 12px 60px}
+.hero{padding:44px 20px 40px}
+nav.toc{display:none}
+article{border-radius:16px;padding:28px 18px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{#progress,#top,nav.toc{display:none}.layout{display:block}article{border:0}figure{break-inside:avoid}}
+.hero .home{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font-size:15px;margin-bottom:18px}.hero .home:hover{opacity:1}.hero .pill{display:table}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 24px 48px}footer a{color:inherit}
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+nav.pn a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.7}
+nav.pn a span{display:block;font-size:14px;color:var(--accent)}
+nav.pn a.next{text-align:right;grid-column:2}
+nav.pn a:hover{background:var(--soft)}
+@media (max-width:600px){nav.pn{grid-template-columns:1fr}nav.pn a.next{text-align:left;grid-column:1}}
+.pic{padding:0;background:#fff;overflow:hidden}
+.pic button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto}
+#lb{position:fixed;inset:0;z-index:30;background:#fff;overflow:auto;display:none;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{margin:auto;width:max(100%,1100px);max-width:1700px;height:auto;flex:none}
+#lb button{position:fixed;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:#1F3A5F;color:#fff;font-size:20px;cursor:pointer}
+
+.pic.sm{background:#fff}.pic.sm img{max-width:576px;margin:0 auto}
+.tbl{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.75}
+.tbl th{background:var(--navy);color:var(--paper);text-align:left;padding:10px 14px;font-weight:700;white-space:nowrap}
+.tbl td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--soft)}
+code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);color:var(--navy);padding:.12em .4em;border-radius:6px}
+.tbl td code{white-space:normal;overflow-wrap:anywhere}
+pre{background:#F1F1F1;color:#111;border:1px solid #D6D6D6;border-radius:8px;padding:14px 18px;overflow-x:auto;margin:0 0 1.4em;font-size:14px;line-height:1.55}
+pre code{background:none;color:inherit;padding:0;font-size:inherit;line-height:inherit;white-space:pre}
+p.cap{margin:1.4em 0 .5em;font-size:15px;font-weight:700;color:var(--muted)}
+article ol.sum{margin:0 0 1.2em;padding-left:1.5em}
+article ol.sum li{margin:.5em 0}
+article ol.sum li::marker{color:var(--accent);font-weight:700}
+@media (max-width:920px){.tbl table.wide{min-width:820px}}
+.hero .by{margin:10px 0 0;font-size:16px;opacity:.85}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero"><div class="hero-in">
+<a class="home" href="/blog/ISP-Network-Engineer-Life/">← ဆောင်းပါးအားလုံး</a>
+<span class="pill">Episode-4</span>
+<h1>IGP Underneath, iBGP on Top: When and Why</h1>
+<p class="by">Dec 12, 2026 · Kyaw</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="မာတိကာ"><div class="lbl">မာတိကာ</div><ol><li><a href="#s1">1. Pain — Customer prefix တွေကို OSPF ထဲ ထည့်လိုက်တော့ network တစ်ခုလုံး လေးလာတယ်</a></li><li><a href="#s2">2. Lab Topology</a></li><li><a href="#s3">3. Step 1 — Underlay: interface, loopback, OSPF</a></li><li><a href="#s4">4. Step 2 — iBGP full mesh over loopbacks</a></li><li><a href="#s5">5. Step 3 — Customer LAN ကို iBGP ထဲ advertise</a></li><li><a href="#s6">6. Verification — အဆင့်လိုက် စစ်</a></li><li><a href="#s7">7. ပေါ်လာတဲ့ ပြဿနာ — Full mesh က scale မဖြစ်ဘူး</a></li><li><a href="#s8">8. Troubleshooting — Lab မှာ အဖြစ်များဆုံး iBGP အမှား ၆ ခု</a></li><li><a href="#s9">9. Recap</a></li></ol></nav>
+<article>
+<h2 id="s1" style="margin-top:0;border-top:0;padding-top:0">1. Pain — Customer prefix တွေကို OSPF ထဲ ထည့်လိုက်တော့ network တစ်ခုလုံး လေးလာတယ်</h2>
+<p>ISP တစ်ခုမှာ router ၄ လုံးရှိတယ်၊ underlay က OSPF။ Customer အသစ်တစ်ယောက်ချိတ်တိုင်း engineer က customer LAN ကို OSPF ထဲ <code>passive</code> interface အနေနဲ့ ထည့်လိုက်တယ်။ ပထမ customer ၁၀ ယောက်မှာ အဆင်ပြေတယ်။ နှစ်နှစ်ကြာတော့ customer prefix <strong>၅,၀၀၀</strong> ဖြစ်လာတယ် —</p>
+<ul>
+<li>Customer link တစ်ခု up/down ဖြစ်တိုင်း <strong>LSA flood</strong> ဖြစ်ပြီး router အားလုံး <strong>SPF ပြန်တွက်</strong> ရတယ်</li>
+<li>LSDB ကြီးလာလို့ OSPF convergence နှေးလာတယ် — core link ပြတ်တဲ့အခါ loopback reachability ပြန်ရဖို့ စက္ကန့်အတော်ကြာတယ်</li>
+<li>Customer prefix တစ်ခုချင်းစီကို "ဘယ် router ကို ဦးစားပေးမလဲ"၊ "ဘယ် prefix ကို tag လုပ်မလဲ" ဆိုတာ OSPF မှာ ထိန်းလို့ခက်တယ် — OSPF က <strong>ဘယ်လမ်းအတိုဆုံးလဲ</strong> ပဲ သိတယ်၊ <strong>policy</strong> မသိဘူး</li>
+</ul>
+<aside class="try">မေးခွန်း: Router တွေကြားမှာ <strong>topology</strong> (loopback, link) ကို IGP ကိုင်ပြီး၊ <strong>customer prefix</strong> တွေကိုတော့ သီးသန့် protocol တစ်ခုက သယ်ပေးလို့ မရဘူးလား?</aside>
+<h3>Solution — iBGP (Internal BGP)</h3>
+<p>AS တစ်ခုတည်း (AS 65000) ထဲက router တွေကြားမှာ BGP session ဖွဲ့တာကို <strong>iBGP</strong> လို့ခေါ်တယ်။ အလုပ်ခွဲပုံက —</p>
+<p class="cap">Underlay vs overlay — who carries what</p><div class="tbl"><table><thead><tr><th>Layer</th><th>Protocol</th><th>သယ်တာ</th></tr></thead><tbody><tr><td>Underlay</td><td>OSPF</td><td>Router loopback + core link (အနည်းငယ်၊ မပြောင်းလဲ)</td></tr><tr><td>Overlay</td><td>iBGP</td><td>Customer prefix (အများကြီး၊ policy လိုတယ်)</td></tr></tbody></table></div>
+<p>iBGP ရဲ့ အားသာချက်များ —</p>
+<ul>
+<li><strong>TCP 179</strong> ပေါ်မှာ run လို့ ယုံကြည်စိတ်ချရပြီး prefix သိန်းချီကို ကိုင်နိုင်တယ်</li>
+<li>Customer link flap က <strong>BGP UPDATE</strong> တစ်ခုပဲ — OSPF SPF ကို မထိဘူး</li>
+<li><strong>Attribute</strong> (LOCAL_PREF, community, MED) တွေနဲ့ policy ထိန်းလို့ရတယ်</li>
+<li>Session ကို <strong>loopback</strong> နဲ့ ဖွဲ့လို့ physical link တစ်ခုပြတ်လည်း OSPF က တခြားလမ်းရှာပေးရင် session မပြုတ်ဘူး</li>
+</ul>
+<p>ဒီ article မှာ router ၄ လုံး lab တစ်ခုကို အဆင့်လိုက် ဆောက်ပါမယ် — <strong>underlay → iBGP full mesh → prefix advertise → verify → route reflector နဲ့ scale</strong>။ ဆောက်ရင်း ပေါ်လာတဲ့ ပြဿနာတိုင်းကို ဘာကြောင့်ဖြစ်လဲ၊ ဘယ်လိုဖြေရှင်းလဲ ဆိုတာ တွဲပြပါမယ်။</p>
+<h2 id="s2">2. Lab Topology</h2>
+<p>Router ၄ လုံးကို <strong>square (ring)</strong> ပုံစံနဲ့ ချိတ်ထားတယ် — link တစ်ခုပြတ်ရင် တခြားလမ်းရှိလို့ loopback peering ရဲ့ အားသာချက်ကို စမ်းလို့ရတယ်။ Router အားလုံး <strong>AS 65000</strong> ထဲမှာ။ R1 နဲ့ R3 မှာ customer LAN တစ်ခုစီ ချိတ်ထားတယ်။ vMX / vSRX / vJunos-router ဘယ်ဟာပဲသုံးသုံး ရပါတယ် (interface နာမည်တွေကို ကိုယ့် lab အတိုင်း ပြင်ပါ)။</p>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-4-1.png" width="1920" height="1240" alt="iBGP lab topology, AS 65000: R1–R2–R3–R4 ring with OSPF area 0, Customer A on R1 and Customer B on R3" loading="lazy"></button></figure>
+<h3>Addressing plan</h3>
+<p class="cap">Addressing plan — routers</p><div class="tbl"><table><thead><tr><th>Router</th><th>Router ID / lo0.0</th><th>Role</th></tr></thead><tbody><tr><td>R1</td><td>10.255.0.1/32</td><td>Customer A LAN 192.168.1.0/24</td></tr><tr><td>R2</td><td>10.255.0.2/32</td><td>Core (နောက်ပိုင်း route reflector)</td></tr><tr><td>R3</td><td>10.255.0.3/32</td><td>Customer B LAN 192.168.3.0/24</td></tr><tr><td>R4</td><td>10.255.0.4/32</td><td>Core</td></tr></tbody></table></div>
+<p class="cap">Addressing plan — links</p><div class="tbl"><table><thead><tr><th>Link</th><th>Subnet</th><th>Side A</th><th>Side B</th></tr></thead><tbody><tr><td>R1 ↔ R2</td><td>10.0.12.0/30</td><td>R1 ge-0/0/0 .1</td><td>R2 ge-0/0/0 .2</td></tr><tr><td>R2 ↔ R3</td><td>10.0.23.0/30</td><td>R2 ge-0/0/1 .1</td><td>R3 ge-0/0/0 .2</td></tr><tr><td>R3 ↔ R4</td><td>10.0.34.0/30</td><td>R3 ge-0/0/1 .1</td><td>R4 ge-0/0/0 .2</td></tr><tr><td>R4 ↔ R1</td><td>10.0.14.0/30</td><td>R4 ge-0/0/1 .1</td><td>R1 ge-0/0/1 .2</td></tr><tr><td>R1 LAN</td><td>192.168.1.0/24</td><td>R1 ge-0/0/2 .1</td><td>Customer A</td></tr><tr><td>R3 LAN</td><td>192.168.3.0/24</td><td>R3 ge-0/0/2 .1</td><td>Customer B</td></tr></tbody></table></div>
+<h3>Design rules — ဘာကို ဘယ် protocol က သယ်မလဲ</h3>
+<ul>
+<li><strong>OSPF area 0</strong> — core link ၄ ခု + loopback ၄ ခုသာ။ Customer LAN ကို OSPF ထဲ <strong>မထည့်ဘူး</strong></li>
+<li><strong>iBGP</strong> — loopback အချင်းချင်း peer၊ customer LAN ကို BGP ကပဲ သယ်</li>
+<li>Lab ပြီးရင် Customer A (192.168.1.0/24) က Customer B (192.168.3.0/24) ကို ping လို့ရရမယ် — <strong>BGP ကနေသာ</strong> သိတဲ့ route နဲ့</li>
+</ul>
+<h2 id="s3">3. Step 1 — Underlay: interface, loopback, OSPF</h2>
+<p><strong>ဘာကြောင့် underlay အရင်လိုလဲ?</strong> iBGP session ကို loopback နဲ့ ဖွဲ့မှာ — loopback က directly connected မဟုတ်လို့ R1 က R3 ရဲ့ 10.255.0.3 ဆီ ရောက်ဖို့ <strong>route လိုတယ်</strong>။ ဒါကို OSPF က ပေးတယ်။ Underlay မပြည့်စုံရင် iBGP ဘယ်တော့မှ မတက်ဘူး။</p>
+<p><code>routing-options</code> မှာ <code>router-id</code> နဲ့ <code>autonomous-system</code> ကိုလည်း ဒီအဆင့်မှာပဲ သတ်မှတ်ထားမယ်။</p>
+<h3>R1</h3>
+<pre><code>set system host-name R1
+set interfaces ge-0/0/0 description "to R2"
+set interfaces ge-0/0/0 unit 0 family inet address 10.0.12.1/30
+set interfaces ge-0/0/1 description "to R4"
+set interfaces ge-0/0/1 unit 0 family inet address 10.0.14.2/30
+set interfaces ge-0/0/2 description "Customer A LAN"
+set interfaces ge-0/0/2 unit 0 family inet address 192.168.1.1/24
+set interfaces lo0 unit 0 family inet address 10.255.0.1/32
+
+set routing-options router-id 10.255.0.1
+set routing-options autonomous-system 65000
+
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface lo0.0 passive</code></pre>
+<h3>R2</h3>
+<pre><code>set system host-name R2
+set interfaces ge-0/0/0 description "to R1"
+set interfaces ge-0/0/0 unit 0 family inet address 10.0.12.2/30
+set interfaces ge-0/0/1 description "to R3"
+set interfaces ge-0/0/1 unit 0 family inet address 10.0.23.1/30
+set interfaces lo0 unit 0 family inet address 10.255.0.2/32
+
+set routing-options router-id 10.255.0.2
+set routing-options autonomous-system 65000
+
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface lo0.0 passive</code></pre>
+<h3>R3</h3>
+<pre><code>set system host-name R3
+set interfaces ge-0/0/0 description "to R2"
+set interfaces ge-0/0/0 unit 0 family inet address 10.0.23.2/30
+set interfaces ge-0/0/1 description "to R4"
+set interfaces ge-0/0/1 unit 0 family inet address 10.0.34.1/30
+set interfaces ge-0/0/2 description "Customer B LAN"
+set interfaces ge-0/0/2 unit 0 family inet address 192.168.3.1/24
+set interfaces lo0 unit 0 family inet address 10.255.0.3/32
+
+set routing-options router-id 10.255.0.3
+set routing-options autonomous-system 65000
+
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface lo0.0 passive</code></pre>
+<h3>R4</h3>
+<pre><code>set system host-name R4
+set interfaces ge-0/0/0 description "to R3"
+set interfaces ge-0/0/0 unit 0 family inet address 10.0.34.2/30
+set interfaces ge-0/0/1 description "to R1"
+set interfaces ge-0/0/1 unit 0 family inet address 10.0.14.1/30
+set interfaces lo0 unit 0 family inet address 10.255.0.4/32
+
+set routing-options router-id 10.255.0.4
+set routing-options autonomous-system 65000
+
+set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p
+set protocols ospf area 0.0.0.0 interface lo0.0 passive</code></pre>
+<p><strong>သတိထားရမယ့်အချက် ၃ ခု —</strong></p>
+<ul>
+<li><code>lo0.0 passive</code> — loopback ကို OSPF ထဲ <strong>advertise</strong> လုပ်ပေမဲ့ hello မပို့။ ဒီ line မပါရင် iBGP မတက်တဲ့ အဖြစ်များဆုံး အမှား</li>
+<li><code>interface-type p2p</code> — Ethernet မှာ DR/BDR election မလုပ်တော့လို့ adjacency ပိုမြန်တယ်</li>
+<li>Customer LAN (<code>ge-0/0/2</code>) ကို OSPF ထဲ <strong>မထည့်ပါ</strong> — ဒီအဆင့်မှာ R1 က 192.168.3.0/24 ကို မသိသေးတာ မှန်ပါတယ်</li>
+</ul>
+<h3>Checkpoint — iBGP မစခင် ဒါသုံးခု အောင်ရမယ်</h3>
+<pre><code>user@R1&gt; show ospf neighbor
+Address          Interface              State     ID               Pri  Dead
+10.0.12.2        ge-0/0/0.0             Full      10.255.0.2       128    36
+10.0.14.1        ge-0/0/1.0             Full      10.255.0.4       128    33
+
+user@R1&gt; show route 10.255.0.3
+inet.0: 13 destinations, 13 routes (13 active, 0 holddown, 0 hidden)
+10.255.0.3/32      *[OSPF/10] 00:02:11, metric 2
+                    &gt; to 10.0.12.2 via ge-0/0/0.0
+                      to 10.0.14.1 via ge-0/0/1.0
+
+user@R1&gt; ping 10.255.0.3 source 10.255.0.1 count 3
+3 packets transmitted, 3 packets received, 0% packet loss</code></pre>
+<p>(Sample output။) R3 ရဲ့ loopback ဆီ metric 2 လမ်း ၂ ခု (R2 ကနေ / R4 ကနေ) ရှိတယ်။ <code>ping … source 10.255.0.1</code> က အရေးကြီးတယ် — iBGP packet တွေလည်း loopback ကနေ ထွက်မှာမို့ <strong>အပြန်လမ်း</strong> ကိုပါ စစ်ပေးတယ်။</p>
+<h2 id="s4">4. Step 2 — iBGP full mesh over loopbacks</h2>
+<h3>ဘာကြောင့် full mesh လိုတာလဲ — iBGP split-horizon rule</h3>
+<p>iBGP မှာ စည်းမျဉ်းတစ်ခု ရှိတယ် — <strong>iBGP peer ဆီက ရလာတဲ့ route ကို နောက် iBGP peer ဆီ ဆက်မပို့ရဘူး</strong>။</p>
+<p>ဘာကြောင့်လဲ? AS တစ်ခုတည်းထဲမှာ route ပတ်လည်သွားရင် <strong>AS_PATH မပြောင်းဘူး</strong> — ဒါကြောင့် AS_PATH နဲ့ loop ကို မသိနိုင်ဘူး။ R1 → R2 → R3 → R4 → R1 လည်နေလည်း ဘယ်သူမှ မသိဘူး။ Loop ကို ရိုးရှင်းစွာ တားဖို့ "ဆက်မပို့" စည်းမျဉ်း ထားလိုက်တာ။</p>
+<p>ရလဒ် — R1 ရဲ့ 192.168.1.0/24 ကို R3 က သိဖို့ <strong>R1 ကိုယ်တိုင်</strong> R3 ဆီ တိုက်ရိုက် ပို့ရမယ်။ Router တိုင်းက ကျန် router အားလုံးနဲ့ session ရှိရမယ် = <strong>full mesh</strong>။ Router n လုံးဆို session <strong>n(n−1)/2</strong> — ဒီ lab မှာ 4×3/2 = <strong>6 sessions</strong>။</p>
+<aside class="try">သတိ: iBGP session တစ်ခုက physical link နဲ့ မဆိုင်ဘူး။ R1–R3 ကြား cable မရှိပေမဲ့ session ရှိရမယ် — TCP က OSPF route နဲ့ R2 သို့မဟုတ် R4 ကို ဖြတ်သွားတယ်။</aside>
+<h3>Config — router တိုင်းမှာ group တစ်ခု၊ neighbor ၃ ယောက်</h3>
+<p class="cap"><strong>R1</strong></p>
+<pre><code>set protocols bgp group IBGP type internal
+set protocols bgp group IBGP local-address 10.255.0.1
+set protocols bgp group IBGP family inet unicast
+set protocols bgp group IBGP neighbor 10.255.0.2 description R2
+set protocols bgp group IBGP neighbor 10.255.0.3 description R3
+set protocols bgp group IBGP neighbor 10.255.0.4 description R4</code></pre>
+<p class="cap"><strong>R2</strong></p>
+<pre><code>set protocols bgp group IBGP type internal
+set protocols bgp group IBGP local-address 10.255.0.2
+set protocols bgp group IBGP family inet unicast
+set protocols bgp group IBGP neighbor 10.255.0.1 description R1
+set protocols bgp group IBGP neighbor 10.255.0.3 description R3
+set protocols bgp group IBGP neighbor 10.255.0.4 description R4</code></pre>
+<p class="cap"><strong>R3</strong></p>
+<pre><code>set protocols bgp group IBGP type internal
+set protocols bgp group IBGP local-address 10.255.0.3
+set protocols bgp group IBGP family inet unicast
+set protocols bgp group IBGP neighbor 10.255.0.1 description R1
+set protocols bgp group IBGP neighbor 10.255.0.2 description R2
+set protocols bgp group IBGP neighbor 10.255.0.4 description R4</code></pre>
+<p class="cap"><strong>R4</strong></p>
+<pre><code>set protocols bgp group IBGP type internal
+set protocols bgp group IBGP local-address 10.255.0.4
+set protocols bgp group IBGP family inet unicast
+set protocols bgp group IBGP neighbor 10.255.0.1 description R1
+set protocols bgp group IBGP neighbor 10.255.0.2 description R2
+set protocols bgp group IBGP neighbor 10.255.0.3 description R3</code></pre>
+<p class="cap">R1 ရဲ့ hierarchy view:</p>
+<pre><code>routing-options {
+    router-id 10.255.0.1;
+    autonomous-system 65000;
+}
+protocols {
+    bgp {
+        group IBGP {
+            type internal;
+            local-address 10.255.0.1;
+            family inet {
+                unicast;
+            }
+            neighbor 10.255.0.2 {
+                description R2;
+            }
+            neighbor 10.255.0.3 {
+                description R3;
+            }
+            neighbor 10.255.0.4 {
+                description R4;
+            }
+        }
+    }
+}</code></pre>
+<h3>Line တစ်ကြောင်းချင်းရဲ့ အဓိပ္ပာယ်</h3>
+<ul>
+<li><code>type internal</code> — ဒီ group က iBGP။ <code>peer-as</code> မလိုဘူး — Junos က <code>routing-options autonomous-system</code> (65000) ကိုပဲ သုံးတယ်</li>
+<li><code>local-address</code> — TCP session ကို <strong>loopback</strong> ကနေ စတင်။ မထည့်ရင် outgoing interface address (10.0.12.1 စသည်) နဲ့ ထွက်ပြီး peer က "ငါ 10.255.0.1 ကို စောင့်နေတာ" ဆိုပြီး ငြင်းလို့ session <strong>Active</strong> မှာ ပိတ်မိနေမယ်</li>
+<li><code>family inet unicast</code> — IPv4 unicast (default ပဲ၊ ရှင်းလင်းရေးထားတာ)</li>
+<li>iBGP မှာ <code>multihop</code> မလိုဘူး — iBGP packet တွေက TTL 64 နဲ့ ထွက်လို့ hop များများ ဖြတ်နိုင်တယ်</li>
+</ul>
+<h3>ပေါ်လာတဲ့ ပြဿနာ — Session တက်ပေမဲ့ route တစ်ခုမှ မရှိ</h3>
+<p><code>show bgp summary</code> မှာ session 3 ခုလုံး Established ဖြစ်ပေမဲ့ <code>0/0/0</code> ပဲ။ BGP က <strong>ဘာမှ အလိုလို advertise မလုပ်ဘူး</strong> — ဘယ် prefix ကို ကြေညာမလဲ ဆိုတာ policy နဲ့ ပြောရမယ်။</p>
+<h2 id="s5">5. Step 3 — Customer LAN ကို iBGP ထဲ advertise</h2>
+<h3>ဘာကြောင့် policy လိုလဲ — Junos default BGP export</h3>
+<p>Junos ရဲ့ BGP <strong>default export policy</strong> က "BGP ကနေ သင်ထားတဲ့ active route တွေကိုသာ ဆက်ကြေညာ" ပဲ။ R1 ရဲ့ 192.168.1.0/24 က <strong>Direct</strong> route (interface ကနေ) ဖြစ်လို့ BGP ထဲ အလိုလို မဝင်ဘူး။ <code>export</code> policy နဲ့ <strong>ရွေးချယ်ပြီး</strong> ထည့်ရမယ်။</p>
+<aside class="try">သတိ: <code>from protocol direct</code> တစ်ခုတည်း ရေးလိုက်ရင် loopback နဲ့ core link subnet တွေပါ BGP ထဲ ဝင်သွားမယ်။ <code>route-filter … exact</code> နဲ့ တိတိကျကျ ကန့်ပါ။</aside>
+<p class="cap"><strong>R1</strong></p>
+<pre><code>set policy-options policy-statement EXPORT-CUST-A term LAN from protocol direct
+set policy-options policy-statement EXPORT-CUST-A term LAN from route-filter 192.168.1.0/24 exact
+set policy-options policy-statement EXPORT-CUST-A term LAN then accept
+set protocols bgp group IBGP export EXPORT-CUST-A</code></pre>
+<p class="cap"><strong>R3</strong></p>
+<pre><code>set policy-options policy-statement EXPORT-CUST-B term LAN from protocol direct
+set policy-options policy-statement EXPORT-CUST-B term LAN from route-filter 192.168.3.0/24 exact
+set policy-options policy-statement EXPORT-CUST-B term LAN then accept
+set protocols bgp group IBGP export EXPORT-CUST-B</code></pre>
+<p class="cap">R1 hierarchy view:</p>
+<pre><code>policy-options {
+    policy-statement EXPORT-CUST-A {
+        term LAN {
+            from {
+                protocol direct;
+                route-filter 192.168.1.0/24 exact;
+            }
+            then accept;
+        }
+    }
+}</code></pre>
+<p>Policy ထဲ match မဖြစ်တဲ့ route တွေက default policy ဆီ ဆက်သွားလို့ BGP route တွေကိုလည်း ပုံမှန်အတိုင်း ဆက်ကိုင်တွယ်ပါတယ် (iBGP split-horizon ကလည်း ဆက်အလုပ်လုပ်တယ်)။ R2 နဲ့ R4 မှာ customer LAN မရှိလို့ export policy မလိုဘူး။</p>
+<h3>Next hop ဘယ်လို resolve လုပ်လဲ — recursive lookup</h3>
+<p>R1 က 192.168.1.0/24 ကို ကြေညာတဲ့အခါ <strong>BGP next hop = 10.255.0.1</strong> (R1 ရဲ့ local-address)။ R3 က ဒီ next hop ကို တိုက်ရိုက်မသိဘူး — <strong>နှစ်ဆင့် lookup</strong> လုပ်တယ် —</p>
+<ol class="sum">
+<li>192.168.1.0/24 → BGP next hop <strong>10.255.0.1</strong></li>
+<li>10.255.0.1 → OSPF route → <strong>10.0.23.1 via ge-0/0/0</strong> (R2 ဆီ) သို့မဟုတ် 10.0.34.2 via ge-0/0/1 (R4 ဆီ)</li>
+</ol>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-4-2.png" width="1920" height="660" alt="Recursive lookup on R3: BGP route 192.168.1.0/24 gives next hop 10.255.0.1, OSPF route gives 10.0.23.1 via ge-0/0/0" loading="lazy"></button></figure>
+<p>ဒါကြောင့် <strong>underlay ပျက်ရင် iBGP route ပါ ပျက်</strong> တယ် — next hop unresolved ဖြစ်ပြီး route က <strong>hidden</strong> ဖြစ်သွားမယ်။ Loopback ကို OSPF ထဲ ထည့်ထားတာ ဒီအတွက်လည်း ဖြစ်တယ်။</p>
+<p>R2 နဲ့ R4 က transit router ပဲ ဖြစ်ပေမဲ့ သူတို့မှာလည်း 192.168.1.0/24 နဲ့ 192.168.3.0/24 ရှိရမယ် — မရှိရင် R3 က R2 ဆီ ပို့လိုက်တဲ့ packet ကို R2 က drop လုပ်လိုက်မယ် (<strong>blackhole</strong>)။ Full mesh ဖြစ်လို့ R2/R4 ကလည်း R1၊ R3 ဆီက တိုက်ရိုက် သင်လို့ ပြဿနာမရှိဘူး — <strong>ဒါက iBGP ကို core router တိုင်းမှာ run ရတဲ့ အကြောင်းရင်း</strong>။</p>
+<h2 id="s6">6. Verification — အဆင့်လိုက် စစ်</h2>
+<p>(အောက်က output တွေက sample output ပါ — timer၊ packet count တွေ ကိုယ့် lab မှာ ကွာပါမယ်။)</p>
+<h3>① Session တွေ Established ဖြစ်ပြီလား</h3>
+<pre><code>user@R1&gt; show bgp summary
+Threading mode: BGP I/O
+Groups: 1 Peers: 3 Down peers: 0
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0                 3          3          0          0          0          0
+Peer            AS     InPkt   OutPkt  OutQ  Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+10.255.0.2   65000        15       14     0      0        5:41 Establ
+  inet.0: 0/0/0/0
+10.255.0.3   65000        15       15     0      0        5:39 Establ
+  inet.0: 1/1/1/0
+10.255.0.4   65000        14       14     0      0        5:37 Establ
+  inet.0: 0/0/0/0</code></pre>
+<p>ဖတ်နည်း — <code>Down peers: 0</code>၊ peer ရဲ့ AS တွေအားလုံး <strong>65000</strong> (iBGP ဖြစ်တာသေချာ)၊ R3 (10.255.0.3) ဆီက route <strong>1 ခု received, 1 ခု active</strong> = 192.168.3.0/24။ R2/R4 က customer LAN မရှိလို့ 0 ဖြစ်တာ မှန်ပါတယ်။</p>
+<h3>② Session အသေးစိတ်</h3>
+<pre><code>user@R1&gt; show bgp neighbor 10.255.0.3
+Peer: 10.255.0.3+179 AS 65000  Local: 10.255.0.1+51522 AS 65000
+  Group: IBGP                  Routing-Instance: master
+  Type: Internal    State: Established    Flags: &lt;Sync&gt;
+  Last State: OpenConfirm   Last Event: RecvKeepAlive
+  Last Error: None
+  Export: [ EXPORT-CUST-A ]
+  Options: &lt;Preference LocalAddress AddressFamily Refresh&gt;
+  Local Address: 10.255.0.1 Holdtime: 90 Preference: 170
+  Number of flaps: 0
+  Peer ID: 10.255.0.3      Local ID: 10.255.0.1      Active Holdtime: 90
+  NLRI for this session: inet-unicast</code></pre>
+<p><code>Local: 10.255.0.1</code> — session က loopback ကနေ တက်တာ အတည်ပြုပြီ။ <code>Export: [ EXPORT-CUST-A ]</code> — policy apply ဖြစ်နေပြီ။</p>
+<h3>③ ဘာကြေညာနေလဲ / ဘာလက်ခံရလဲ</h3>
+<pre><code>user@R1&gt; show route advertising-protocol bgp 10.255.0.3
+inet.0: 16 destinations, 16 routes (16 active, 0 holddown, 0 hidden)
+  Prefix                  Nexthop              MED     Lclpref    AS path
+* 192.168.1.0/24          Self                         100        I
+
+user@R1&gt; show route receive-protocol bgp 10.255.0.3
+inet.0: 16 destinations, 16 routes (16 active, 0 holddown, 0 hidden)
+  Prefix                  Nexthop              MED     Lclpref    AS path
+* 192.168.3.0/24          10.255.0.3                   100        I</code></pre>
+<p>AS path က <code>I</code><strong> တစ်လုံးတည်း</strong> (အလွတ်) — iBGP မှာ AS မထည့်လို့။ <code>I</code> = ORIGIN IGP။ Local preference default <strong>100</strong>။</p>
+<h3>④ Routing table ထဲ ဘယ်လိုရောက်လဲ</h3>
+<pre><code>user@R1&gt; show route 192.168.3.0/24 detail
+192.168.3.0/24 (1 entry, 1 announced)
+        *BGP    Preference: 170/-101
+                Next hop type: Indirect
+                Next hop: 10.0.12.2 via ge-0/0/0.0
+                Next hop: 10.0.14.1 via ge-0/0/1.0, selected
+                Protocol next hop: 10.255.0.3
+                State: &lt;Active Int Ext&gt;
+                Local AS: 65000 Peer AS: 65000
+                Task: BGP_65000.10.255.0.3
+                AS path: I
+                Localpref: 100
+                Router ID: 10.255.0.3</code></pre>
+<p>အဓိက field တွေ —</p>
+<ul>
+<li><code>Next hop type: Indirect</code> + <code>Protocol next hop: 10.255.0.3</code> — BGP next hop (R3 loopback)</li>
+<li><code>Next hop: … via ge-0/0/x</code> — OSPF နဲ့ resolve လုပ်ထားတဲ့ တကယ့် physical next hop (recursive lookup ရဲ့ ဒုတိယအဆင့်)</li>
+<li><code>Preference: 170</code> — BGP route preference။ OSPF internal (10) ထက် မြင့်လို့ တူတဲ့ prefix ကို OSPF ကပါ သိရင် OSPF က နိုင်မယ်</li>
+</ul>
+<p>R2 မှာလည်း စစ်ပါ (transit router ဖြစ်လို့) —</p>
+<pre><code>user@R2&gt; show route protocol bgp terse
+inet.0: 16 destinations, 16 routes (16 active, 0 holddown, 0 hidden)
+A V Destination        P Prf   Metric 1   Metric 2  Next hop        AS path
+* ? 192.168.1.0/24     B 170        100          1 &gt;10.0.12.1      I
+* ? 192.168.3.0/24     B 170        100          1 &gt;10.0.23.2      I</code></pre>
+<h3>⑤ End-to-end test</h3>
+<pre><code>user@R1&gt; ping 192.168.3.1 source 192.168.1.1 count 3
+3 packets transmitted, 3 packets received, 0% packet loss
+
+user@R1&gt; traceroute 192.168.3.1 source 192.168.1.1
+ 1  10.0.14.1  1.1 ms  0.9 ms  0.8 ms
+ 2  192.168.3.1  1.5 ms  1.3 ms  1.2 ms</code></pre>
+<p><code>source 192.168.1.1</code> — customer LAN ကနေလာတဲ့ packet ပုံစံ။ R3 က 192.168.1.0/24 ကို BGP ကနေ သိမှသာ reply ပြန်နိုင်တယ် — <strong>အသွားအပြန် နှစ်ဖက်လုံး</strong> BGP ပေါ်မှာ မှီတယ်။</p>
+<h2 id="s7">7. ပေါ်လာတဲ့ ပြဿနာ — Full mesh က scale မဖြစ်ဘူး</h2>
+<p>Lab မှာ router 4 လုံး = session 6 ခု။ ISP က ကြီးလာတော့ —</p>
+<p class="cap">Full mesh does not scale</p><div class="tbl"><table><thead><tr><th>Router အရေအတွက် (n)</th><th>iBGP sessions n(n−1)/2</th><th>Router အသစ် 1 လုံးထည့်ရင် config ပြင်ရမယ့် router</th></tr></thead><tbody><tr><td>4</td><td>6</td><td>4</td></tr><tr><td>10</td><td>45</td><td>10</td></tr><tr><td>50</td><td>1,225</td><td>50</td></tr><tr><td>100</td><td>4,950</td><td>100</td></tr></tbody></table></div>
+<p>PE အသစ်တစ်လုံး ထည့်တိုင်း ရှိပြီးသား router အားလုံးမှာ neighbor line ထည့်ရမယ် — change window တစ်ခုတည်းမှာ router ၁၀၀ လုံး commit။ Router တစ်လုံးချင်းစီရဲ့ memory / CPU ပေါ်မှာ session ၁၀၀ နီးပါး။</p>
+<h3>Solution — Route Reflector (RFC 4456)</h3>
+<p>Route reflector (RR) က split-horizon rule ကို <strong>ခွင့်ပြုချက်နဲ့ ချိုးခွင့်ရှိတဲ့</strong> router ပါ။ စည်းမျဉ်း ၃ ခု —</p>
+<ol class="sum">
+<li><strong>Client</strong> ဆီက ရလာတဲ့ route → client အားလုံး + non-client အားလုံးဆီ reflect</li>
+<li><strong>Non-client</strong> iBGP peer ဆီက ရလာတဲ့ route → client တွေဆီသာ reflect</li>
+<li>Client တွေက ဘာမှမသိဘူး — config မှာ RR တစ်လုံး (သို့မဟုတ် နှစ်လုံး) နဲ့ပဲ peer</li>
+</ol>
+<p>AS_PATH နဲ့ loop မတားနိုင်လို့ RR က attribute အသစ် ၂ ခု ထည့်တယ် —</p>
+<ul>
+<li><strong>ORIGINATOR_ID</strong> — route ကို ပထမဆုံး ကြေညာတဲ့ router ရဲ့ router ID။ ကိုယ့် ID ပြန်တွေ့ရင် reject</li>
+<li><strong>CLUSTER_LIST</strong> — route ဖြတ်လာတဲ့ cluster ID တွေ။ ကိုယ့် cluster ID ပြန်တွေ့ရင် reject</li>
+</ul>
+<h3>Design — Redundant RR: R2 + R4</h3>
+<p>RR တစ်လုံးတည်းဆို <strong>single point of failure</strong> — R2 reload လုပ်ရင် client တွေအားလုံး route ပျောက်မယ်။ ဒါကြောင့် lab မှာ R2 နဲ့ R4 ကို RR နှစ်လုံး လုပ်ပါမယ်။</p>
+<p class="cap">Redundant route reflector design</p><div class="tbl"><table><thead><tr><th>Router</th><th>Role</th><th>iBGP peers</th></tr></thead><tbody><tr><td>R2</td><td>RR (cluster 10.255.0.2)</td><td>Clients R1, R3 · Non-client R4</td></tr><tr><td>R4</td><td>RR (cluster 10.255.0.4)</td><td>Clients R1, R3 · Non-client R2</td></tr><tr><td>R1</td><td>Client</td><td>R2, R4</td></tr><tr><td>R3</td><td>Client</td><td>R2, R4</td></tr></tbody></table></div>
+<figure class="pic"><button type="button" aria-label="ပုံချဲ့ကြည့်ရန်"><img src="images/fig-4-3.png" width="1920" height="940" alt="Full mesh with 6 sessions compared with redundant route reflectors R2 and R4 with 5 sessions" loading="lazy"></button></figure>
+<p>R1–R3 session မလိုတော့ဘူး။ Router အသစ်ထည့်ရင် <strong>အသစ် router + RR နှစ်လုံး</strong>၊ router 3 လုံးပဲ ပြင်ရမယ်။</p>
+<h3>RR config</h3>
+<p class="cap"><strong>R2</strong></p>
+<pre><code>delete protocols bgp group IBGP
+set protocols bgp group RR-CLIENTS type internal
+set protocols bgp group RR-CLIENTS local-address 10.255.0.2
+set protocols bgp group RR-CLIENTS family inet unicast
+set protocols bgp group RR-CLIENTS cluster 10.255.0.2
+set protocols bgp group RR-CLIENTS neighbor 10.255.0.1 description R1
+set protocols bgp group RR-CLIENTS neighbor 10.255.0.3 description R3
+set protocols bgp group RR-MESH type internal
+set protocols bgp group RR-MESH local-address 10.255.0.2
+set protocols bgp group RR-MESH family inet unicast
+set protocols bgp group RR-MESH neighbor 10.255.0.4 description R4-RR</code></pre>
+<p class="cap"><strong>R4</strong></p>
+<pre><code>delete protocols bgp group IBGP
+set protocols bgp group RR-CLIENTS type internal
+set protocols bgp group RR-CLIENTS local-address 10.255.0.4
+set protocols bgp group RR-CLIENTS family inet unicast
+set protocols bgp group RR-CLIENTS cluster 10.255.0.4
+set protocols bgp group RR-CLIENTS neighbor 10.255.0.1 description R1
+set protocols bgp group RR-CLIENTS neighbor 10.255.0.3 description R3
+set protocols bgp group RR-MESH type internal
+set protocols bgp group RR-MESH local-address 10.255.0.4
+set protocols bgp group RR-MESH family inet unicast
+set protocols bgp group RR-MESH neighbor 10.255.0.2 description R2-RR</code></pre>
+<p class="cap">R2 hierarchy view:</p>
+<pre><code>protocols {
+    bgp {
+        group RR-CLIENTS {
+            type internal;
+            local-address 10.255.0.2;
+            family inet {
+                unicast;
+            }
+            cluster 10.255.0.2;
+            neighbor 10.255.0.1 {
+                description R1;
+            }
+            neighbor 10.255.0.3 {
+                description R3;
+            }
+        }
+        group RR-MESH {
+            type internal;
+            local-address 10.255.0.2;
+            family inet {
+                unicast;
+            }
+            neighbor 10.255.0.4 {
+                description R4-RR;
+            }
+        }
+    }
+}</code></pre>
+<p>Junos မှာ RR ဖြစ်ဖို့ keyword တစ်ခုတည်း — <code>cluster</code> ပဲ။ <code>cluster</code> ပါတဲ့ group ထဲက neighbor တွေအားလုံး client ဖြစ်သွားတယ်။ <code>RR-MESH</code> group မှာ <code>cluster</code> မပါလို့ R4 က non-client။</p>
+<h3>Client config — R1 နဲ့ R3</h3>
+<p>Client တွေမှာ RR keyword ဘာမှမလို — neighbor စာရင်းပဲ ပြင်ရမယ်။</p>
+<p class="cap"><strong>R1</strong></p>
+<pre><code>delete protocols bgp group IBGP neighbor 10.255.0.3
+# remaining neighbors: 10.255.0.2 (R2-RR) and 10.255.0.4 (R4-RR)</code></pre>
+<p class="cap"><strong>R3</strong></p>
+<pre><code>delete protocols bgp group IBGP neighbor 10.255.0.1
+# remaining neighbors: 10.255.0.2 (R2-RR) and 10.255.0.4 (R4-RR)</code></pre>
+<h3>Migration order — outage မဖြစ်အောင်</h3>
+<ol class="sum">
+<li>R2 နဲ့ R4 မှာ RR config အရင် commit (group အသစ်ဖြစ်လို့ အဲဒီ router ရဲ့ session တွေ reset ဖြစ်မယ် — ဒါပေမဲ့ R1–R3 တိုက်ရိုက် session ရှိနေသေးလို့ customer traffic မထိ)</li>
+<li>R1 မှာ <code>show route 192.168.3.0/24 detail</code> — RR ဆီက reflected path (<code>Cluster list</code> ပါ) ရောက်နေပြီလား စစ်</li>
+<li>ပြီးမှ R1 နဲ့ R3 မှာ client–client session ဖျက်</li>
+</ol>
+<h3>RR verification</h3>
+<pre><code>user@R1&gt; show route 192.168.3.0/24 detail
+192.168.3.0/24 (2 entries, 1 announced)
+        *BGP    Preference: 170/-101
+                Protocol next hop: 10.255.0.3
+                AS path: I (Originator)
+                Cluster list:  10.255.0.2
+                Originator ID: 10.255.0.3
+                Localpref: 100
+                Router ID: 10.255.0.2
+         BGP    Preference: 170/-101
+                Protocol next hop: 10.255.0.3
+                Inactive reason: Router ID
+                AS path: I (Originator)
+                Cluster list:  10.255.0.4
+                Originator ID: 10.255.0.3
+                Router ID: 10.255.0.4</code></pre>
+<p>(Sample output။) Path နှစ်ခု — R2 ကနေ တစ်ခု၊ R4 ကနေ တစ်ခု။ <strong>Protocol next hop က 10.255.0.3 (R3) ပဲ</strong> — RR က next hop မပြောင်းလို့ traffic က RR ကို ဖြတ်ဖို့ မလိုဘူး (RR က control plane သာ)။ R2 ပျက်ရင် R4 path က ချက်ချင်း active ဖြစ်လာမယ်။</p>
+<pre><code>user@R2&gt; show bgp group RR-CLIENTS
+Group Type: Internal    AS: 65000                  Local AS: 65000
+  Name: RR-CLIENTS      Index: 0                   Flags: &lt;Export Eval&gt;
+  Options: &lt;Cluster&gt;
+  Total peers: 2        Established: 2
+  10.255.0.1+179
+  10.255.0.3+179</code></pre>
+<p><code>Options: &lt;Cluster&gt;</code> = ဒီ group က RR client group။</p>
+<h2 id="s8">8. Troubleshooting — Lab မှာ အဖြစ်များဆုံး iBGP အမှား ၆ ခု</h2>
+<p>Underlay ကနေ အပေါ်ဆီ စစ်ပါ — OSPF မကောင်းရင် BGP ကို ကြည့်ဖို့ အဓိပ္ပာယ်မရှိဘူး။</p>
+<p class="cap">Troubleshooting — the 6 most common iBGP faults</p><div class="tbl"><table class="wide"><thead><tr><th>#</th><th>လက္ခဏာ</th><th>အကြောင်းရင်း</th><th>စစ်နည်း</th><th>ဖြေရှင်းနည်း</th></tr></thead><tbody><tr><td>1</td><td>Session <code>Active</code> / <code>Connect</code> မှာ ပိတ်မိ</td><td>Peer loopback ဆီ route မရှိ (lo0 OSPF ထဲ မထည့်)</td><td><code>show route 10.255.0.3</code> → မရှိ</td><td><code>set protocols ospf area 0 interface lo0.0 passive</code></td></tr><tr><td>2</td><td>Session <code>Active</code>၊ ping loopback ရတယ်</td><td><code>local-address</code> မသတ်မှတ် (တစ်ဖက်ဖက်)</td><td><code>show bgp neighbor</code> → <code>Local:</code> က interface address</td><td><code>set protocols bgp group IBGP local-address &lt;own lo0&gt;</code></td></tr><tr><td>3</td><td>Session <code>Idle</code>၊ log မှာ <code>peer AS mismatch</code></td><td>Router တစ်လုံးမှာ <code>autonomous-system</code> မှား</td><td><code>show configuration routing-options</code></td><td>AS တူအောင် ပြင်</td></tr><tr><td>4</td><td>Established ပေမဲ့ <code>0/0/0</code></td><td>Export policy မထည့် / route-filter မှား</td><td><code>show route advertising-protocol bgp &lt;peer&gt;</code> → ဗလာ</td><td>Policy ထည့်၊ <code>test policy EXPORT-CUST-A 192.168.1.0/24</code></td></tr><tr><td>5</td><td>Route လက်ခံရပေမဲ့ table မှာ မတွေ့</td><td>BGP next hop unresolved</td><td><code>show route receive-protocol bgp &lt;peer&gt; hidden detail</code></td><td>Next hop (peer loopback) ကို OSPF ထဲ ထည့်</td></tr><tr><td>6</td><td>R1 မှာ route ရှိ၊ ping မရ</td><td>Transit router (R2/R4) မှာ BGP route မရှိ → blackhole</td><td><code>traceroute</code> က R2 မှာ ရပ်</td><td>R2/R4 ကို full mesh / RR client ထဲ ထည့်</td></tr></tbody></table></div>
+<h3>Example — အမှား #2 ရဲ့ လက္ခဏာ</h3>
+<pre><code>user@R1&gt; show bgp summary
+Peer            AS      InPkt   OutPkt  OutQ  Flaps Last Up/Dwn State
+10.255.0.3   65000          0        0     0      0        3:12 Active
+
+user@R1&gt; show bgp neighbor 10.255.0.3 | match "Local|State|Error"
+Peer: 10.255.0.3 AS 65000  Local: unspecified AS 65000
+  Type: Internal    State: Active    Flags: &lt;&gt;
+  Last State: Idle        Last Event: Start
+  Last Error: None</code></pre>
+<p><code>Local: unspecified</code> — local-address မရှိလို့ TCP က outgoing interface address နဲ့ ထွက်သွားတယ်။ R3 ဘက်မှာ 10.255.0.1 ကိုသာ neighbor အဖြစ်သတ်မှတ်ထားလို့ လက်မခံဘူး။</p>
+<h3>Debug tools</h3>
+<pre><code># BGP state changes + OPEN packets ကို trace
+set protocols bgp traceoptions file bgp-ibgp-lab size 5m files 3
+set protocols bgp traceoptions flag state
+set protocols bgp traceoptions flag open detail
+commit
+
+user@R1&gt; show log bgp-ibgp-lab | last 30
+user@R1&gt; monitor start bgp-ibgp-lab
+user@R1&gt; monitor stop bgp-ibgp-lab</code></pre>
+<p>Lab ပြီးရင် <code>deactivate protocols bgp traceoptions</code> ပြန်လုပ်ပါ — production မှာ <code>flag all</code> က CPU စားတယ်။</p>
+<aside class="try"><code>clear bgp neighbor</code> က ပြဿနာဖြေနည်း မဟုတ်ဘူး။ Policy ပြောင်းပြီး route ပြန်ပို့ချင်ရင် <code>clear bgp neighbor 10.255.0.3 soft</code> ကိုသုံးပါ — session မပြုတ်ဘဲ update ပြန်ပို့တယ်။</aside>
+<h2 id="s9">9. Recap</h2>
+<p class="cap">Recap — pain, solution, and what came next</p><div class="tbl"><table class="wide"><thead><tr><th>Pain</th><th>Solution</th><th>နောက်ထပ်ပေါ်လာတဲ့ ပြဿနာ</th><th>အဖြေ</th></tr></thead><tbody><tr><td>Customer prefix တွေက OSPF ကို လေးစေ</td><td>iBGP overlay၊ OSPF က loopback/link သာ</td><td>Loopback ဆီ ရောက်ဖို့ route လို</td><td>OSPF underlay + <code>lo0 passive</code></td></tr><tr><td>Interface address နဲ့ ထွက်လို့ session မတက်</td><td><code>local-address</code></td><td>iBGP route ကို ဆက်မပို့ (split-horizon)</td><td>Full mesh</td></tr><tr><td>Session တက်ပေမဲ့ route မရှိ</td><td>Export policy (direct + route-filter exact)</td><td>Next hop က loopback — recursive</td><td>OSPF မှာ loopback ရှိရမယ်</td></tr><tr><td>Full mesh n(n−1)/2</td><td>Route reflector (<code>cluster</code>)</td><td>RR တစ်လုံး = SPOF</td><td>Redundant RR (R2 + R4)</td></tr></tbody></table></div>
+<h3>Exam essentials</h3>
+<ul>
+<li>iBGP = AS တူ router တွေကြား BGP၊ Junos မှာ <code>type internal</code>၊ <code>peer-as</code> မလို</li>
+<li>iBGP က AS_PATH မပြောင်း → split-horizon → full mesh သို့မဟုတ် RR</li>
+<li>Session ကို loopback နဲ့၊ <code>local-address</code> မဖြစ်မနေ၊ loopback ကို IGP ထဲ ထည့်</li>
+<li>iBGP မှာ multihop မလို (TTL 64)</li>
+<li>Junos BGP default export = active BGP route သာ၊ direct / static ကို policy နဲ့ ထည့်</li>
+<li>iBGP route ရဲ့ <code>Next hop type: Indirect</code> + <code>Protocol next hop</code> — IGP နဲ့ recursive resolve</li>
+<li>iBGP route preference = 170၊ default local-preference = 100</li>
+<li>RR keyword = <code>cluster &lt;id&gt;</code>၊ loop prevention = ORIGINATOR_ID + CLUSTER_LIST၊ RR က next hop မပြောင်း</li>
+</ul>
+<h3>Self-check</h3>
+<ol class="quiz">
+<li><p>Router 6 လုံး full mesh ဆို iBGP session ဘယ်နှစ်ခုလိုလဲ?</p><details><summary>အဖြေ</summary><p>6 × 5 / 2 = 15 sessions။</p></details></li>
+<li><p>iBGP မှာ full mesh လိုတဲ့ အဓိက အကြောင်းရင်း?</p><details><summary>အဖြေ</summary><p>Split-horizon rule — iBGP peer ဆီက ရတဲ့ route ကို နောက် iBGP peer ဆီ ဆက်မပို့ (AS_PATH မပြောင်းလို့ loop မသိနိုင်)။</p></details></li>
+<li><p><code>lo0.0 passive</code> ကို OSPF ထဲက ဖျက်လိုက်ရင် ဘာဖြစ်မလဲ?</p><details><summary>အဖြေ</summary><p>Loopback တွေ reachable မဖြစ်တော့လို့ iBGP session တွေ ပြုတ် (Active)၊ route တွေရဲ့ next hop လည်း unresolved။</p></details></li>
+<li><p><code>local-address</code> မထည့်ရင် <code>show bgp neighbor</code> မှာ ဘာမြင်ရမလဲ?</p><details><summary>အဖြေ</summary><p><code>Local: unspecified</code>၊ State <code>Active</code>။</p></details></li>
+<li><p>R1 ရဲ့ export policy မှာ <code>route-filter</code> မထည့်ဘဲ <code>from protocol direct</code> ပဲ ရေးရင်?</p><details><summary>အဖြေ</summary><p>Loopback နဲ့ core link subnet တွေပါ BGP ထဲ ဝင်သွားမယ်။ OSPF (10) က preference ပိုကောင်းလို့ forwarding မပျက်ပေမဲ့ table မသန့်ရှင်းသလို မလိုအပ်တဲ့ route တွေ ရှိလာမယ်။</p></details></li>
+<li><p><code>show route 192.168.3.0/24 detail</code> မှာ <code>Protocol next hop</code> နဲ့ <code>Next hop</code> ဘာကွာလဲ?</p><details><summary>အဖြေ</summary><p>Protocol next hop = BGP next hop (R3 loopback 10.255.0.3)။ Next hop = OSPF နဲ့ resolve လုပ်ထားတဲ့ directly connected neighbor + interface။</p></details></li>
+<li><p>iBGP မှာ <code>multihop</code> ဘာကြောင့် မလိုတာလဲ?</p><details><summary>အဖြေ</summary><p>iBGP packet တွေက TTL 64 နဲ့ ထွက်လို့ hop များများ ဖြတ်နိုင်တယ်။</p></details></li>
+<li><p>R2 မှာ BGP route မရှိဘဲ R1 နဲ့ R3 ကြားမှာပဲ iBGP session ရှိရင် ဘာဖြစ်မလဲ?</p><details><summary>အဖြေ</summary><p>R1 က R3 ဆီ packet ကို R2 ကနေပို့ရင် R2 က 192.168.3.0/24 ကို မသိလို့ drop — blackhole။ Transit router တွေမှာလည်း BGP route ရှိရမယ်။</p></details></li>
+<li><p>Junos မှာ router တစ်လုံးကို RR ဖြစ်အောင် ဘယ် keyword သုံးလဲ?</p><details><summary>အဖြေ</summary><p>Group ထဲမှာ <code>cluster &lt;cluster-id&gt;</code> — အဲဒီ group ထဲက neighbor တွေ client ဖြစ်သွားတယ်။</p></details></li>
+<li><p>RR client မှာ RR အတွက် config တစ်ခုခု ထည့်ရလား?</p><details><summary>အဖြေ</summary><p>မလိုဘူး — client က RR နဲ့ ရိုးရိုး iBGP peer လုပ်ရုံပဲ၊ ကျန် client တွေနဲ့ session ဖျက်ပစ်လို့ရတယ်။</p></details></li>
+<li><p>RR က reflect လုပ်တဲ့ route မှာ ဘာ attribute အသစ် ၂ ခု ပါလဲ?</p><details><summary>အဖြေ</summary><p>ORIGINATOR_ID (မူလ router ID) နဲ့ CLUSTER_LIST (ဖြတ်လာတဲ့ cluster ID တွေ)။</p></details></li>
+<li><p>R1 မှာ R3 ရဲ့ route ကို RR နှစ်လုံးဆီက ရတဲ့အခါ Protocol next hop ဘာဖြစ်မလဲ?</p><details><summary>အဖြေ</summary><p>နှစ်ခုလုံး 10.255.0.3 (R3) — RR က next hop မပြောင်းလို့ traffic က RR ကို မဖြတ်မနေရဘူး။</p></details></li>
+<li><p>Full mesh ကနေ RR ဆီ migrate လုပ်တဲ့အခါ ဘာကို အရင်လုပ်ရမလဲ?</p><details><summary>အဖြေ</summary><p>RR config ကို အရင် commit ပြီး reflected path ရောက်ပြီလား စစ်၊ ပြီးမှ client–client session ဖျက်။</p></details></li>
+</ol>
+<nav class="pn" aria-label="Episode"><a class="prev" href="/blog/ISP-Network-Engineer-Life/3.BGP-Finite-State-Machine/"><span>← Episode 3</span>🌐 BGP Finite State Machine — Session တစ်ခု Established ဖြစ်ဖို့ ဖြတ်သန်းရတဲ့ အဆင့် ၆ ဆင့် 🌐</a></nav>
+</article>
+</div>
+<footer>© 2027 Wepro Network Solution and Training · <a href="/blog/ISP-Network-Engineer-Life/">ဆောင်းပါးအားလုံး</a></footer>
+<button id="top" aria-label="အပေါ်ဆုံးသို့">↑</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="ပုံချဲ့ကြည့်ရန်"><img alt=""><button type="button" aria-label="ပိတ်ရန်">✕</button></div>
+<script>{
+const bar=document.getElementById('progress'),up=document.getElementById('top');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';up.classList.toggle('show',h.scrollTop>600)},{passive:true});
+up.onclick=()=>scrollTo({top:0});
+const links=[...document.querySelectorAll('nav.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));map.get(e.target.id)?.classList.add('on')}}),{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('h2[id],h3[id]').forEach(h=>io.observe(h));
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+}</script>
+<script>{
+const lb=document.getElementById('lb'),im=lb.querySelector('img'),x=lb.querySelector('button');let from;
+const shut=()=>{lb.classList.remove('open');from?.focus()};
+document.querySelectorAll('.pic button').forEach(b=>b.onclick=()=>{from=b;const i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');x.focus()});
+lb.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))shut()});
+}</script>
+</body>
+</html>
